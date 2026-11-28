@@ -458,8 +458,10 @@ int main(int argc, char *argv[]) {
     auto *due = new QDateEdit(QDate::currentDate());
     due->setCalendarPopup(true);
     due->setProperty("materialLabel", QStringLiteral("Due date"));
-    if (QCalendarWidget *popup = due->calendarWidget())
+    if (QCalendarWidget *popup = due->calendarWidget()) {
         popup->setProperty("materialDatePicker", QStringLiteral("docked"));
+        popup->setVerticalHeaderFormat(QCalendarWidget::NoVerticalHeader); // Material's picker has no week numbers
+    }
     column->addWidget(due);
     // A QTimeEdit as Material's time picker, with its dial, in a dialog.
     auto *clock = button(QStringLiteral("Pick a time"), "tonal");
