@@ -539,7 +539,12 @@ int main(int argc, char *argv[]) {
         auto *rows = new QVBoxLayout(&sheet);
         rows->setContentsMargins(16, 0, 16, 16);
         auto *nuts = new QListWidget;
+        nuts->setFrameShape(QFrame::NoFrame);
         nuts->setProperty("materialList", QStringLiteral("segmented"));
+#ifdef HAVE_MATERIAL_SYMBOLS
+        // The same icon at the end of every row: each opens its nut.
+        nuts->setProperty("materialListTrailingIcon", QMaterialSymbols::icon(QStringLiteral("chevron_right")));
+#endif
         for (const char *nut : {"Acorn", "Almond", "Brazil nut", "Cashew", "Chestnut", "Hazelnut", "Macadamia",
                                 "Pecan", "Pistachio", "Walnut"})
             nuts->addItem(QString::fromLatin1(nut) + QStringLiteral("\nDrag the sheet up to see them all"));
