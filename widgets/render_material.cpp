@@ -1101,7 +1101,14 @@ bool sheet(const char *kind, const char *name) {
         list->setFixedHeight(3 * 74 + 4);
         layout->addWidget(list);
     }
-    return picture(*window, name, nullptr, [dialog] { dialog->open(); }, {dialog});
+    return picture(*window, name, nullptr,
+                   [dialog] {
+                       dialog->open();
+                       // A picture at rest: no focus ring on the list that opening gave the focus to.
+                       if (QWidget *focused = dialog->focusWidget())
+                           focused->clearFocus();
+                   },
+                   {dialog});
 }
 
 bool dialogs() {
