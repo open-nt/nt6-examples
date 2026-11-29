@@ -39,3 +39,8 @@ target_link_libraries(gallery PRIVATE Nt6::SvgWidgets)
 # Renders each widget in its states to <directory>/widgets/*.png: `render_widgets <directory>`.
 add_executable(render_widgets render_widgets.cpp)
 target_link_libraries(render_widgets PRIVATE Nt6::Widgets)
+
+# Renders the widgets in the Material 3 Expressive style to <directory>/material3/*.png, the pictures of the
+# "Material 3 Expressive" page: `render_material <directory> [name...]`.
+add_executable(render_material render_material.cpp)
+target_link_libraries(render_material PRIVATE Nt6::Widgets)

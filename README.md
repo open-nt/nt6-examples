@@ -47,7 +47,7 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 | `moc/`        | `moc_example`                                | `Q_OBJECT` classes processed by `ntmoc`, as with automoc      |
 | `test/`       | `tst_counter`                                | A test written with Nt Test                                   |
 | `gui/`        | `hello_window`, `painting`, `painter_bench`  | A window painted with `QPainter`, the scenes of the painting guide, a benchmark |
-| `widgets/`    | `hello_widgets`, `gallery`, `render_widgets` | A form, a tour of the widgets, and widgets rendered to PNG    |
+| `widgets/`    | `hello_widgets`, `gallery`, `render_widgets`, `render_material` | A form, a tour of the widgets, and widgets rendered to PNG, also in the Material 3 style |
 | `svg/`        | `svg_viewer`                                 | Showing and converting an SVG file                            |
 | `opengl/`     | `glwindow`                                   | A window rendered with OpenGL and `QPainter`                  |
 | `vulkan/`     | `rtriangle`                                  | A triangle traced with the Vulkan ray tracing pipeline        |
@@ -71,7 +71,7 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 Without a display, run the graphical examples with `-platform offscreen`.
 
 Programs that need a module the installed Nt was built without (Vulkan, Multimedia, ...) are left out with a message at
-configure time. `render_widgets`, `render_charts` and `painting --write` render the pictures of Nt's documentation:
+configure time. `render_widgets`, `render_material`, `render_charts` and `painting --write` render the pictures of Nt's documentation:
 run them with the `doc/images` directory of a checkout of Nt as the argument.
 
 ## Zephyr
