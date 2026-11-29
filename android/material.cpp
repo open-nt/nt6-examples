@@ -57,6 +57,9 @@
 #define HAVE_MATERIAL_SYMBOLS
 #endif
 
+#include <utility>
+#include <vector>
+
 namespace {
 
 QPushButton *button(const QString &text, const char *kind) {
@@ -66,9 +69,11 @@ QPushButton *button(const QString &text, const char *kind) {
     return b;
 }
 
+// The style with a scheme made from `seed`, light or dark; or, with an invalid seed, with the system's own colors
+// (Android 12 and later), which it follows when the user changes the wallpaper or the theme's colors.
 void apply(const QColor &seed, bool dark) {
 #ifdef HAVE_MATERIAL_STYLE
-    auto *style = new QMaterialStyle(seed);
+    auto *style = seed.isValid() ? new QMaterialStyle(seed) : new QMaterialStyle;
     style->setColorScheme(dark ? Qt::ColorScheme::Dark : Qt::ColorScheme::Light);
     QApplication::setStyle(style);
 #else
@@ -125,13 +130,12 @@ QScrollArea *scrolled(QWidget *page) {
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
     const bool systemDark = QGuiApplication::styleHints()->colorScheme() == Qt::ColorScheme::Dark;
-    QColor seed(0x67, 0x50, 0xa4);
+    // The device's own colors where it has some (Android 12 and later), shown by an invalid seed; else a violet.
+    bool hasSystemColors = false;
 #ifdef HAVE_MATERIAL_STYLE
-    // The color of the device's own theme, where it has one (Android 12 and later).
-    const QColor system = QMaterialStyle::systemSeedColor();
-    if (system.isValid())
-        seed = system;
+    hasSystemColors = QMaterialStyle::systemSeedColor().isValid();
 #endif
+    QColor seed = hasSystemColors ? QColor() : QColor(0x67, 0x50, 0xa4);
     apply(seed, systemDark);
 
     QMainWindow window;
@@ -225,30 +229,30 @@ int main(int argc, char *argv[]) {
     layout->addWidget(dark);
     QObject::connect(dark, &QCheckBox::toggled, [&seed](bool on) { apply(seed, on); });
 
+    // The seed: one of three, or the system's colors, as a connected button group with one choice; each in light and
+    // dark with the switch above.
     layout->addWidget(new QLabel(QStringLiteral("Seed color")));
-    auto *seeds = new QHBoxLayout;
-    const std::pair<const char *, QColor> choices[] = {{"Violet", QColor(0x67, 0x50, 0xa4)},
-                                                       {"Green", QColor(0x00, 0x6c, 0x4c)},
-                                                       {"Orange", QColor(0xb3, 0x59, 0x00)}};
+    auto *seedGroup = new QWidget;
+    seedGroup->setProperty("materialButtonGroup", QStringLiteral("connected"));
+    auto *seeds = new QHBoxLayout(seedGroup);
+    seeds->setContentsMargins(0, 0, 0, 0);
+    std::vector<std::pair<QString, QColor>> choices = {{QStringLiteral("Violet"), QColor(0x67, 0x50, 0xa4)},
+                                                       {QStringLiteral("Green"), QColor(0x00, 0x6c, 0x4c)},
+                                                       {QStringLiteral("Orange"), QColor(0xb3, 0x59, 0x00)}};
+    if (hasSystemColors)
+        choices.emplace_back(QStringLiteral("System"), QColor());
     for (const auto &[name, color] : choices) {
-        auto *pick = button(QString::fromLatin1(name), "outlined");
+        auto *pick = new QPushButton(name);
+        pick->setCheckable(true);
+        pick->setAutoExclusive(true);
+        pick->setChecked(color == seed);
         seeds->addWidget(pick);
         QObject::connect(pick, &QPushButton::clicked, [&seed, color = color, dark] {
             seed = color;
             apply(seed, dark->isChecked());
         });
     }
-#ifdef HAVE_MATERIAL_STYLE
-    if (system.isValid()) {
-        auto *pick = button(QStringLiteral("System"), "outlined");
-        seeds->addWidget(pick);
-        QObject::connect(pick, &QPushButton::clicked, [&seed, system, dark] {
-            seed = system;
-            apply(seed, dark->isChecked());
-        });
-    }
-#endif
-    layout->addLayout(seeds);
+    layout->addWidget(seedGroup);
 
     // A divider, chips and a card.
     auto *line = new QFrame;
