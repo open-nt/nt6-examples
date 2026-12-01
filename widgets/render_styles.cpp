@@ -7,6 +7,7 @@
 //
 //   render_styles <directory> NtAdwaita     writes <directory>/ntadwaita/<name>-light.png and <name>-dark.png
 //   render_styles <directory> Fusion        writes <directory>/fusion/<name>-light.png and <name>-dark.png
+//   render_styles <directory> windows11     writes <directory>/windows11/<name>-light.png and <name>-dark.png
 //
 // For Fusion the scenes leave out what only NtAdwaita reads (the properties of switches, cards, sidebars and search
 // fields), so that its pictures show Qt's own widgets.
@@ -63,7 +64,8 @@
 
 namespace {
 
-bool g_adwaita = false;            // the extras that only NtAdwaita reads are in the scenes
+bool g_adwaita = false;            // the extras that NtAdwaita and Fluent read are in the scenes
+bool g_fluent = false;             // ... but not the ones that only NtAdwaita reads (cards, search fields, sidebars)
 std::string g_directory;           // <directory>/<style>
 const char *g_scheme = "light";    // "light" or "dark", for the names of the files
 bool g_ok = true;
@@ -335,7 +337,7 @@ void containers() {
     auto *checkableLayout = new QVBoxLayout(checkable);
     checkableLayout->addWidget(new QLabel("Unchecking disables what is inside."));
     column->addWidget(checkable);
-    if (g_adwaita) {
+    if (g_adwaita && !g_fluent) {
         auto *card = new QFrame;
         card->setProperty("materialCard", "outlined");
         auto *cardLayout = new QVBoxLayout(card);
@@ -369,14 +371,14 @@ void lists() {
     list->setFixedSize(150, 190);
     line->addWidget(list);
     auto *side = new QVBoxLayout;
-    if (g_adwaita) {
+    if (g_adwaita && !g_fluent) {
         auto *search = new QLineEdit;
         search->setProperty("materialTextField", "search");
         search->setPlaceholderText("Search");
         side->addWidget(search);
     }
     auto *sidebar = new QListWidget;
-    if (g_adwaita)
+    if (g_adwaita && !g_fluent)
         sidebar->setProperty("materialList", "navigationDrawer");
     sidebar->addItems({"Overview", "Network", "Video streams", "Audio", "Storage"});
     sidebar->setCurrentRow(1);
@@ -509,7 +511,7 @@ void window() {
     auto *side = new QVBoxLayout;
     side->setContentsMargins(0, 0, 0, 0);
     side->setSpacing(0);
-    if (g_adwaita) {
+    if (g_adwaita && !g_fluent) {
         auto *search = new QLineEdit;
         search->setProperty("materialTextField", "search");
         search->setPlaceholderText("Search");
@@ -517,7 +519,7 @@ void window() {
         side->addWidget(search);
     }
     auto *sidebar = new QListWidget;
-    if (g_adwaita)
+    if (g_adwaita && !g_fluent)
         sidebar->setProperty("materialList", "navigationDrawer");
     sidebar->addItems({"Overview", "Network", "Video streams", "Audio", "Storage", "Settings"});
     sidebar->setCurrentRow(1);
@@ -535,7 +537,7 @@ void window() {
     header->setFont(big);
     content->addWidget(header);
     QFrame *card = new QFrame;
-    if (g_adwaita)
+    if (g_adwaita && !g_fluent)
         card->setProperty("materialCard", "outlined");
     else
         card->setFrameStyle(static_cast<int>(QFrame::StyledPanel) | static_cast<int>(QFrame::Sunken));
@@ -587,7 +589,7 @@ void window() {
 
 int main(int argc, char *argv[]) {
     if (argc != 3) {
-        std::fprintf(stderr, "usage: render_styles <directory> <NtAdwaita|Fusion>\n");
+        std::fprintf(stderr, "usage: render_styles <directory> <NtAdwaita|Fusion|windows11>\n");
         return 2;
     }
     // The pictures do not depend on the machine: no display, no desktop, sizes in units of one pixel.
@@ -601,7 +603,8 @@ int main(int argc, char *argv[]) {
         std::fprintf(stderr, "render_styles: there is no style %s\n", style.c_str());
         return 2;
     }
-    g_adwaita = style == "NtAdwaita";
+    g_fluent = style == "windows11";
+    g_adwaita = style == "NtAdwaita" || g_fluent;
     std::string key = style;
     for (char &c : key)
         c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
