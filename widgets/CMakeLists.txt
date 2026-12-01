@@ -44,3 +44,12 @@ target_link_libraries(render_widgets PRIVATE Nt6::Widgets)
 # "Material 3 Expressive" page: `render_material <directory> [name...]`.
 add_executable(render_material render_material.cpp)
 target_link_libraries(render_material PRIVATE Nt6::Widgets)
+
+# Every widget in one window, a tab for each group, with a choice of the style and the color scheme.
+add_executable(allwidgets allwidgets.cpp)
+target_link_libraries(allwidgets PRIVATE Nt6::Widgets)
+
+# Renders the widgets in the NtAdwaita and the Fusion style to PNG files: the pictures of their pages of the reference
+# documentation: `render_styles <directory> NtAdwaita` and `render_styles <directory> Fusion`.
+add_executable(render_styles render_styles.cpp)
+target_link_libraries(render_styles PRIVATE Nt6::Widgets)
