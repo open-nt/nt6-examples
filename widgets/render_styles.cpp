@@ -48,6 +48,7 @@
 #include <QTableWidget>
 #include <QTabWidget>
 #include <QTimeEdit>
+#include <QToolBar>
 #include <QToolButton>
 #include <QToolTip>
 #include <QTreeWidget>
@@ -604,6 +605,47 @@ void typeRamp() {
     save(scene, "type");
 }
 
+// The navigation and the bars of the Fluent style: the top navigation as a QTabBar, a command bar as a QToolBar, an
+// InfoBar of each severity as a QFrame, and a navigation pane as a QListWidget, which ask for them with properties.
+void bars() {
+    Scene scene(460);
+    auto *column = new QVBoxLayout(&scene);
+    column->setContentsMargins(16, 16, 16, 16);
+    column->setSpacing(10);
+    auto *tabs = new QTabBar;
+    for (const char *name : {"Home", "Devices", "Settings"})
+        tabs->addTab(QString::fromLatin1(name));
+    tabs->setProperty("materialTabBar", "navigationBar");
+    column->addWidget(tabs);
+    auto *commands = new QToolBar;
+    commands->setProperty("materialToolBar", "appBar");
+    commands->addAction("New");
+    commands->addAction("Save");
+    commands->addSeparator();
+    commands->addAction("Delete");
+    column->addWidget(commands);
+    const struct {
+        const char *kind, *text;
+    } infos[] = {{"informational", "A new version is available."},
+                 {"success", "The settings were saved."},
+                 {"warning", "The battery is low."},
+                 {"error", "The connection was lost."}};
+    for (const auto &info : infos) {
+        auto *frame = new QFrame;
+        frame->setProperty("fluentInfoBar", QString::fromLatin1(info.kind));
+        auto *inside = new QHBoxLayout(frame);
+        inside->addWidget(new QLabel(QString::fromLatin1(info.text)));
+        column->addWidget(frame);
+    }
+    auto *pane = new QListWidget;
+    pane->setProperty("materialList", "navigationDrawer");
+    pane->addItems({"Overview", "Network", "Video streams", "Audio"});
+    pane->setCurrentRow(1);
+    pane->setFixedHeight(180);
+    column->addWidget(pane);
+    save(scene, "bars");
+}
+
 } // namespace
 
 int main(int argc, char *argv[]) {
@@ -637,8 +679,10 @@ int main(int argc, char *argv[]) {
         for (void (*scene)() : {buttons, toggles, fields, ranges, tabs, containers, lists, tables, menus, toolTips,
                                 dialogs, window})
             scene();
-        if (g_fluent)
+        if (g_fluent) {
             typeRamp();
+            bars();
+        }
     }
     return g_ok ? 0 : 1;
 }
