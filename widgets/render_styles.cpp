@@ -7,7 +7,7 @@
 //
 //   render_styles <directory> NtAdwaita     writes <directory>/ntadwaita/<name>-light.png and <name>-dark.png
 //   render_styles <directory> Fusion        writes <directory>/fusion/<name>-light.png and <name>-dark.png
-//   render_styles <directory> windows11     writes <directory>/windows11/<name>-light.png and <name>-dark.png
+//   render_styles <directory> windows11     writes <directory>/windows11/<name>-light.png and <name>-dark.png (and type-*)
 //
 // For Fusion the scenes leave out what only NtAdwaita reads (the properties of switches, cards, sidebars and search
 // fields), so that its pictures show Qt's own widgets.
@@ -585,6 +585,25 @@ void window() {
     save(main, "window");
 }
 
+// The type ramp of the Fluent style: a label for each role, which asks for it with the property fluentText.
+void typeRamp() {
+    Scene scene(420);
+    auto *column = new QVBoxLayout(&scene);
+    column->setContentsMargins(16, 16, 16, 16);
+    column->setSpacing(6);
+    const struct {
+        const char *role, *text;
+    } roles[] = {{"display", "Display"},       {"titleLarge", "Title large"}, {"title", "Title"},
+                 {"subtitle", "Subtitle"},     {"bodyStrong", "Body strong"}, {"body", "Body"},
+                 {"caption", "Caption"}};
+    for (const auto &r : roles) {
+        auto *label = new QLabel(QString::fromLatin1(r.text));
+        label->setProperty("fluentText", QString::fromLatin1(r.role));
+        column->addWidget(label);
+    }
+    save(scene, "type");
+}
+
 } // namespace
 
 int main(int argc, char *argv[]) {
@@ -618,6 +637,8 @@ int main(int argc, char *argv[]) {
         for (void (*scene)() : {buttons, toggles, fields, ranges, tabs, containers, lists, tables, menus, toolTips,
                                 dialogs, window})
             scene();
+        if (g_fluent)
+            typeRamp();
     }
     return g_ok ? 0 : 1;
 }
