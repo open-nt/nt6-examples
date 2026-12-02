@@ -12,6 +12,7 @@
 // For Fusion the scenes leave out what only NtAdwaita reads (the properties of switches, cards, sidebars and search
 // fields), so that its pictures show Qt's own widgets.
 #include <QApplication>
+#include <QCalendarWidget>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDate>
@@ -646,6 +647,20 @@ void bars() {
     save(scene, "bars");
 }
 
+// The calendar of the Fluent style. A fixed month in the past, so that the picture does not change with the date (today
+// is ringed in the accent, which this month has none of).
+void calendar() {
+    Scene scene;
+    auto *column = new QVBoxLayout(&scene);
+    column->setContentsMargins(16, 16, 16, 16);
+    auto *calendar = new QCalendarWidget;
+    calendar->setSelectedDate(QDate(2024, 3, 14));
+    calendar->setCurrentPage(2024, 3);
+    calendar->setGridVisible(false);
+    column->addWidget(calendar);
+    save(scene, "calendar");
+}
+
 } // namespace
 
 int main(int argc, char *argv[]) {
@@ -682,6 +697,7 @@ int main(int argc, char *argv[]) {
         if (g_fluent) {
             typeRamp();
             bars();
+            calendar();
         }
     }
     return g_ok ? 0 : 1;
