@@ -4,8 +4,23 @@
 
 # nt6-examples
 
+<p align="center"><a href="https://open-nt.github.io/Nt6/"><img src="https://open-nt.github.io/Nt6/badges/version.svg" alt="Nt version"></a></p>
+
+<p align="center">
+
+[![Kellings](https://github.com/open-nt/nt6-examples/actions/workflows/kellings.yml/badge.svg?branch=main)](https://github.com/open-nt/nt6-examples/actions/workflows/kellings.yml)
+[![Nt Check](https://github.com/open-nt/Nt6/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/open-nt/Nt6/actions/workflows/check.yml)
+[![Nt Docs](https://github.com/open-nt/Nt6/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/open-nt/Nt6/actions/workflows/docs.yml)
+[![Ubuntu 24.04](https://github.com/open-nt/Nt6/actions/workflows/ubuntu-24.04.yml/badge.svg?branch=main)](https://github.com/open-nt/Nt6/actions/workflows/ubuntu-24.04.yml)
+[![Snap](https://github.com/open-nt/Nt6/actions/workflows/snap.yml/badge.svg?branch=main)](https://github.com/open-nt/Nt6/actions/workflows/snap.yml)
+[![Documentation](https://img.shields.io/badge/docs-open--nt.github.io%2FNt6-2b6cb0)](https://open-nt.github.io/Nt6/)
+
+</p>
+
+**[Documentation](https://open-nt.github.io/Nt6/)** ·
+[Installing Nt](https://open-nt.github.io/Nt6/install.html) ·
+[All examples in the docs](https://open-nt.github.io/Nt6/examples.html) ·
 [Nt on GitHub](https://github.com/open-nt) ·
-[Examples repository](https://github.com/open-nt/nt6-examples) ·
 [Snap package](https://snapcraft.io/open-nt6) ·
 [MIT License](LICENSE)
 
@@ -55,34 +70,35 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 
 ## Examples
 
-| Directory     | Program                                      | Shows                                                         |
-|---------------|----------------------------------------------|---------------------------------------------------------------|
-| `hello/`      | `hello`                                      | A `QCoreApplication` and a timer                              |
-| `signals/`    | `signals`                                    | The signal and slot patterns of the "Signals and Slots" guide |
-| `moc/`        | `moc_example`                                | `Q_OBJECT` classes processed by `ntmoc`, as with automoc      |
-| `test/`       | `tst_counter`                                | A test written with Nt Test                                   |
-| `gui/`        | `hello_window`, `painting`, `painter_bench`  | A window painted with `QPainter`, the scenes of the painting guide, a benchmark |
-| `widgets/`    | `hello_widgets`, `gallery`, `render_widgets`, `render_material` | A form, a tour of the widgets, and widgets rendered to PNG, also in the Material 3 style |
-| `svg/`        | `svg_viewer`                                 | Showing and converting an SVG file                            |
-| `opengl/`     | `glwindow`                                   | A window rendered with OpenGL and `QPainter`                  |
-| `vulkan/`     | `rtriangle`                                  | A triangle traced with the Vulkan ray tracing pipeline        |
-| `charts/`     | `chart_dashboard`, `render_charts`           | A live dashboard of charts, and the pictures of the charts guide |
-| `qml/`        | `hello_qml`, `js_scripting`                  | A QML document with a C++ type, and scripting with `QJSEngine` |
-| `sql/`        | `contacts`                                   | An address book in an SQLite database                         |
-| `serialport/` | `serialterm`                                 | A serial terminal                                             |
-| `websockets/` | `websocket_echo`                             | A WebSocket echo server and client                            |
-| `httpserver/` | `hello_server`                               | A small web service                                           |
-| `dbus/`       | `dbus_clock`                                 | A clock on the D-Bus session bus                              |
-| `gpio/`       | `ptt`                                        | A push-to-talk switch on a GPIO line                          |
-| `zephyr/displays/` | `nt_displays`                          | A GPIO-button menu on an SSD1322 OLED, an HD44780 LCD; Zephyr or Linux (ntdisplayemu) |
-| `gamepad/`    | `gamepadinfo`                                | What the gamepads do                                          |
-| `gltf/`       | `gltfinfo`                                   | What a glTF file holds                                        |
-| `multimedia/` | `audiodevices`, `audioplayer`, `decoder`, `recorder`, `camera`, `viewfinder` | Audio devices and playback, decoding, recording, the camera |
-| `fm/`         | `fmplay`, `fmqml`                            | FM sound effects and chip music, from C++ and from QML        |
-| `zephyr/`     | `hello`, `qemu`                              | Nt Core and Nt Network on Zephyr, built with west (see below) |
-| `platformer/` | `mochimaru`, `sprite_sheet`                  | A platform game: Nt Gamepad, Nt FM sound, a MIDI soundtrack and an OpenGL window |
-| `kellings/`   | `kellings`, `kellings_solve`                 | A puzzle game after Lemmings, for the desktop with Nt and for the browser with WebAssembly |
-| `raytracing/` | `pathtracer`                                 | A path tracer on the Vulkan ray tracing pipeline in a `QVulkanWindow`, with the RTX extensions |
+| Directory     | Program                                      | Shows                                                         | Guide |
+|---------------|----------------------------------------------|---------------------------------------------------------------|---|
+| `hello/`      | `hello`                                      | A `QCoreApplication` and a timer                              |  |
+| `signals/`    | `signals`                                    | The signal and slot patterns of the "Signals and Slots" guide |  |
+| `moc/`        | `moc_example`                                | `Q_OBJECT` classes processed by `ntmoc`, as with automoc      |  |
+| `test/`       | `tst_counter`                                | A test written with Nt Test                                   |  |
+| `gui/`        | `hello_window`, `painting`, `painter_bench`  | A window painted with `QPainter`, the scenes of the painting guide, a benchmark | [Using Nt GUI](https://open-nt.github.io/Nt6/nt-gui.html) |
+| `widgets/`    | `hello_widgets`, `gallery`, `render_widgets`, `render_material` | A form, a tour of the widgets, and widgets rendered to PNG, also in the Material 3 style | [Using Nt Widgets](https://open-nt.github.io/Nt6/nt-widgets.html) |
+| `svg/`        | `svg_viewer`                                 | Showing and converting an SVG file                            | [Using Nt SVG](https://open-nt.github.io/Nt6/nt-svg.html) |
+| `printsupport/` | `print_preview`                            | Printing, previewing and writing PDF with Nt Print Support    | [Using Nt Print Support](https://open-nt.github.io/Nt6/nt-printsupport.html) |
+| `opengl/`     | `glwindow`                                   | A window rendered with OpenGL and `QPainter`                  | [Using Nt OpenGL](https://open-nt.github.io/Nt6/nt-opengl.html) |
+| `vulkan/`     | `rtriangle`                                  | A triangle traced with the Vulkan ray tracing pipeline        | [Using Nt Vulkan](https://open-nt.github.io/Nt6/nt-vulkan.html) |
+| `charts/`     | `chart_dashboard`, `render_charts`           | A live dashboard of charts, and the pictures of the charts guide | [Using Nt Charts](https://open-nt.github.io/Nt6/nt-charts.html) |
+| `qml/`        | `hello_qml`, `js_scripting`                  | A QML document with a C++ type, and scripting with `QJSEngine` | [Using Nt Qml](https://open-nt.github.io/Nt6/nt-qml.html) |
+| `sql/`        | `contacts`                                   | An address book in an SQLite database                         | [Using Nt SQL](https://open-nt.github.io/Nt6/nt-sql.html) |
+| `serialport/` | `serialterm`                                 | A serial terminal                                             |  |
+| `websockets/` | `websocket_echo`                             | A WebSocket echo server and client                            |  |
+| `httpserver/` | `hello_server`                               | A small web service                                           |  |
+| `dbus/`       | `dbus_clock`                                 | A clock on the D-Bus session bus                              |  |
+| `gpio/`       | `ptt`                                        | A push-to-talk switch on a GPIO line                          |  |
+| `zephyr/displays/` | `nt_displays`                          | A GPIO-button menu on an SSD1322 OLED, an HD44780 LCD; Zephyr or Linux (ntdisplayemu) | [Nt on Zephyr](https://open-nt.github.io/Nt6/nt-zephyr.html) |
+| `gamepad/`    | `gamepadinfo`                                | What the gamepads do                                          |  |
+| `gltf/`       | `gltfinfo`                                   | What a glTF file holds                                        | [Using Nt glTF](https://open-nt.github.io/Nt6/nt-gltf.html) |
+| `multimedia/` | `audiodevices`, `audioplayer`, `decoder`, `recorder`, `camera`, `viewfinder` | Audio devices and playback, decoding, recording, the camera |  |
+| `fm/`         | `fmplay`, `fmqml`                            | FM sound effects and chip music, from C++ and from QML        | [Using Nt FM](https://open-nt.github.io/Nt6/nt-fm.html) |
+| `zephyr/`     | `hello`, `qemu`                              | Nt Core and Nt Network on Zephyr, built with west (see below) | [Nt on Zephyr](https://open-nt.github.io/Nt6/nt-zephyr.html) |
+| `platformer/` | `mochimaru`, `sprite_sheet`                  | A platform game: Nt Gamepad, Nt FM sound, a MIDI soundtrack and an OpenGL window |  |
+| `kellings/`   | `kellings`, `kellings_solve`                 | A puzzle game after Lemmings, for the desktop with Nt and for the browser with WebAssembly | [Nt on the Web](https://open-nt.github.io/Nt6/nt-wasm.html) |
+| `raytracing/` | `pathtracer`                                 | A path tracer on the Vulkan ray tracing pipeline in a `QVulkanWindow`, with the RTX extensions | [Using Nt Vulkan](https://open-nt.github.io/Nt6/nt-vulkan.html) |
 
 Without a display, run the graphical examples with `-platform offscreen`.
 
@@ -149,7 +165,7 @@ files, or a directory of them, work too) to play with your own MIDI soundtrack. 
 soundtrack come from the FM synthesizer of Nt FM; the controls come from Nt Gamepad.
 
 | Action        | Gamepad                | Keyboard          |
-|---------------|------------------------|-------------------|
+|---------------|------------------------|-------------------|---|
 | Move          | D-pad or left stick    | Arrows or WASD    |
 | Jump          | A                      | Space, Z or Up    |
 | Run           | X or B                 | X or Shift        |
