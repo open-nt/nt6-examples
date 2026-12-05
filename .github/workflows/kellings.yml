@@ -72,6 +72,7 @@ jobs:
           python3 -m http.server 8000 -d site >/dev/null 2>&1 &
           sleep 1
           node kellings/web/smoke.mjs http://localhost:8000/
+          node kellings/web/shots.mjs http://localhost:8000/ | grep '^SHOT'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
