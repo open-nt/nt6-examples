@@ -1,14 +1,36 @@
 // MIT License - see LICENSE
-//
-// A push-to-talk switch on a GPIO line, with an optional transmit LED on another. It prints
-// "TX on" while the switch is held and "TX off" when it is let go:
-//
-//   ptt PTT                          a line named PTT in the devicetree
-//   ptt gpiochip0:17 --led gpiochip0:18
-//   ptt gpiochip0:17 --time 10       quit after ten seconds
-//
-// The switch is taken to pull the line to ground when pressed, so the line is active low with
-// the pull-up turned on.
+/*!
+    \page ptt.html
+    \title Push to Talk
+    \brief A push-to-talk switch on a GPIO line, with an optional transmit LED on another.
+
+    A push-to-talk switch on a GPIO line, with an optional transmit LED on another. It prints "TX on" while the
+    switch is held and "TX off" when it is let go:
+
+    \badcode
+    ptt PTT                          a line named PTT in the devicetree
+    ptt gpiochip0:17 --led gpiochip0:18
+    ptt gpiochip0:17 --time 10       quit after ten seconds
+    \endcode
+
+    The switch is taken to pull the line to ground when pressed, so the line is active low with the pull-up turned
+    on.
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target ptt
+    build/ptt
+    \endcode
+
+    \section1 Classes used
+
+    QCommandLineOption, QCommandLineParser, QCoreApplication, QGpioLine, QObject, QTimer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/gpio/ptt.cpp}{gpio/ptt.cpp}
+*/
 
 #include <QtCore>
 #include <QtGpio>

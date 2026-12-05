@@ -1,8 +1,30 @@
 // MIT License - see LICENSE
-//
-// Draws every sprite of "Mochimaru no Daibouken" on one sheet, for review.
-//
-//   sprite_sheet [out.png] [--scale 6]
+/*!
+    \page sprite-sheet.html
+    \title Mochimaru Sprite Sheet
+    \brief Draws every sprite of "Mochimaru no Daibouken" on one sheet, for review.
+
+    Draws every sprite of "Mochimaru no Daibouken" on one sheet, for review.
+
+    \badcode
+    sprite_sheet [out.png] [--scale 6]
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target sprite_sheet
+    build/sprite_sheet
+    \endcode
+
+    \section1 Classes used
+
+    QColor, QFont, QGuiApplication, QImage, QPainter, QRect, QRgb, QString.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/platformer/sprite_sheet.cpp}{platformer/sprite_sheet.cpp}
+*/
 #include "sprites.h"
 
 #include <QFont>

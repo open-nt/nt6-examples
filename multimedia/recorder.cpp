@@ -1,9 +1,31 @@
 // MIT License - see LICENSE
-//
-// Records a few seconds from the default microphone to a WAV file.
-//
-//   recorder out.wav            record 5 seconds to out.wav
-//   recorder out.wav 10         record 10 seconds
+/*!
+    \page recorder.html
+    \title Audio Recorder
+    \brief Records a few seconds from the default microphone to a WAV file.
+
+    Records a few seconds from the default microphone to a WAV file.
+
+    \badcode
+    recorder out.wav            record 5 seconds to out.wav
+    recorder out.wav 10         record 10 seconds
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target recorder
+    build/recorder
+    \endcode
+
+    \section1 Classes used
+
+    QAudioInput, QCoreApplication, QMediaCaptureSession, QMediaRecorder, QObject, QStringList, QTimer, QUrl.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/multimedia/recorder.cpp}{multimedia/recorder.cpp}
+*/
 
 #include <QtCore>
 #include <QtMultimedia>

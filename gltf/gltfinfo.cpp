@@ -1,12 +1,33 @@
 // MIT License - see LICENSE
-//
-// Loads a glTF 2.0 file (.gltf or .glb) and prints what it holds: meshes and their triangles,
-// materials, textures, cameras and lights, and the instances of the default scene with their
-// world-space positions. A ray tracer builds one bottom-level acceleration structure per mesh and
-// one top-level instance per mesh instance printed here.
-//
-//   gltfinfo DamagedHelmet.glb
-//   gltfinfo Sponza/glTF/Sponza.gltf --instances
+/*!
+    \page gltfinfo.html
+    \title glTF Info
+    \brief Loads a glTF 2.0 file (.gltf or .glb) and prints what it holds.
+
+    Loads a glTF 2.0 file (.gltf or .glb) and prints what it holds: meshes and their triangles, materials, textures,
+    cameras and lights, and the instances of the default scene with their world-space positions. A ray tracer builds
+    one bottom-level acceleration structure per mesh and one top-level instance per mesh instance printed here.
+
+    \badcode
+    gltfinfo DamagedHelmet.glb
+    gltfinfo Sponza/glTF/Sponza.gltf --instances
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target gltfinfo
+    build/gltfinfo
+    \endcode
+
+    \section1 Classes used
+
+    QCommandLineOption, QCommandLineParser, QCoreApplication, QList, QVector3D.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/gltf/gltfinfo.cpp}{gltf/gltfinfo.cpp}
+*/
 
 #include <QtCore>
 #include <QtGltf>

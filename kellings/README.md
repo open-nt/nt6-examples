@@ -34,7 +34,7 @@ emcmake cmake -S kellings -B build-web -DKELLINGS_NT_SOURCE=$PWD/../Nt6 && cmake
 python3 -m http.server -d build-web      # then open http://localhost:8000/
 ```
 
-This makes `index.html`, `index.js` and `index.wasm`, which can be served from any static host. The canvas of `web/shell.html` is Nt's screen, and its buttons press the game's keys. Only the sound and the medals differ: on the web the sound plays through Web Audio and the medals are kept in `localStorage` (`web/platform.cpp`), where the desktop uses Nt FM and `QSettings` (`desktop/platform.cpp`). `.github/workflows/kellings.yml` builds it on every push and publishes it to GitHub Pages from `main`.
+This makes `index.html`, `index.js` and `index.wasm`, which can be served from any static host. The canvas of `web/shell.html` is Nt's screen, and its buttons press the game's keys. Only the sound and the medals differ: on the web the sound plays through Web Audio and the medals are kept in `localStorage` (`web/platform.cpp`), where the desktop uses Nt FM and `QSettings` (`desktop/platform.cpp`). `.github/workflows/kellings.yml` builds and plays it on every push, and `.github/workflows/pages.yml` publishes it from `main` at <https://open-nt.github.io/nt6-examples/kellings/>.
 
 ### Test
 

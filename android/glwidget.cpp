@@ -1,7 +1,23 @@
 // MIT License - see LICENSE
-//
-// A QOpenGLWidget in a widget window: OpenGL ES draws the background, QPainter the spinning square on top, and a
-// button and a label are ordinary widgets above it.
+/*!
+    \page android-glwidget.html
+    \title OpenGL Widget on Android
+    \brief A QOpenGLWidget in a widget window.
+
+    A QOpenGLWidget in a widget window: OpenGL ES draws the background, QPainter the spinning square on top, and a
+    button and a label are ordinary widgets above it.
+
+    \section1 Building and running
+
+    The target \c{qt_glwidget} of \c{android/}, a Qt 6 project that builds for the desktop with Qt or Nt, and for Android with Nt into an APK; see \l{Android examples}.
+
+    \section1 Classes used
+
+    QApplication, QColor, QElapsedTimer, QLabel, QObject, QOpenGLFunctions, QOpenGLWidget, QPainter, QPushButton,
+    QRectF, QTimer, QVBoxLayout, QWidget.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/android/glwidget.cpp}{android/glwidget.cpp}
+*/
 #include <QApplication>
 #include <QElapsedTimer>
 #include <QLabel>

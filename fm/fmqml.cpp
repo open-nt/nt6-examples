@@ -1,12 +1,35 @@
 // MIT License - see LICENSE
-//
-// fmqml: sound effects, a jingle and chip music from a QML document.
-//
-//   fmqml                 runs the document below for eight seconds
-//   fmqml game.qml        runs a document of your own
-//
-// The document plays a coin every second with a little random pitch, a looping engine hum whose
-// pitch follows a "speed" property, a jingle from a bank, and a laser on the emulated OPL2.
+/*!
+    \page fmqml.html
+    \title FM Sound from QML
+    \brief fmqml.
+
+    fmqml: sound effects, a jingle and chip music from a QML document.
+
+    \badcode
+    fmqml                 runs the document below for eight seconds
+    fmqml game.qml        runs a document of your own
+    \endcode
+
+    The document plays a coin every second with a little random pitch, a looping engine hum whose pitch follows a
+    "speed" property, a jingle from a bank, and a laser on the emulated OPL2.
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target fmqml
+    build/fmqml
+    \endcode
+
+    \section1 Classes used
+
+    QByteArray, QCoreApplication, QFile, QIODevice, QLatin1String, QObject, QQmlComponent, QQmlEngine, QString,
+    QTemporaryDir, QUrl.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/fm/fmqml.cpp}{fm/fmqml.cpp}
+*/
 #include <QtCore>
 #include <QtFMQml>
 #include <QtQml>

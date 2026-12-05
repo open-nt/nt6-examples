@@ -1,4 +1,26 @@
 // MIT License - see LICENSE
+/*!
+    \page tst-counter.html
+    \title Unit Test
+    \brief A test written with Nt Test as a Qt project writes one: QTest, QSignalSpy and data-driven tests.
+
+    A test class with private slots, each one a test function, run by \c{QTEST_MAIN}; \c{init()} runs before each
+    of them. It checks a counter with \c{QCOMPARE} and \c{QVERIFY}, watches its signal with QSignalSpy and uses a
+    data function for a table of cases. The \c{.moc} file is included at the end, as Qt's tests do.
+
+    \section1 Building and running
+
+    \badcode
+    cmake --build build --target tst_counter
+    ctest --test-dir build -R tst_counter       or run build/tst_counter for its output
+    \endcode
+
+    \section1 Classes used
+
+    QSignalSpy, QTest.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/test/tst_counter.cpp}{test/tst_counter.cpp}
+*/
 #include <QSignalSpy>
 #include <QTest>
 

@@ -1,7 +1,28 @@
 // MIT License - see LICENSE
-//
-// A window that you paint on: a circle follows the mouse, a click changes its color and Escape quits.
-// Run it with a display, or without one: `hello_window -platform offscreen`.
+/*!
+    \page hello-window.html
+    \title Hello Window
+    \brief A window that you paint on.
+
+    A window that you paint on: a circle follows the mouse, a click changes its color and Escape quits. Run it with
+    a display, or without one: \c{hello_window -platform offscreen}.
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target hello_window
+    build/hello_window
+    \endcode
+
+    \section1 Classes used
+
+    QBrush, QColor, QFont, QFontMetrics, QGuiApplication, QKeyEvent, QMouseEvent, QPaintEvent, QPainter, QPen,
+    QPoint, QRasterWindow, QRect.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/gui/hello_window.cpp}{gui/hello_window.cpp}
+*/
 #include <QFont>
 #include <QFontMetrics>
 #include <QGuiApplication>

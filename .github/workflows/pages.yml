@@ -1,0 +1,87 @@
+# MIT License - see LICENSE
+#
+# The GitHub Pages site of the examples (Settings -> Pages -> Source: GitHub Actions): the documentation, made with
+# NDoc from the \page comments at the top of each example (docs/ndoc.conf), at the root, and the browser version of
+# Kellings, built with Emscripten on Nt's wasm platform, under /kellings/. Pull requests build both and check the
+# documentation with --strict; pushes to main publish them.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: open-nt/Nt6
+          path: Nt6
+      - name: Build NDoc
+        # A single C++17 file with no dependencies.
+        run: g++ -std=c++17 -O2 -DNT_VERSION_STRING="\"$(cat Nt6/VERSION)\"" Nt6/tools/ndoc/main.cpp -o ndoc
+      - name: Generate the documentation
+        run: ./ndoc --strict -o site docs/ndoc.conf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs
+          path: site
+
+  kellings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: open-nt/Nt6
+          path: Nt6
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 4.0.10
+      - name: Build Kellings for the browser
+        run: |
+          emcmake cmake -S kellings -B build-web -DCMAKE_BUILD_TYPE=Release -DKELLINGS_NT_SOURCE=$PWD/Nt6
+          cmake --build build-web --target kellings_web
+          mkdir kellings-site
+          cp build-web/index.html build-web/index.js build-web/index.wasm kellings-site/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kellings-site
+          path: kellings-site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: [docs, kellings]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: docs
+          path: site
+      - uses: actions/download-artifact@v4
+        with:
+          name: kellings-site
+          path: site/kellings
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

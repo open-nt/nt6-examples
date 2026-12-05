@@ -1,10 +1,33 @@
 // MIT License - see LICENSE
-//
-// A QML document driving a C++ object: a thermostat whose target follows the hour of the day, with a
-// Timer, bindings, signal handlers and a type written in C++.
-//
-//   hello_qml               runs the embedded document for a few seconds
-//   hello_qml main.qml      runs a document of your own, with the Thermostat type available
+/*!
+    \page hello-qml.html
+    \title Hello QML
+    \brief A QML document driving a C++ object.
+
+    A QML document driving a C++ object: a thermostat whose target follows the hour of the day, with a Timer,
+    bindings, signal handlers and a type written in C++.
+
+    \badcode
+    hello_qml               runs the embedded document for a few seconds
+    hello_qml main.qml      runs a document of your own, with the Thermostat type available
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target hello_qml
+    build/hello_qml
+    \endcode
+
+    \section1 Classes used
+
+    QCoreApplication, QDebug, QObject, QQmlApplicationEngine, QQmlComponent, QQmlContext, QQmlEngine, QString,
+    QTimer, QUrl.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/qml/hello_qml.cpp}{qml/hello_qml.cpp}
+*/
 #include <QCoreApplication>
 #include <QDebug>
 #include <QQmlApplicationEngine>

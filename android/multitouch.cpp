@@ -1,8 +1,25 @@
 // MIT License - see LICENSE
-//
-// Fingers on a touch screen: a circle follows each one, and with two the label shows the distance between them and the
-// scale that a pinch gesture would make. A widget that sets Qt::WA_AcceptTouchEvents and accepts the QTouchEvent
-// events gets the whole sequence; the other widgets of an application get the first finger as the mouse.
+/*!
+    \page android-multitouch.html
+    \title Multitouch
+    \brief Fingers on a touch screen.
+
+    Fingers on a touch screen: a circle follows each one, and with two the label shows the distance between them and
+    the scale that a pinch gesture would make. A widget that sets Qt::WA_AcceptTouchEvents and accepts the
+    QTouchEvent events gets the whole sequence; the other widgets of an application get the first finger as the
+    mouse.
+
+    \section1 Building and running
+
+    The target \c{qt_multitouch} of \c{android/}, a Qt 6 project that builds for the desktop with Qt or Nt, and for Android with Nt into an APK; see \l{Android examples}.
+
+    \section1 Classes used
+
+    QApplication, QColor, QEvent, QEventPoint, QLabel, QPaintEvent, QPainter, QPointF, QRectF, QString, QTouchEvent,
+    QVBoxLayout, QWidget.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/android/multitouch.cpp}{android/multitouch.cpp}
+*/
 #include <QApplication>
 #include <QLabel>
 #include <QPainter>

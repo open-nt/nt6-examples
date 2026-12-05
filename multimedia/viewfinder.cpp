@@ -1,9 +1,32 @@
 // MIT License - see LICENSE
-//
-// Shows the default camera in a window, with a button that saves a picture in the current folder
-// and a check box that plays the microphone back on the speakers.
-//
-//   viewfinder
+/*!
+    \page viewfinder.html
+    \title Viewfinder
+    \brief Shows the default camera in a window, with a button that saves a picture in the current folder and a check box that plays the microphone back on the speakers.
+
+    Shows the default camera in a window, with a button that saves a picture in the current folder and a check box
+    that plays the microphone back on the speakers.
+
+    \badcode
+    viewfinder
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target viewfinder
+    build/viewfinder
+    \endcode
+
+    \section1 Classes used
+
+    QApplication, QAudioInput, QAudioOutput, QCamera, QCheckBox, QDir, QHBoxLayout, QImageCapture, QLabel,
+    QMediaCaptureSession, QObject, QPushButton, QString, QVBoxLayout, QVideoWidget, QWidget.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/multimedia/viewfinder.cpp}{multimedia/viewfinder.cpp}
+*/
 
 #include <QtMultimedia>
 #include <QtMultimediaWidgets>

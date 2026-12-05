@@ -1,11 +1,34 @@
 // MIT License - see LICENSE
-//
-// Lists the cameras and their formats, then streams from the default camera for a few seconds,
-// printing the frame rate, and saves a picture.
-//
-//   camera                      list, stream for 3 seconds, save a picture in the current folder
-//   camera --list               only list
-//   camera --seconds 10         stream for 10 seconds
+/*!
+    \page camera.html
+    \title Camera
+    \brief Lists the cameras and their formats, then streams from the default camera for a few seconds, printing the frame rate, and saves a picture.
+
+    Lists the cameras and their formats, then streams from the default camera for a few seconds, printing the frame
+    rate, and saves a picture.
+
+    \badcode
+    camera                      list, stream for 3 seconds, save a picture in the current folder
+    camera --list               only list
+    camera --seconds 10         stream for 10 seconds
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target camera
+    build/camera
+    \endcode
+
+    \section1 Classes used
+
+    QCamera, QCameraDevice, QCameraFormat, QCoreApplication, QDir, QImageCapture, QMediaCaptureSession,
+    QMediaDevices, QObject, QString, QStringList, QTimer, QVideoFrame, QVideoFrameFormat, QVideoSink.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/multimedia/camera.cpp}{multimedia/camera.cpp}
+*/
 
 #include <QtCore>
 #include <QtMultimedia>

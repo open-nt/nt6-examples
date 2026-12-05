@@ -1,19 +1,42 @@
 // MIT License - see LICENSE
-//
-// fmplay: plays or renders FM sound effects with Nt FM.
-//
-//   fmplay laser                     generate a laser and play it
-//   fmplay coin.json                 play a patch file
-//   fmplay explosion -o boom.wav     render to a WAV file instead
-//   fmplay pickup --chip opl2 --seed 7 --save pickup.json
-//   fmplay --demo                    a short tour: effects, a jingle, an engine loop and the OPL2
-//   fmplay --bench 32                render 32 voices as fast as possible and report the CPU load
-//   fmplay level1.vgz                play OPL2 or OPL3 music: VGM, VGZ, DRO or IMF
-//   fmplay level1.vgz -o level1.wav  render music to a WAV file
-//   fmplay piano.sbi                 play an AdLib instrument on the emulated OPL2
-//   fmplay song.mid                  play a MIDI file with the General MIDI FM instruments
-//   fmplay song.mid -o song.wav      render a MIDI file to a WAV file
-//   fmplay song.mid --chip opl3      play a MIDI file on the emulated OPL3, as a Sound Blaster would
+/*!
+    \page fmplay.html
+    \title FM Sound Effects
+    \brief fmplay.
+
+    fmplay: plays or renders FM sound effects with Nt FM.
+
+    \badcode
+    fmplay laser                     generate a laser and play it
+    fmplay coin.json                 play a patch file
+    fmplay explosion -o boom.wav     render to a WAV file instead
+    fmplay pickup --chip opl2 --seed 7 --save pickup.json
+    fmplay --demo                    a short tour: effects, a jingle, an engine loop and the OPL2
+    fmplay --bench 32                render 32 voices as fast as possible and report the CPU load
+    fmplay level1.vgz                play OPL2 or OPL3 music: VGM, VGZ, DRO or IMF
+    fmplay level1.vgz -o level1.wav  render music to a WAV file
+    fmplay piano.sbi                 play an AdLib instrument on the emulated OPL2
+    fmplay song.mid                  play a MIDI file with the General MIDI FM instruments
+    fmplay song.mid -o song.wav      render a MIDI file to a WAV file
+    fmplay song.mid --chip opl3      play a MIDI file on the emulated OPL3, as a Sound Blaster would
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target fmplay
+    build/fmplay
+    \endcode
+
+    \section1 Classes used
+
+    QByteArray, QCommandLineOption, QCommandLineParser, QCoreApplication, QDataStream, QElapsedTimer, QFile,
+    QFileInfo, QIODevice, QLatin1String, QObject, QString, QTimer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/fm/fmplay.cpp}{fm/fmplay.cpp}
+*/
 #include <QtCore>
 #include <QtFM>
 

@@ -1,14 +1,35 @@
 // MIT License - see LICENSE
-//
-// The Material 3 Expressive style of Nt (QMaterialStyle): buttons, a text field, check boxes, radio buttons,
-// switches, sliders, progress bars, tabs, combo boxes, menus, dialogs, a list, a button group, a split button, a
-// floating action button, a floating toolbar, button sizes, text fields, icon buttons, a top app bar, a navigation
-// bar, a snackbar, circular progress, chips, a card, a divider, a date picker, badges, a drawer, a bottom sheet, a
-// group box, a text editor and, on a wide screen, a navigation rail, in a scheme made from a seed color, light or
-// dark; also a vertical menu, a time picker with its dial, a docked date picker, half and standard sheets, a field of
-// several lines, sliders with an icon or from the middle, the full-screen search view, rows with check boxes, a
-// segmented list and a docked toolbar with a floating action button. With Qt, which has no such style, it builds and
-// runs in the default style.
+/*!
+    \page android-material.html
+    \title Material 3 Expressive
+    \brief The Material 3 Expressive style of Nt (QMaterialStyle).
+
+    The Material 3 Expressive style of Nt (QMaterialStyle): buttons, a text field, check boxes, radio buttons,
+    switches, sliders, progress bars, tabs, combo boxes, menus, dialogs, a list, a button group, a split button, a
+    floating action button, a floating toolbar, button sizes, text fields, icon buttons, a top app bar, a navigation
+    bar, a snackbar, circular progress, chips, a card, a divider, a date picker, badges, a drawer, a bottom sheet, a
+    group box, a text editor and, on a wide screen, a navigation rail, in a scheme made from a seed color, light or
+    dark; also a vertical menu, a time picker with its dial, a docked date picker, half and standard sheets, a field
+    of several lines, sliders with an icon or from the middle, the full-screen search view, rows with check boxes, a
+    segmented list and a docked toolbar with a floating action button. With Qt, which has no such style, it builds
+    and runs in the default style.
+
+    \section1 Building and running
+
+    The target \c{qt_material} of \c{android/}, a Qt 6 project that builds for the desktop with Qt or Nt, and for Android with Nt into an APK; see \l{Android examples}.
+
+    \section1 Classes used
+
+    QAbstractItemView, QAction, QApplication, QCalendarWidget, QCheckBox, QColor, QComboBox, QCompleter, QDate,
+    QDateEdit, QDialog, QDialogButtonBox, QEvent, QFont, QFrame, QGroupBox, QGuiApplication, QHBoxLayout, QIcon,
+    QLabel, QLatin1Char, QLatin1String, QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMaterialStyle,
+    QMaterialSymbols, QMenu, QMessageBox, QObject, QPlainTextEdit, QPoint, QProgressBar, QPushButton, QRadioButton,
+    QResizeEvent, QScrollArea, QScroller, QSize, QSlider, QSpinBox, QStatusBar, QString, QStringList,
+    QStringListModel, QStyleHints, QTabBar, QTabWidget, QTime, QTimeEdit, QToolBar, QToolButton, QVBoxLayout,
+    QVariantList, QWidget.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/android/material.cpp}{android/material.cpp}
+*/
 #include <QApplication>
 #include <QCalendarWidget>
 #include <QCheckBox>

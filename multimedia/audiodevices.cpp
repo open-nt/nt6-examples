@@ -1,10 +1,33 @@
 // MIT License - see LICENSE
-//
-// Lists the audio devices, then plays a one-second 440 Hz tone on the default output through a
-// QAudioSink in pull mode, and prints when devices are plugged in or out.
-//
-//   audiodevices              list, play the tone, and quit
-//   audiodevices --watch      keep running and report device changes
+/*!
+    \page audiodevices.html
+    \title Audio Devices
+    \brief Lists the audio devices, then plays a one-second 440 Hz tone on the default output through a QAudioSink in pull mode, and prints when devices are plugged in or out.
+
+    Lists the audio devices, then plays a one-second 440 Hz tone on the default output through a QAudioSink in pull
+    mode, and prints when devices are plugged in or out.
+
+    \badcode
+    audiodevices              list, play the tone, and quit
+    audiodevices --watch      keep running and report device changes
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target audiodevices
+    build/audiodevices
+    \endcode
+
+    \section1 Classes used
+
+    QAudioDevice, QAudioFormat, QAudioSink, QBuffer, QByteArray, QCoreApplication, QIODevice, QMediaDevices,
+    QObject.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/multimedia/audiodevices.cpp}{multimedia/audiodevices.cpp}
+*/
 
 #include <QtCore>
 #include <QtMultimedia>

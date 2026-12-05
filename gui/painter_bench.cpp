@@ -1,14 +1,39 @@
 // MIT License - see LICENSE
-//
-// A QPainter benchmark modeled on QCPainterBench. A live window draws the ruler, circles, bezier graphs, bars,
-// icons & text (and optionally flower) scene over and over and shows the frame rate; Up/Down doubles or halves
-// how many times the scene is rendered per frame, 1-6 toggle the tests, A toggles antialiasing and O switches
-// between the raster and the OpenGL paint engine (4x MSAA, no vsync unless --vsync).
-// With --batch it instead renders 1, 2, 4, 8, ... times per frame to an image and prints a table.
-//
-//   painter_bench [--tests ruler,circles,bezier,bars,icons,flower] [--size 1280x720] [--no-aa] [--opengl] [--vsync]
-//                 [--count N] [--log] [--duration SECONDS]
-//   painter_bench --batch [-platform offscreen] [--frames 60] [--max-count 64] [same options]
+/*!
+    \page painter-bench.html
+    \title Painter Benchmark
+    \brief A QPainter benchmark modeled on QCPainterBench.
+
+    A QPainter benchmark modeled on QCPainterBench. A live window draws the ruler, circles, bezier graphs, bars,
+    icons & text (and optionally flower) scene over and over and shows the frame rate; Up/Down doubles or halves how
+    many times the scene is rendered per frame, 1-6 toggle the tests, A toggles antialiasing and O switches between
+    the raster and the OpenGL paint engine (4x MSAA, no vsync unless --vsync). With --batch it instead renders 1, 2,
+    4, 8, ... times per frame to an image and prints a table.
+
+    \badcode
+    painter_bench [--tests ruler,circles,bezier,bars,icons,flower] [--size 1280x720] [--no-aa] [--opengl] [--vsync]
+                  [--count N] [--log] [--duration SECONDS]
+    painter_bench --batch [-platform offscreen] [--frames 60] [--max-count 64] [same options]
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target painter_bench
+    build/painter_bench
+    \endcode
+
+    \section1 Classes used
+
+    QBrush, QByteArray, QColor, QElapsedTimer, QEventLoop, QFont, QGuiApplication, QImage, QKeyEvent,
+    QLinearGradient, QMouseEvent, QObject, QOpenGLContext, QOpenGLFunctions, QOpenGLWindow, QPaintEvent, QPainter,
+    QPainterPath, QPen, QPointF, QRasterWindow, QRectF, QSize, QString, QStringList, QSurfaceFormat, QTimer,
+    QWindow.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/gui/painter_bench.cpp}{gui/painter_bench.cpp}
+*/
 #include <QElapsedTimer>
 #include <QGuiApplication>
 #include <QImage>

@@ -1,16 +1,40 @@
 // MIT License - see LICENSE
-//
-// A small web service with Nt HTTP Server. Run it and open the address it prints:
-//
-//   hello_server [port]
-//
-//   curl http://127.0.0.1:8080/
-//   curl http://127.0.0.1:8080/hello/Nt
-//   curl http://127.0.0.1:8080/square/12
-//   curl -X POST -d '{"a": 2, "b": 3}' http://127.0.0.1:8080/add
-//   curl http://127.0.0.1:8080/count
-//   curl http://127.0.0.1:8080/files/hello_server.cpp
-//   websocket_echo client ws://127.0.0.1:8080/ws hello     (a WebSocket on the same port)
+/*!
+    \page hello-server.html
+    \title Hello Server
+    \brief A small web service with Nt HTTP Server.
+
+    A small web service with Nt HTTP Server. Run it and open the address it prints:
+
+    \badcode
+    hello_server [port]
+
+    curl http://127.0.0.1:8080/
+    curl http://127.0.0.1:8080/hello/Nt
+    curl http://127.0.0.1:8080/square/12
+    curl -X POST -d '{"a": 2, "b": 3}' http://127.0.0.1:8080/add
+    curl http://127.0.0.1:8080/count
+    curl http://127.0.0.1:8080/files/hello_server.cpp
+    websocket_echo client ws://127.0.0.1:8080/ws hello     (a WebSocket on the same port)
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target hello_server
+    build/hello_server
+    \endcode
+
+    \section1 Classes used
+
+    QByteArray, QCoreApplication, QFile, QFileInfo, QHostAddress, QHttpHeaders, QHttpServer, QHttpServerRequest,
+    QHttpServerResponder, QHttpServerResponse, QHttpServerWebSocketUpgradeResponse, QIODevice, QJsonDocument,
+    QJsonObject, QObject, QString, QTcpServer, QTimer, QWebSocket.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/httpserver/hello_server.cpp}{httpserver/hello_server.cpp}
+*/
 #include <QtCore>
 #include <QtHttpServer>
 #include <QtNetwork>

@@ -1,12 +1,46 @@
 // MIT License - see LICENSE
-//
-// Renders every widget of Nt Widgets in its states, in the light color scheme, to PNG files: the pictures in the
-// reference documentation. It needs no display, since it paints with QWidget::render() on the offscreen platform.
-//
-//   render_widgets <directory>      writes <directory>/widgets/<class>.png
-//
-// The CMake target `widget_images` runs it into doc/images. The PNG encoder at the top is all there is to it: Nt has
-// no image file support yet.
+/*!
+    \page render-widgets.html
+    \title Rendering the Widget Pictures
+    \brief Renders every widget of Nt Widgets in its states, in the light color scheme, to PNG files.
+
+    Renders every widget of Nt Widgets in its states, in the light color scheme, to PNG files: the pictures in the
+    reference documentation. It needs no display, since it paints with QWidget::render() on the offscreen platform.
+
+    \badcode
+    render_widgets <directory>      writes <directory>/widgets/<class>.png
+    \endcode
+
+    The CMake target \c{widget_images} runs it into doc/images. The PNG encoder at the top is all there is to it: Nt
+    has no image file support yet.
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target render_widgets
+    build/render_widgets
+    \endcode
+
+    \section1 Classes used
+
+    QAction, QActionGroup, QApplication, QBoxLayout, QBrush, QCalendarWidget, QCheckBox, QColor, QColorDialog,
+    QColumnView, QComboBox, QCommandLinkButton, QCoreApplication, QDate, QDateEdit, QDateTime, QDateTimeEdit, QDial,
+    QDialog, QDialogButtonBox, QDockWidget, QDoubleSpinBox, QErrorMessage, QFileDialog, QFocusFrame, QFont,
+    QFontComboBox, QFontDialog, QFormLayout, QFrame, QGraphicsEllipseItem, QGraphicsRectItem, QGraphicsScene,
+    QGraphicsSimpleTextItem, QGraphicsView, QGridLayout, QGroupBox, QHBoxLayout, QHeaderView, QImage, QInputDialog,
+    QKeySequence, QKeySequenceEdit, QLCDNumber, QLabel, QLineEdit, QListView, QListWidget, QMainWindow, QMdiArea,
+    QMdiSubWindow, QMenu, QMenuBar, QMessageBox, QObject, QPainter, QPen, QPixmap, QPlainTextEdit, QPoint,
+    QProgressBar, QProgressDialog, QPushButton, QRadioButton, QRect, QRgb, QRubberBand, QScrollArea, QScrollBar,
+    QSize, QSizeGrip, QSizePolicy, QSlider, QSpinBox, QSplashScreen, QSplitter, QStackedWidget, QStandardItem,
+    QStandardItemModel, QStatusBar, QString, QStringList, QStringListModel, QStyleHints, QTabBar, QTabWidget,
+    QTableView, QTableWidget, QTableWidgetItem, QTextBrowser, QTextCursor, QTextEdit, QTime, QTimeEdit, QToolBar,
+    QToolBox, QToolButton, QToolTip, QTreeView, QTreeWidget, QTreeWidgetItem, QUndoCommand, QUndoStack, QUndoView,
+    QVBoxLayout, QWidget, QWizard, QWizardPage.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/widgets/render_widgets.cpp}{widgets/render_widgets.cpp}
+*/
 #include <QApplication>
 #include <QCalendarWidget>
 #include <QColorDialog>

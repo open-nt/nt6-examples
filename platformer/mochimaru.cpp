@@ -1,17 +1,42 @@
 // MIT License - see LICENSE
-//
-// Mochimaru no Daibouken: a small platform game. Run through three stages, stomp the Poyo, Kurimaru and
-// Kamekichi, dodge the Fuwari, and meet Fuku-chan at the torii gate.
-//
-//   mochimaru                          play with the built-in soundtrack
-//   mochimaru song.mid [more.mid ...]  play with MIDI files as the soundtrack (a directory works too)
-//   mochimaru --level 2                start at stage 2
-//   mochimaru --autoplay --shot out.png --frames 600 --level 1     render a frame offscreen, for checking
-//
-// Gamepad (Nt Gamepad): d-pad or left stick moves, A jumps, X or B runs, Start pauses, Select toggles the music, Y
-// plays the next song. Keyboard: arrows or WASD, Space or Z jump, X or Shift run, Esc or Enter pauses and shows the
-// keys, M and N for the music, Alt+Enter for fullscreen, Q quits from the pause screen. Sound effects and the
-// soundtrack are made by the FM synthesizer of Nt FM.
+/*!
+    \page mochimaru.html
+    \title Mochimaru no Daibouken
+    \brief Mochimaru no Daibouken.
+
+    Mochimaru no Daibouken: a small platform game. Run through three stages, stomp the Poyo, Kurimaru and Kamekichi,
+    dodge the Fuwari, and meet Fuku-chan at the torii gate.
+
+    \badcode
+    mochimaru                          play with the built-in soundtrack
+    mochimaru song.mid [more.mid ...]  play with MIDI files as the soundtrack (a directory works too)
+    mochimaru --level 2                start at stage 2
+    mochimaru --autoplay --shot out.png --frames 600 --level 1     render a frame offscreen, for checking
+    \endcode
+
+    Gamepad (Nt Gamepad): d-pad or left stick moves, A jumps, X or B runs, Start pauses, Select toggles the music, Y
+    plays the next song. Keyboard: arrows or WASD, Space or Z jump, X or Shift run, Esc or Enter pauses and shows
+    the keys, M and N for the music, Alt+Enter for fullscreen, Q quits from the pause screen. Sound effects and the
+    soundtrack are made by the FM synthesizer of Nt FM.
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target mochimaru
+    build/mochimaru
+    \endcode
+
+    \section1 Classes used
+
+    QByteArray, QChar, QColor, QCommandLineOption, QCommandLineParser, QCursor, QDir, QElapsedTimer, QFile,
+    QFileInfo, QFocusEvent, QFont, QGamepad, QGamepadManager, QGuiApplication, QHash, QIODevice, QImage, QKeyEvent,
+    QLineF, QList, QObject, QOpenGLWindow, QPainter, QPointF, QProcess, QRandomGenerator, QRect, QRectF, QSize,
+    QString, QStringList, QSurfaceFormat, QTimer, QTransform.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/platformer/mochimaru.cpp}{platformer/mochimaru.cpp}
+*/
 #include "sprites.h"
 
 #include <QtCore>
