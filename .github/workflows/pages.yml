@@ -2,7 +2,8 @@
 #
 # The GitHub Pages site of the examples (Settings -> Pages -> Source: GitHub Actions): the documentation, made with
 # NDoc from the \page comments at the top of each example (docs/ndoc.conf), at the root, and the browser version of
-# Kellings, built with Emscripten on Nt's wasm platform, under /kellings/. Pull requests build both and check the
+# Kellings, built with Emscripten on Nt's wasm platform, under /kellings/; with a droplet configured, Kellings goes
+# there too (job droplet). Pull requests build both and check the
 # documentation with --strict; pushes to main publish them.
 name: Pages
 
@@ -88,3 +89,30 @@ jobs:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Copies Kellings to a DigitalOcean droplet as well (see kellings/deploy/setup-droplet.sh). Skipped until the
+  # repository has the variable DO_HOST (the droplet's address) and the secret DO_SSH_KEY (a key of its "deploy" user).
+  droplet:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DO_HOST != ''
+    needs: kellings
+    runs-on: ubuntu-latest
+    concurrency:
+      group: droplet
+      cancel-in-progress: true
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: kellings-site
+          path: site
+      - name: Copy to the droplet
+        env:
+          DO_HOST: ${{ vars.DO_HOST }}
+          DO_USER: ${{ vars.DO_USER || 'deploy' }}
+          DO_SSH_KEY: ${{ secrets.DO_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DO_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "$DO_HOST" >> ~/.ssh/known_hosts
+          rsync -az --delete -e "ssh -i ~/.ssh/id_deploy" site/ "$DO_USER@$DO_HOST:/var/www/kellings/"
+          curl -fsS -o /dev/null "http://$DO_HOST/index.wasm" -w "index.wasm: %{http_code} %{content_type}\n"
