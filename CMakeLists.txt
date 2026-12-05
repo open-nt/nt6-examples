@@ -112,6 +112,16 @@ endif()
 add_executable(svg_viewer svg/svg_viewer.cpp)
 target_link_libraries(svg_viewer PRIVATE Nt6::SvgWidgets)
 
+# Prints a report through the print dialog, the preview or to a PDF file; see "Using Nt Print Support".
+if(TARGET Nt6::PrintSupport)
+    add_executable(print_preview printsupport/print_preview.cpp)
+    target_link_libraries(print_preview PRIVATE Nt6::PrintSupport)
+    add_test(NAME print_preview COMMAND print_preview --pdf ${CMAKE_CURRENT_BINARY_DIR}/print_preview.pdf)
+    set_tests_properties(print_preview PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+else()
+    message(STATUS "Nt Print Support is not in the installed Nt: leaving out print_preview")
+endif()
+
 # A serial terminal; see "Using Nt Serial Port" in the documentation.
 add_executable(serialterm serialport/serialterm.cpp)
 target_link_libraries(serialterm PRIVATE Nt6::SerialPort)

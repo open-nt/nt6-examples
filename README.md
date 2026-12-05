@@ -49,6 +49,7 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 | `gui/`        | `hello_window`, `painting`, `painter_bench`  | A window painted with `QPainter`, the scenes of the painting guide, a benchmark |
 | `widgets/`    | `hello_widgets`, `gallery`, `render_widgets`, `render_material` | A form, a tour of the widgets, and widgets rendered to PNG, also in the Material 3 style |
 | `svg/`        | `svg_viewer`                                 | Showing and converting an SVG file                            |
+| `printsupport/` | `print_preview`                            | Printing, previewing and writing PDF with Nt Print Support    |
 | `opengl/`     | `glwindow`                                   | A window rendered with OpenGL and `QPainter`                  |
 | `vulkan/`     | `rtriangle`                                  | A triangle traced with the Vulkan ray tracing pipeline        |
 | `charts/`     | `chart_dashboard`, `render_charts`           | A live dashboard of charts, and the pictures of the charts guide |
