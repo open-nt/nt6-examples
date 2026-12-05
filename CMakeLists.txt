@@ -79,6 +79,15 @@ target_link_libraries(sprite_sheet PRIVATE Nt6::Gui)
 add_executable(mochimaru platformer/mochimaru.cpp platformer/sprites.h)
 target_link_libraries(mochimaru PRIVATE Nt6::Gui Nt6::OpenGL Nt6::Gamepad Nt6::FM xcb)
 
+# Kellings, a puzzle game after Lemmings: a C++ core shared by an Nt desktop front end (QRasterWindow, Nt FM) and a
+# WebAssembly one for the browser (kellings/web, built with Emscripten; see kellings/README.md). kellings_solve plays
+# every level with its demo solution.
+if(TARGET Nt6::FM)
+    add_subdirectory(kellings)
+else()
+    message(STATUS "No Nt6::FM: kellings is left out")
+endif()
+
 # A progressive path tracer on the Vulkan ray tracing pipeline, with NVIDIA shader execution reordering, ray tracing
 # position fetch and procedural spheres; see "Using Nt Vulkan" in the documentation. The SPIR-V shaders are checked in
 # (raytracing/shaders/compile.sh rebuilds them with glslc). Needs an Nt built with the Vulkan headers.

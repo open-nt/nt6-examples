@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- MIT License - see LICENSE. The page around the WebAssembly build of Kellings; Emscripten puts its script at
+     the SCRIPT marker below. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kellings</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#120a08;color:#f3e6d2;font:16px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px}
+.crt{background:#1d1410;border-radius:18px;padding:clamp(6px,1.5vw,16px);box-shadow:0 12px 0 #5e200c,inset 0 0 0 3px #3a2a1f;width:min(100%,calc((100vh - 140px) * 320 / 230),960px)}
+canvas{display:block;width:100%;aspect-ratio:320/230;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:6px;cursor:none;touch-action:none;background:#000}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid #5e3a22;background:#2a1a12;color:#f3e6d2;cursor:pointer}
+button:hover,button:focus-visible{border-color:#ffd23f;outline:none}
+p{margin:0;font-size:14px;color:#c8b49c;text-align:center;max-width:72ch}
+#status{font-size:14px;color:#c8b49c}
+</style>
+</head>
+<body>
+<div class="crt"><canvas id="game" width="320" height="230" tabindex="0" aria-label="Kellings game screen"></canvas></div>
+<div id="status">Loading…</div>
+<div class="bar">
+ <button data-act="0">Smoko (pause)</button>
+ <button data-act="1">Hoon mode (×3)</button>
+ <button data-act="2">Restart level</button>
+ <button data-act="3">Levels</button>
+ <button data-act="sound">Sound: on</button>
+</div>
+<p>Pick a skill on the toolbar, then click a Kelly. Click a Blocker to stand her down. Scroll with the arrow keys, by
+pushing the mouse against the screen edge, by dragging, or with the mini-map. Keys: 1–8 skills, P pause, F fast,
++/− pour rate, R restart, Esc levels, M sound. Built with the Kellings core from
+<a href="https://github.com/open-nt/nt6-examples" style="color:#ffd23f">nt6-examples</a>.</p>
+<script>
+// Sound effects with Web Audio, in the order of kl::Sfx: click, assign, deny, hatch, cheers, pop, splash, oi, win, lose.
+window.KellingsSound = (() => {
+  let ac = null;
+  const ctx = () => { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } return ac; };
+  function tone(f, d, type = 'square', vol = .06, slide = 0, when = 0) {
+    const a = ctx(); if (!a) return;
+    const t = a.currentTime + when, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f + slide), t + d);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .02);
+  }
+  function noise(d, vol = .08) {
+    const a = ctx(); if (!a) return;
+    const b = a.createBuffer(1, a.sampleRate * d, a.sampleRate), ch = b.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length);
+    const s = a.createBufferSource(), g = a.createGain(); g.gain.value = vol; s.buffer = b; s.connect(g).connect(a.destination); s.start();
+  }
+  const fx = [
+    () => tone(880, .05, 'square', .04),
+    () => { tone(660, .06); tone(990, .08, 'square', .05, 0, .05); },
+    () => tone(160, .12, 'sawtooth', .05),
+    () => { tone(220, .15, 'triangle', .08, -80); tone(330, .2, 'square', .05, 0, .15); tone(440, .25, 'square', .05, 0, .3); },
+    () => { tone(1320, .06, 'triangle', .06); tone(1760, .1, 'triangle', .05, 0, .06); },
+    () => { noise(.18, .12); tone(900, .1, 'square', .05, -600); },
+    () => noise(.3, .08),
+    () => { tone(300, .08, 'square', .06); tone(240, .12, 'square', .06, 0, .08); },
+    () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .16, 'square', .05, 0, i * .13)),
+    () => [392, 330, 262, 196].forEach((f, i) => tone(f, .2, 'triangle', .06, 0, i * .16)),
+  ];
+  return {
+    unlock() { const a = ctx(); if (a && a.state === 'suspended') a.resume(); },
+    play(id) { if (fx[id]) fx[id](); },
+  };
+})();
+['pointerdown', 'keydown', 'touchstart'].forEach(e => addEventListener(e, () => KellingsSound.unlock(), {passive: true}));
+
+var Module = {
+  canvas: document.getElementById('game'),
+  onRuntimeInitialized() {
+    document.getElementById('status').remove();
+    document.getElementById('game').focus();
+    document.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
+      const a = b.dataset.act;
+      Module.ccall('kellings_button', null, ['number'], [a === 'sound' ? 4 : +a]);
+      document.getElementById('game').focus();
+    }));
+  },
+  setStatus(s) { const e = document.getElementById('status'); if (e && s) e.textContent = s; },
+};
+</script>
+{{{ SCRIPT }}}
+</body>
+</html>

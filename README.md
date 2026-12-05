@@ -66,6 +66,7 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 | `fm/`         | `fmplay`, `fmqml`                            | FM sound effects and chip music, from C++ and from QML        |
 | `zephyr/`     | `hello`, `qemu`                              | Nt Core and Nt Network on Zephyr, built with west (see below) |
 | `platformer/` | `mochimaru`, `sprite_sheet`                  | A platform game: Nt Gamepad, Nt FM sound, a MIDI soundtrack and an OpenGL window |
+| `kellings/`   | `kellings`, `kellings_solve`                 | A puzzle game after Lemmings, for the desktop with Nt and for the browser with WebAssembly |
 | `raytracing/` | `pathtracer`                                 | A path tracer on the Vulkan ray tracing pipeline in a `QVulkanWindow`, with the RTX extensions |
 
 Without a display, run the graphical examples with `-platform offscreen`.
@@ -105,6 +106,24 @@ never reads. One request after another works, and the same sample runs reliably 
 Under QEMU the page is at `http://127.0.0.1:8080/` when QEMU forwards the port (see the guide).
 
 The guide [Nt on Zephyr](https://open-nt.github.io/Nt6/nt-zephyr.html) has the details.
+
+## Kellings
+
+<p align="center"><img src="kellings/kellings.png" alt="Kellings: the title screen, Kelly in a polka-dot cocktail dress with a pink cocktail in front of an outback sunset" width="640"></p>
+
+`kellings/` is a puzzle game after *Lemmings*. A mob of Kellys walks straight ahead until you hand out skills: Croc
+Grip, Brolly Glide, Bubbly Pop, Oi! Stop, Crate Stacker, Bat Basher, Opal Miner and Fossicker. There are twelve
+scrolling levels across the outback and Brisbane, all pixel terrain that can be dug, bashed, mined and built on. The game is a small C++
+core with two front ends: `build/kellings` for the desktop, built with Nt (a `QRasterWindow`, Nt FM sound effects,
+`QSettings`), and a WebAssembly build for the browser:
+
+```sh
+emcmake cmake -S kellings -B build-web && cmake --build build-web
+python3 -m http.server -d build-web      # then open http://localhost:8000/
+```
+
+`kellings_solve` plays every level with its demo solution as a test. [kellings/README.md](kellings/README.md) has the
+controls and how levels are made.
 
 ## Mochimaru no Daibouken
 
