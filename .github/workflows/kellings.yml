@@ -51,13 +51,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Nt's wasm platform: open-nt/Nt6 pull request 20 until it is merged.
+      - uses: actions/checkout@v4
+        with:
+          repository: open-nt/Nt6
+          ref: wasm
+          path: Nt6
       - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 4.0.10
       - name: Build for the browser
         run: |
-          emcmake cmake -S kellings -B build-web -DCMAKE_BUILD_TYPE=Release
+          emcmake cmake -S kellings -B build-web -DCMAKE_BUILD_TYPE=Release -DKELLINGS_NT_SOURCE=$PWD/Nt6
           cmake --build build-web --target kellings_web
           mkdir site
           cp build-web/index.html build-web/index.js build-web/index.wasm site/
+      - name: Play in headless Chrome
+        run: |
+          npm install --no-save --no-package-lock puppeteer-core@24
+          python3 -m http.server 8000 -d site >/dev/null 2>&1 &
+          sleep 1
+          node kellings/web/smoke.mjs http://localhost:8000/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kellings-web-shot
+          path: kellings-web.png
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

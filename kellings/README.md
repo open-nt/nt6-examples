@@ -27,14 +27,14 @@ Medals are kept with `QSettings`. F11 or Alt+Enter toggles full screen.
 
 ### Browser (WebAssembly)
 
-Nt has no WebAssembly platform yet, so the browser build uses the game core directly, compiled with [Emscripten](https://emscripten.org):
+The browser build is the same Nt front end, running on Nt's `wasm` platform (open-nt/Nt6 pull request 20 until it is merged). It is built with [Emscripten](https://emscripten.org) against the source of Nt:
 
 ```sh
-emcmake cmake -S kellings -B build-web && cmake --build build-web
+emcmake cmake -S kellings -B build-web -DKELLINGS_NT_SOURCE=$PWD/../Nt6 && cmake --build build-web
 python3 -m http.server -d build-web      # then open http://localhost:8000/
 ```
 
-This makes `index.html`, `index.js` and `index.wasm`, which can be served from any static host. The browser build plays its sound with Web Audio and keeps medals in `localStorage`. `.github/workflows/kellings.yml` builds it on every push and publishes it to GitHub Pages from `main`.
+This makes `index.html`, `index.js` and `index.wasm`, which can be served from any static host. The canvas of `web/shell.html` is Nt's screen, and its buttons press the game's keys. Only the sound and the medals differ: on the web the sound plays through Web Audio and the medals are kept in `localStorage` (`web/platform.cpp`), where the desktop uses Nt FM and `QSettings` (`desktop/platform.cpp`). `.github/workflows/kellings.yml` builds it on every push and publishes it to GitHub Pages from `main`.
 
 ### Test
 
@@ -79,8 +79,11 @@ core/gfx.*       palette, Kelly's 10x13 sprite, the 3x5 font, props
 core/world.*     World: a level as a pixel mask, the Kellys, their skills, drawing, the camera
 core/levels.*    the level planner and the twelve levels
 core/game.*      screens, toolbar, input, ticking at 12.5 Hz, the big title Kelly
-desktop/main.cpp the Nt front end
-web/main.cpp     the Emscripten front end, with web/shell.html around it
+desktop/main.cpp the Nt front end, for the desktop and the browser
+desktop/platform.* sound and medals on the desktop: Nt FM and QSettings
+web/platform.cpp sound and medals in the browser: Web Audio and localStorage
+web/shell.html   the page around the browser build; its canvas is Nt's screen
+web/smoke.mjs    plays the browser build in headless Chrome (CI)
 tests/solve.cpp  plays every level with its demo solution
 ```
 

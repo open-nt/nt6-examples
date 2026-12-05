@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- MIT License - see LICENSE. The page around the WebAssembly build of Kellings; Emscripten puts its script at
-     the SCRIPT marker below. -->
+<!-- MIT License - see LICENSE. The page around the WebAssembly build of Kellings, which runs on Nt's wasm platform
+     with this page's canvas as its screen; Emscripten puts its script at the SCRIPT marker below. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -23,15 +23,15 @@ p{margin:0;font-size:14px;color:#c8b49c;text-align:center;max-width:72ch}
 <div class="crt"><canvas id="game" width="320" height="230" tabindex="0" aria-label="Kellings game screen"></canvas></div>
 <div id="status">Loading…</div>
 <div class="bar">
- <button data-act="0">Smoko (pause)</button>
- <button data-act="1">Hoon mode (×3)</button>
- <button data-act="2">Restart level</button>
- <button data-act="3">Levels</button>
- <button data-act="sound">Sound: on</button>
+ <button data-key="p">Smoko (pause)</button>
+ <button data-key="f">Hoon mode (×3)</button>
+ <button data-key="r">Restart level</button>
+ <button data-key="Escape">Levels</button>
+ <button data-key="m">Sound: on</button>
 </div>
 <p>Pick a skill on the toolbar, then click a Kelly. Click a Blocker to stand her down. Scroll with the arrow keys, by
 pushing the mouse against the screen edge, by dragging, or with the mini-map. Keys: 1–8 skills, P pause, F fast,
-+/− pour rate, R restart, Esc levels, M sound. Built with the Kellings core from
++/− pour rate, R restart, Esc levels, M sound. Built with Nt, whose wasm platform runs it in the page, from
 <a href="https://github.com/open-nt/nt6-examples" style="color:#ffd23f">nt6-examples</a>.</p>
 <script>
 // Sound effects with Web Audio, in the order of kl::Sfx: click, assign, deny, hatch, cheers, pop, splash, oi, win, lose.
@@ -71,19 +71,22 @@ window.KellingsSound = (() => {
 })();
 ['pointerdown', 'keydown', 'touchstart'].forEach(e => addEventListener(e, () => KellingsSound.unlock(), {passive: true}));
 
+// The game is a window of Nt's wasm platform, and this canvas is its screen. The buttons press the game's keys.
 var Module = {
   canvas: document.getElementById('game'),
   onRuntimeInitialized() {
     document.getElementById('status').remove();
     document.getElementById('game').focus();
-    document.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
-      const a = b.dataset.act;
-      Module.ccall('kellings_button', null, ['number'], [a === 'sound' ? 4 : +a]);
-      document.getElementById('game').focus();
-    }));
   },
   setStatus(s) { const e = document.getElementById('status'); if (e && s) e.textContent = s; },
 };
+const keyCodes = {p: 'KeyP', f: 'KeyF', r: 'KeyR', m: 'KeyM', Escape: 'Escape'};
+document.querySelectorAll('[data-key]').forEach(b => b.addEventListener('click', () => {
+  const key = b.dataset.key, init = {key, code: keyCodes[key], bubbles: true};
+  dispatchEvent(new KeyboardEvent('keydown', init));
+  dispatchEvent(new KeyboardEvent('keyup', init));
+  document.getElementById('game').focus();
+}));
 </script>
 {{{ SCRIPT }}}
 </body>

@@ -114,11 +114,11 @@ The guide [Nt on Zephyr](https://open-nt.github.io/Nt6/nt-zephyr.html) has the d
 `kellings/` is a puzzle game after *Lemmings*. A mob of Kellys walks straight ahead until you hand out skills: Croc
 Grip, Brolly Glide, Bubbly Pop, Oi! Stop, Crate Stacker, Bat Basher, Opal Miner and Fossicker. There are twelve
 scrolling levels across the outback and Brisbane, all pixel terrain that can be dug, bashed, mined and built on. The game is a small C++
-core with two front ends: `build/kellings` for the desktop, built with Nt (a `QRasterWindow`, Nt FM sound effects,
-`QSettings`), and a WebAssembly build for the browser:
+core with one Nt front end (a `QRasterWindow`): `build/kellings` for the desktop, with Nt FM sound effects and
+`QSettings`, and a WebAssembly build for the browser on Nt's `wasm` platform:
 
 ```sh
-emcmake cmake -S kellings -B build-web && cmake --build build-web
+emcmake cmake -S kellings -B build-web -DKELLINGS_NT_SOURCE=$PWD/../Nt6 && cmake --build build-web
 python3 -m http.server -d build-web      # then open http://localhost:8000/
 ```
 
