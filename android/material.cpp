@@ -22,11 +22,10 @@
 
     QAbstractItemView, QAction, QApplication, QCalendarWidget, QCheckBox, QColor, QComboBox, QCompleter, QDate,
     QDateEdit, QDialog, QDialogButtonBox, QEvent, QFont, QFrame, QGroupBox, QGuiApplication, QHBoxLayout, QIcon,
-    QLabel, QLatin1Char, QLatin1String, QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMaterialStyle,
-    QMaterialSymbols, QMenu, QMessageBox, QObject, QPlainTextEdit, QPoint, QProgressBar, QPushButton, QRadioButton,
-    QResizeEvent, QScrollArea, QScroller, QSize, QSlider, QSpinBox, QStatusBar, QString, QStringList,
-    QStringListModel, QStyleHints, QTabBar, QTabWidget, QTime, QTimeEdit, QToolBar, QToolButton, QVBoxLayout,
-    QVariantList, QWidget.
+    QLabel, QLatin1Char, QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMaterialStyle, QMaterialSymbols,
+    QMenu, QMessageBox, QObject, QPlainTextEdit, QPoint, QProgressBar, QPushButton, QRadioButton, QResizeEvent,
+    QScrollArea, QScroller, QSize, QSlider, QSpinBox, QStatusBar, QString, QStringList, QStringListModel,
+    QStyleHints, QTabBar, QTabWidget, QTime, QTimeEdit, QToolBar, QToolButton, QVBoxLayout, QWidget.
 
     Source: \l{https://github.com/open-nt/nt6-examples/blob/main/android/material.cpp}{android/material.cpp}
 */

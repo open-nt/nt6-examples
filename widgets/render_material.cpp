@@ -29,11 +29,10 @@
 
     QAction, QApplication, QCalendarWidget, QChar, QCheckBox, QColor, QComboBox, QCoreApplication, QDate, QDateEdit,
     QDialog, QDialogButtonBox, QEvent, QFont, QFrame, QGroupBox, QHBoxLayout, QIcon, QImage, QKeyEvent,
-    QKeySequence, QLabel, QLatin1String, QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMaterialStyle,
-    QMenu, QMessageBox, QPainter, QPainterPath, QPen, QPixmap, QPlainTextEdit, QPoint, QPointF, QPolygonF,
-    QProgressBar, QPushButton, QRadioButton, QRect, QRectF, QScrollArea, QSize, QSlider, QSpinBox, QStatusBar,
-    QString, QStyleHints, QTabBar, QTabWidget, QTime, QTimeEdit, QToolBar, QToolButton, QToolTip, QVBoxLayout,
-    QVariantList, QWidget.
+    QKeySequence, QLabel, QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMaterialStyle, QMenu, QMessageBox,
+    QPainter, QPainterPath, QPen, QPixmap, QPlainTextEdit, QPoint, QPointF, QPolygonF, QProgressBar, QPushButton,
+    QRadioButton, QRect, QRectF, QScrollArea, QSize, QSlider, QSpinBox, QStatusBar, QString, QStyleHints, QTabBar,
+    QTabWidget, QTime, QTimeEdit, QToolBar, QToolButton, QToolTip, QVBoxLayout, QWidget.
 
     Source: \l{https://github.com/open-nt/nt6-examples/blob/main/widgets/render_material.cpp}{widgets/render_material.cpp}
 */

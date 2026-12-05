@@ -24,8 +24,8 @@
 
     \section1 Classes used
 
-    QByteArray, QChar, QCommandLineOption, QCommandLineParser, QCoreApplication, QIODevice, QLatin1String, QList,
-    QObject, QSerialPort, QSerialPortInfo, QSocketNotifier, QString, QStringList, QTimer.
+    QByteArray, QChar, QCommandLineOption, QCommandLineParser, QCoreApplication, QIODevice, QList, QObject,
+    QSerialPort, QSerialPortInfo, QSocketNotifier, QString, QStringList, QTimer.
 
     Source: \l{https://github.com/open-nt/nt6-examples/blob/main/serialport/serialterm.cpp}{serialport/serialterm.cpp}
 */

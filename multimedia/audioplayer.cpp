@@ -23,7 +23,7 @@
 
     \section1 Classes used
 
-    QAudioOutput, QCoreApplication, QLatin1String, QMediaPlayer, QObject, QSoundEffect, QString, QStringList, QUrl.
+    QAudioOutput, QCoreApplication, QMediaPlayer, QObject, QSoundEffect, QString, QStringList, QUrl.
 
     Source: \l{https://github.com/open-nt/nt6-examples/blob/main/multimedia/audioplayer.cpp}{multimedia/audioplayer.cpp}
 */

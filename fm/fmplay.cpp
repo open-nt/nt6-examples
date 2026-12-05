@@ -33,7 +33,7 @@
     \section1 Classes used
 
     QByteArray, QCommandLineOption, QCommandLineParser, QCoreApplication, QDataStream, QElapsedTimer, QFile,
-    QFileInfo, QIODevice, QLatin1String, QObject, QString, QTimer.
+    QFileInfo, QIODevice, QObject, QString, QTimer.
 
     Source: \l{https://github.com/open-nt/nt6-examples/blob/main/fm/fmplay.cpp}{fm/fmplay.cpp}
 */

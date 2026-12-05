@@ -25,8 +25,8 @@
 
     \section1 Classes used
 
-    QByteArray, QCoreApplication, QFile, QIODevice, QLatin1String, QObject, QQmlComponent, QQmlEngine, QString,
-    QTemporaryDir, QUrl.
+    QByteArray, QCoreApplication, QFile, QIODevice, QObject, QQmlComponent, QQmlEngine, QString, QTemporaryDir,
+    QUrl.
 
     Source: \l{https://github.com/open-nt/nt6-examples/blob/main/fm/fmqml.cpp}{fm/fmqml.cpp}
 */

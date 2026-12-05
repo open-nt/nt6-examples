@@ -33,7 +33,10 @@ jobs:
         # A single C++17 file with no dependencies.
         run: g++ -std=c++17 -O2 -DNT_VERSION_STRING="\"$(cat Nt6/VERSION)\"" Nt6/tools/ndoc/main.cpp -o ndoc
       - name: Generate the documentation
-        run: ./ndoc --strict -o site docs/ndoc.conf
+        # Nt's reference first, so that class names link only to the pages it has (external_pages).
+        run: |
+          ./ndoc -o nt-reference Nt6/doc/ndoc.conf > /dev/null
+          ./ndoc --strict -o site --set "external_pages=$PWD/nt-reference" docs/ndoc.conf
       - uses: actions/upload-artifact@v4
         with:
           name: docs

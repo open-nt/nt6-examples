@@ -21,7 +21,7 @@
 
     \section1 Classes used
 
-    QColor, QFont, QGuiApplication, QImage, QPainter, QRect, QRgb, QString.
+    QColor, QFont, QGuiApplication, QImage, QPainter, QRect, QString.
 
     Source: \l{https://github.com/open-nt/nt6-examples/blob/main/platformer/sprite_sheet.cpp}{platformer/sprite_sheet.cpp}
 */
