@@ -1,6 +1,6 @@
 // MIT License - see LICENSE
 /*!
-    \page kellings.html
+    \page kellings-example.html
     \title Kellings
     \brief A puzzle game after Lemmings, on the desktop and in the browser, with one Nt front end.
 
