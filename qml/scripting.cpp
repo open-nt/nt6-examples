@@ -1,10 +1,32 @@
 // MIT License - see LICENSE
-//
-// Scripting an application with QJSEngine: evaluating code, exchanging values, and letting scripts use a
-// QObject's properties, methods and signals.
-//
-//   js_scripting                 runs the examples and prints what they give
-//   js_scripting script.js       runs a file, with the "counter" object available to it
+/*!
+    \page js-scripting.html
+    \title Scripting with QJSEngine
+    \brief Scripting an application with QJSEngine.
+
+    Scripting an application with QJSEngine: evaluating code, exchanging values, and letting scripts use a QObject's
+    properties, methods and signals.
+
+    \badcode
+    js_scripting                 runs the examples and prints what they give
+    js_scripting script.js       runs a file, with the "counter" object available to it
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target js_scripting
+    build/js_scripting
+    \endcode
+
+    \section1 Classes used
+
+    QCoreApplication, QDebug, QFile, QIODevice, QJSEngine, QJSValue, QObject, QString.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/qml/scripting.cpp}{qml/scripting.cpp}
+*/
 #include <QCoreApplication>
 #include <QDebug>
 #include <QFile>

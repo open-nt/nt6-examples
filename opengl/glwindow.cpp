@@ -1,10 +1,33 @@
 // MIT License - see LICENSE
-//
-// A QOpenGLWindow that clears with OpenGL and paints with QPainter on top, animated by frameSwapped(). It prints
-// the frame rate each second: with --no-vsync the swap interval is 0, so it renders as fast as it can instead of at
-// the refresh rate of the display.
-//
-//   glwindow [--no-vsync] [--frames N]
+/*!
+    \page glwindow.html
+    \title OpenGL Window
+    \brief A QOpenGLWindow that clears with OpenGL and paints with QPainter on top, animated by frameSwapped().
+
+    A QOpenGLWindow that clears with OpenGL and paints with QPainter on top, animated by frameSwapped(). It prints
+    the frame rate each second: with --no-vsync the swap interval is 0, so it renders as fast as it can instead of
+    at the refresh rate of the display.
+
+    \badcode
+    glwindow [--no-vsync] [--frames N]
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target glwindow
+    build/glwindow
+    \endcode
+
+    \section1 Classes used
+
+    QColor, QElapsedTimer, QGuiApplication, QObject, QOpenGLContext, QOpenGLFunctions, QOpenGLWindow, QPainter,
+    QPen, QRectF, QSurfaceFormat.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/opengl/glwindow.cpp}{opengl/glwindow.cpp}
+*/
 #include <QElapsedTimer>
 #include <QGuiApplication>
 #include <QOpenGLContext>

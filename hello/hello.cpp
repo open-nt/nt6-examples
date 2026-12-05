@@ -1,3 +1,39 @@
+// MIT License - see LICENSE
+/*!
+    \page hello.html
+    \title Hello
+    \brief The smallest Nt program: a QCoreApplication, a timer and a signal.
+
+    A counter that is a QObject with one signal, valueChanged(), counts up on a QTimer and prints each value; the
+    program quits after a few ticks. It also shows the command line options of QCommandLineParser and the logging
+    categories of QLoggingCategory:
+
+    \badcode
+    hello                      three ticks, 100 ms apart
+    hello --count 5 -i 250     five ticks, 250 ms apart
+    hello --debug              also the debug messages of the "hello" category
+    hello --help
+    \endcode
+
+    The signal has a body here, written by hand with \c{emitSignal()}, so the program needs no moc; the \l{Moc}
+    and \l{Signals and Slots} examples let ntmoc write it. \c{hello/} is also a CMake project of its own:
+    \c{cmake -S hello -B build-hello}.
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target hello
+    build/hello
+    \endcode
+
+    \section1 Classes used
+
+    QCommandLineOption, QCommandLineParser, QCoreApplication, QLoggingCategory, QObject, QTimer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/hello/hello.cpp}{hello/hello.cpp}
+*/
 #include <QCommandLineOption>
 #include <QCommandLineParser>
 #include <QCoreApplication>

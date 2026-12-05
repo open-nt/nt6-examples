@@ -1,16 +1,44 @@
 // MIT License - see LICENSE
-//
-// Renders the widgets of Nt Widgets in the NtAdwaita or the Fusion style to PNG files: the pictures of the "NtAdwaita"
-// and "Fusion" pages of the reference documentation. It needs no display, since it paints with QWidget::grab() on the
-// offscreen platform, and the pictures do not depend on the machine: the fonts are restricted, the scale is 1 and the
-// desktop has no accent, so that NtAdwaita has its blue.
-//
-//   render_styles <directory> NtAdwaita     writes <directory>/ntadwaita/<name>-light.png and <name>-dark.png
-//   render_styles <directory> Fusion        writes <directory>/fusion/<name>-light.png and <name>-dark.png
-//   render_styles <directory> windows11     writes <directory>/windows11/<name>-light.png and <name>-dark.png (and type-*)
-//
-// For Fusion the scenes leave out what only NtAdwaita reads (the properties of switches, cards, sidebars and search
-// fields), so that its pictures show Qt's own widgets.
+/*!
+    \page render-styles.html
+    \title Rendering NtAdwaita and Fusion
+    \brief Renders the widgets of Nt Widgets in the NtAdwaita or the Fusion style to PNG files.
+
+    Renders the widgets of Nt Widgets in the NtAdwaita or the Fusion style to PNG files: the pictures of the
+    "NtAdwaita" and "Fusion" pages of the reference documentation. It needs no display, since it paints with
+    QWidget::grab() on the offscreen platform, and the pictures do not depend on the machine: the fonts are
+    restricted, the scale is 1 and the desktop has no accent, so that NtAdwaita has its blue.
+
+    \badcode
+    render_styles <directory> NtAdwaita     writes <directory>/ntadwaita/<name>-light.png and <name>-dark.png
+    render_styles <directory> Fusion        writes <directory>/fusion/<name>-light.png and <name>-dark.png
+    render_styles <directory> windows11     writes <directory>/windows11/<name>-light.png and <name>-dark.png (and type-*)
+    \endcode
+
+    For Fusion the scenes leave out what only NtAdwaita reads (the properties of switches, cards, sidebars and
+    search fields), so that its pictures show Qt's own widgets.
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target render_styles
+    build/render_styles
+    \endcode
+
+    \section1 Classes used
+
+    QApplication, QCalendarWidget, QCheckBox, QComboBox, QCoreApplication, QDate, QDateEdit, QDial,
+    QDialogButtonBox, QDoubleSpinBox, QFont, QFormLayout, QFrame, QGridLayout, QGroupBox, QHBoxLayout, QHeaderView,
+    QImage, QInputDialog, QKeySequence, QLabel, QLineEdit, QListWidget, QMainWindow, QMenu, QMenuBar, QMessageBox,
+    QPoint, QProgressBar, QProgressDialog, QPushButton, QRadioButton, QScrollBar, QSlider, QSpinBox, QStatusBar,
+    QString, QStringList, QStyleFactory, QStyleHints, QTabBar, QTabWidget, QTableWidget, QTableWidgetItem,
+    QTimeEdit, QToolBar, QToolButton, QToolTip, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget, QWizard,
+    QWizardPage.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/widgets/render_styles.cpp}{widgets/render_styles.cpp}
+*/
 #include <QApplication>
 #include <QCalendarWidget>
 #include <QCheckBox>

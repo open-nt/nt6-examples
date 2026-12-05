@@ -1,10 +1,32 @@
 // MIT License - see LICENSE
-//
-// Plays a WAV file with QMediaPlayer, printing its position, or plays it as a sound effect a few
-// times with QSoundEffect.
-//
-//   audioplayer music.wav               play it once
-//   audioplayer --effect click.wav 3    play it three times as a sound effect
+/*!
+    \page audioplayer.html
+    \title Audio Player
+    \brief Plays a WAV file with QMediaPlayer, printing its position, or plays it as a sound effect a few times with QSoundEffect.
+
+    Plays a WAV file with QMediaPlayer, printing its position, or plays it as a sound effect a few times with
+    QSoundEffect.
+
+    \badcode
+    audioplayer music.wav               play it once
+    audioplayer --effect click.wav 3    play it three times as a sound effect
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target audioplayer
+    build/audioplayer
+    \endcode
+
+    \section1 Classes used
+
+    QAudioOutput, QCoreApplication, QMediaPlayer, QObject, QSoundEffect, QString, QStringList, QUrl.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/multimedia/audioplayer.cpp}{multimedia/audioplayer.cpp}
+*/
 
 #include <QtCore>
 #include <QtMultimedia>

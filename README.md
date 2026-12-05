@@ -15,6 +15,21 @@ HTTP server, D-Bus, serial port, GPIO, gamepads, glTF, multimedia and FM sound, 
 set up to build with CMake against an installed Nt. The guides at <https://open-nt.github.io/Nt6/> walk through
 most of them.
 
+## Documentation
+
+Every example has a page at <https://open-nt.github.io/nt6-examples/>, and Kellings can be played there in the browser
+at <https://open-nt.github.io/nt6-examples/kellings/>. A page is the NDoc comment (`/*! \page ... */`) at the top of
+the example's main source file; `docs/index.h` is the landing page and `docs/ndoc.conf` the configuration. Class
+names link to the reference documentation of Nt. To build the site, with the `ndoc` of Nt (`tools/ndoc` of
+[Nt6](https://github.com/open-nt/Nt6)):
+
+```sh
+ndoc --strict docs/ndoc.conf      # writes build/docs; open build/docs/index.html
+```
+
+A new example gets a page the same way, and a line in `docs/index.h`. `.github/workflows/pages.yml` checks the
+documentation on every pull request and publishes it, with Kellings, from `main`.
+
 ## Building
 
 Install Nt, for instance from the snap, and the packages its static libraries link against:

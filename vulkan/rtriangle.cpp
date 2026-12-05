@@ -1,13 +1,37 @@
 // MIT License - see LICENSE
-//
-// A triangle rendered with hardware ray tracing (VK_KHR_ray_tracing_pipeline) in a QVulkanWindow. The renderer builds a
-// bottom-level acceleration structure for one triangle and a top-level one for its instance, which turns each frame, a
-// ray tracing pipeline with ray generation, miss and closest-hit shaders, and traces one ray per pixel into a storage
-// image that is copied to the swapchain image. It needs a device with VK_KHR_acceleration_structure and
-// VK_KHR_ray_tracing_pipeline: an NVIDIA RTX, AMD RDNA 2 or Intel Arc GPU, or Mesa's lavapipe in software. Without one
-// the window shows the background color only, and says so.
-//
-//   rtriangle [--device INDEX] [--devices] [--frames N] [--no-vsync] [--validate]
+/*!
+    \page rtriangle.html
+    \title Ray Traced Triangle
+    \brief A triangle rendered with hardware ray tracing (VK_KHR_ray_tracing_pipeline) in a QVulkanWindow.
+
+    A triangle rendered with hardware ray tracing (VK_KHR_ray_tracing_pipeline) in a QVulkanWindow. The renderer
+    builds a bottom-level acceleration structure for one triangle and a top-level one for its instance, which turns
+    each frame, a ray tracing pipeline with ray generation, miss and closest-hit shaders, and traces one ray per
+    pixel into a storage image that is copied to the swapchain image. It needs a device with
+    VK_KHR_acceleration_structure and VK_KHR_ray_tracing_pipeline: an NVIDIA RTX, AMD RDNA 2 or Intel Arc GPU, or
+    Mesa's lavapipe in software. Without one the window shows the background color only, and says so.
+
+    \badcode
+    rtriangle [--device INDEX] [--devices] [--frames N] [--no-vsync] [--validate]
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target rtriangle
+    build/rtriangle
+    \endcode
+
+    \section1 Classes used
+
+    QByteArray, QCoreApplication, QElapsedTimer, QFile, QGuiApplication, QIODevice, QMatrix4x4, QSize, QString,
+    QSurfaceFormat, QVersionNumber, QVulkanDeviceFunctions, QVulkanExtension, QVulkanFunctions, QVulkanInfoVector,
+    QVulkanInstance, QVulkanWindow, QVulkanWindowRenderer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/vulkan/rtriangle.cpp}{vulkan/rtriangle.cpp}
+*/
 #include <QElapsedTimer>
 #include <QFile>
 #include <QGuiApplication>

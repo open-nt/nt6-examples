@@ -1,7 +1,27 @@
 // MIT License - see LICENSE
-// Nt GPIO on Zephyr: the board's first LED blinks, its second LED is lit while the user button is held,
-// and each press is printed. Lines are named by the devicetree: the aliases led0, led1 and sw0 carry
-// their pins and flags, and a pin can also be named by its controller, as gpio9:3.
+/*!
+    \page zephyr-gpio.html
+    \title Zephyr: GPIO
+    \brief Nt GPIO on Zephyr.
+
+    Nt GPIO on Zephyr: the board's first LED blinks, its second LED is lit while the user button is held, and each
+    press is printed. Lines are named by the devicetree: the aliases led0, led1 and sw0 carry their pins and flags,
+    and a pin can also be named by its controller, as gpio9:3.
+
+    \section1 Building and running
+
+    A Zephyr application, built with west against a checkout of Nt; see \l{Zephyr examples}:
+
+    \badcode
+    west build -b mimxrt1170_evk/mimxrt1176/cm7 zephyr/gpio -- -DNT_ROOT=$PWD/../Nt6
+    \endcode
+
+    \section1 Classes used
+
+    QCoreApplication, QDebug, QGpioLine, QObject, QTimer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/zephyr/gpio/src/main.cpp}{zephyr/gpio/src/main.cpp}
+*/
 #include <QtCore/QCoreApplication>
 #include <QtCore/QDebug>
 #include <QtCore/QTimer>

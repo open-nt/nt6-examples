@@ -1,11 +1,43 @@
 // MIT License - see LICENSE
-//
-// Every widget of Nt Widgets in one window, a tab for each group, with a choice of the style and the color scheme.
-//
-//   allwidgets                       run it
-//   allwidgets --style Material3     start in a style
-//   allwidgets --dark                start dark
-//   allwidgets --shots <directory>   save a picture of each tab and quit
+/*!
+    \page allwidgets.html
+    \title All Widgets
+    \brief Every widget of Nt Widgets in one window, a tab for each group, with a choice of the style and the color scheme.
+
+    Every widget of Nt Widgets in one window, a tab for each group, with a choice of the style and the color scheme.
+
+    \badcode
+    allwidgets                       run it
+    allwidgets --style Material3     start in a style
+    allwidgets --dark                start dark
+    allwidgets --shots <directory>   save a picture of each tab and quit
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target allwidgets
+    build/allwidgets
+    \endcode
+
+    \section1 Classes used
+
+    QAction, QApplication, QBrush, QCalendarWidget, QCheckBox, QColor, QColorDialog, QColumnView, QComboBox,
+    QCommandLinkButton, QCompleter, QCoreApplication, QDate, QDateEdit, QDateTime, QDateTimeEdit, QDial,
+    QDialogButtonBox, QDir, QDockWidget, QDoubleSpinBox, QErrorMessage, QFileDialog, QFocusFrame, QFontComboBox,
+    QFontDialog, QFrame, QGraphicsScene, QGraphicsView, QGridLayout, QGroupBox, QGuiApplication, QHBoxLayout,
+    QHeaderView, QInputDialog, QKeySequence, QKeySequenceEdit, QLCDNumber, QLabel, QLineEdit, QListWidget,
+    QListWidgetItem, QMainWindow, QMdiArea, QMdiSubWindow, QMenu, QMessageBox, QObject, QPainter, QPen, QPixmap,
+    QPlainTextEdit, QProgressBar, QProgressDialog, QPushButton, QRadioButton, QRubberBand, QScrollArea, QScrollBar,
+    QSizeGrip, QSlider, QSpinBox, QSplashScreen, QSplitter, QStackedWidget, QStandardItem, QStandardItemModel,
+    QStatusBar, QString, QStringList, QStyle, QStyleFactory, QSystemTrayIcon, QTabWidget, QTableWidget,
+    QTableWidgetItem, QTextBrowser, QTextEdit, QTime, QTimeEdit, QTimer, QToolBar, QToolBox, QToolButton, QToolTip,
+    QTreeView, QUndoCommand, QUndoStack, QUndoView, QVBoxLayout, QWhatsThis, QWidget, QWizard, QWizardPage.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/widgets/allwidgets.cpp}{widgets/allwidgets.cpp}
+*/
 #include <QtGui/QtGui>
 #include <QtWidgets/QtWidgets>
 

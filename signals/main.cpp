@@ -1,7 +1,27 @@
 // MIT License - see LICENSE
-//
-// The patterns of the "Signals and Slots" guide, in one program. It checks each step and exits
-// with 0 if all of them behaved as described.
+/*!
+    \page signals.html
+    \title Signals and Slots
+    \brief The patterns of the "Signals and Slots" guide, in one program.
+
+    The patterns of the "Signals and Slots" guide, in one program. It checks each step and exits with 0 if all of
+    them behaved as described.
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target signals
+    build/signals
+    \endcode
+
+    \section1 Classes used
+
+    QCoreApplication, QMetaObject, QObject, QTimer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/signals/main.cpp}{signals/main.cpp}
+*/
 #include "thermostat.h"
 
 #include <QCoreApplication>

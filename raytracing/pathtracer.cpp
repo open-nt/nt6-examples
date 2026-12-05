@@ -1,30 +1,58 @@
 // MIT License - see LICENSE
-//
-// A progressive path tracer on the Vulkan ray tracing pipeline, in a QVulkanWindow. The scene is a checkered floor,
-// boxes and a field of spheres with diffuse, metal, glass and emissive materials, lit by a sun and the sky. Each frame
-// traces a few paths per pixel (as many as keep the frame rate up) with up to `bounces` bounces, sampling the lights
-// directly with shadow rays at diffuse surfaces; while the camera rests and the scene stands still, the frames
-// accumulate and the image converges. Beyond the core ray tracing extensions it uses what an NVIDIA RTX GPU
-// adds: shader execution reordering (VK_NV_ray_tracing_invocation_reorder, toggled with R) and ray tracing position
-// fetch (VK_KHR_ray_tracing_position_fetch, so the meshes bind no vertex buffers); the spheres are analytic, from an
-// intersection shader. It runs on any GPU with VK_KHR_ray_tracing_pipeline, and on Mesa's lavapipe in software.
-//
-//   pathtracer [--device INDEX] [--devices] [--frames N] [--vsync] [--spp N] [--history N] [--candidates N]
-//              [--scale F] [--no-denoise] [--no-reorder] [--dlss] [--dlss-mode performance|balanced|quality|dlaa]
-//              [--still] [--fly] [--validate] [--size WxH]
-//              [--screenshot FILE.png] [--record DIR] [--seconds S] [--fps N] [--passes N]
-//
-// --dlss (or the N key) hands the frame to DLSS Ray Reconstruction instead of the history and the filter, on an
-// NVIDIA RTX GPU, when the example was built against the DLSS SDK: one path per pixel at the size DLSS asks for, with
-// its guides (albedos, normals, roughness, depth, motion vectors) and one sub-pixel jitter per frame; it denoises and
-// upscales to the window.
-//
-// --record renders a fly-through one frame at a time, offline: the scene and the camera step by the video's frame
-// time, each frame converges over --passes renderings (8, times --spp paths per pixel, 16 by default) before it is saved
-// as DIR/frame_NNNNN.png, and ffmpeg, if installed, encodes DIR/flythrough.mp4.
-//
-//   Drag: orbit   Wheel: zoom   Space: pause/resume motion   F: fly around   R: reordering   D: denoiser
-//   N: DLSS ray reconstruction   +/-: bounces   S: screenshot   Q: quit
+/*!
+    \page pathtracer.html
+    \title Path Tracer
+    \brief A progressive path tracer on the Vulkan ray tracing pipeline, in a QVulkanWindow.
+
+    A progressive path tracer on the Vulkan ray tracing pipeline, in a QVulkanWindow. The scene is a checkered
+    floor, boxes and a field of spheres with diffuse, metal, glass and emissive materials, lit by a sun and the sky.
+    Each frame traces a few paths per pixel (as many as keep the frame rate up) with up to \c{bounces} bounces,
+    sampling the lights directly with shadow rays at diffuse surfaces; while the camera rests and the scene stands
+    still, the frames accumulate and the image converges. Beyond the core ray tracing extensions it uses what an
+    NVIDIA RTX GPU adds: shader execution reordering (VK_NV_ray_tracing_invocation_reorder, toggled with R) and ray
+    tracing position fetch (VK_KHR_ray_tracing_position_fetch, so the meshes bind no vertex buffers); the spheres
+    are analytic, from an intersection shader. It runs on any GPU with VK_KHR_ray_tracing_pipeline, and on Mesa's
+    lavapipe in software.
+
+    \badcode
+    pathtracer [--device INDEX] [--devices] [--frames N] [--vsync] [--spp N] [--history N] [--candidates N]
+               [--scale F] [--no-denoise] [--no-reorder] [--dlss] [--dlss-mode performance|balanced|quality|dlaa]
+               [--still] [--fly] [--validate] [--size WxH]
+               [--screenshot FILE.png] [--record DIR] [--seconds S] [--fps N] [--passes N]
+    \endcode
+
+    --dlss (or the N key) hands the frame to DLSS Ray Reconstruction instead of the history and the filter, on an
+    NVIDIA RTX GPU, when the example was built against the DLSS SDK: one path per pixel at the size DLSS asks for,
+    with its guides (albedos, normals, roughness, depth, motion vectors) and one sub-pixel jitter per frame; it
+    denoises and upscales to the window.
+
+    --record renders a fly-through one frame at a time, offline: the scene and the camera step by the video's frame
+    time, each frame converges over --passes renderings (8, times --spp paths per pixel, 16 by default) before it is
+    saved as DIR/frame_NNNNN.png, and ffmpeg, if installed, encodes DIR/flythrough.mp4.
+
+    \badcode
+    Drag: orbit   Wheel: zoom   Space: pause/resume motion   F: fly around   R: reordering   D: denoiser
+    N: DLSS ray reconstruction   +/-: bounces   S: screenshot   Q: quit
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target pathtracer
+    build/pathtracer
+    \endcode
+
+    \section1 Classes used
+
+    QByteArray, QByteArrayList, QCoreApplication, QDir, QElapsedTimer, QEventLoop, QFile, QGuiApplication,
+    QIODevice, QImage, QKeyEvent, QList, QMatrix4x4, QMouseEvent, QPoint, QProcess, QSize, QString, QSurfaceFormat,
+    QVector3D, QVersionNumber, QVulkanDeviceFunctions, QVulkanExtension, QVulkanFunctions, QVulkanInfoVector,
+    QVulkanInstance, QVulkanWindow, QVulkanWindowRenderer, QWheelEvent.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/raytracing/pathtracer.cpp}{raytracing/pathtracer.cpp}
+*/
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFile>

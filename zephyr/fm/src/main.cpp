@@ -1,8 +1,27 @@
 // MIT License - see LICENSE
-//
-// Nt FM on a Zephyr board: measures how fast the synthesiser renders on this CPU, then plays a sound effect of each
-// category on the headphones every second, a fresh variation each time, with an engine hum that rises and falls
-// underneath.
+/*!
+    \page zephyr-fm.html
+    \title Zephyr: FM Sound
+    \brief Nt FM on a Zephyr board.
+
+    Nt FM on a Zephyr board: measures how fast the synthesiser renders on this CPU, then plays a sound effect of
+    each category on the headphones every second, a fresh variation each time, with an engine hum that rises and
+    falls underneath.
+
+    \section1 Building and running
+
+    A Zephyr application, built with west against a checkout of Nt; see \l{Zephyr examples}:
+
+    \badcode
+    west build -b mimxrt1170_evk/mimxrt1176/cm7 zephyr/fm -- -DNT_ROOT=$PWD/../Nt6
+    \endcode
+
+    \section1 Classes used
+
+    QCoreApplication, QElapsedTimer, QObject, QTimer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/zephyr/fm/src/main.cpp}{zephyr/fm/src/main.cpp}
+*/
 
 #include <QtCore/QCoreApplication>
 #include <QtCore/QElapsedTimer>

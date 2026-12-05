@@ -1,11 +1,34 @@
 // MIT License - see LICENSE
-//
-// A small serial terminal. With --list it prints the serial ports of the
-// machine; otherwise it connects standard input and output to a port:
-//
-//   serialterm --list
-//   serialterm ttyUSB0 --baud 115200
-//   printf 'AT\r\n' | serialterm ttyUSB0 --time 2
+/*!
+    \page serialterm.html
+    \title Serial Terminal
+    \brief A small serial terminal.
+
+    A small serial terminal. With --list it prints the serial ports of the machine; otherwise it connects standard
+    input and output to a port:
+
+    \badcode
+    serialterm --list
+    serialterm ttyUSB0 --baud 115200
+    printf 'AT\r\n' | serialterm ttyUSB0 --time 2
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target serialterm
+    build/serialterm
+    \endcode
+
+    \section1 Classes used
+
+    QByteArray, QChar, QCommandLineOption, QCommandLineParser, QCoreApplication, QIODevice, QList, QObject,
+    QSerialPort, QSerialPortInfo, QSocketNotifier, QString, QStringList, QTimer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/serialport/serialterm.cpp}{serialport/serialterm.cpp}
+*/
 
 #include <QtCore>
 #include <QtSerialPort>

@@ -1,11 +1,35 @@
 // MIT License - see LICENSE
-//
-// The Nt logo, and one of every widget on the pages of a tab widget. The first page, Nt, is a showcase of all the
-// widgets that Nt has, each one live. Run it with a display, or without one: `hello_widgets -platform offscreen`.
-// A number as an argument opens that page first: `hello_widgets 3`.
-//
-// The logo is nt-logo.svg, which hello_widgets.qrc compiles into the program as the resource :/nt-logo.svg. A
-// QSvgWidget from Nt SVG shows it.
+/*!
+    \page hello-widgets.html
+    \title Hello Widgets
+    \brief The Nt logo, and one of every widget on the pages of a tab widget.
+
+    The Nt logo, and one of every widget on the pages of a tab widget. The first page, Nt, is a showcase of all the
+    widgets that Nt has, each one live. Run it with a display, or without one: \c{hello_widgets -platform
+    offscreen}. A number as an argument opens that page first: \c{hello_widgets 3}.
+
+    The logo is nt-logo.svg, which hello_widgets.qrc compiles into the program as the resource :/nt-logo.svg. A
+    QSvgWidget from Nt SVG shows it.
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target hello_widgets
+    build/hello_widgets
+    \endcode
+
+    \section1 Classes used
+
+    QAbstractItemView, QAction, QActionGroup, QApplication, QBrush, QCheckBox, QColor, QComboBox, QDial, QFont,
+    QFormLayout, QFrame, QGridLayout, QGroupBox, QHBoxLayout, QHeaderView, QKeySequence, QLCDNumber, QLabel,
+    QLineEdit, QListWidget, QMenu, QMenuBar, QObject, QPlainTextEdit, QProgressBar, QPushButton, QRadioButton,
+    QScrollArea, QScrollBar, QSizePolicy, QSlider, QSpinBox, QSplitter, QStackedWidget, QStatusBar, QString,
+    QSvgWidget, QTabWidget, QTableWidget, QTableWidgetItem, QToolButton, QToolTip, QVBoxLayout, QWidget.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/widgets/hello_widgets.cpp}{widgets/hello_widgets.cpp}
+*/
 #include <QAction>
 #include <QActionGroup>
 #include <QApplication>

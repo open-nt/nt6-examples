@@ -1,14 +1,39 @@
 // MIT License - see LICENSE
-//
-// Vector drawing with QPainter: Bezier paths, gradients, pens with caps, joins and dashes, and
-// transformations, antialiased.
-//
-//   painting                    shows the scenes in a window, animated, with the frame rate in the title
-//   painting --gl               the same with OpenGL (QOpenGLWindow, 4x multisampling), not waiting for vsync
-//   painting --gl-vsync         the same, synchronized with the display
-//   painting --write <dir>      writes the pictures of the documentation to <dir>/painter/*.png
-//   painting --bench [frames]   draws each scene at 800 by 600, in software into an image and with OpenGL into a
-//                               multisampled framebuffer object, and prints the time per frame of each
+/*!
+    \page painting.html
+    \title Painting
+    \brief Vector drawing with QPainter.
+
+    Vector drawing with QPainter: Bezier paths, gradients, pens with caps, joins and dashes, and transformations,
+    antialiased.
+
+    \badcode
+    painting                    shows the scenes in a window, animated, with the frame rate in the title
+    painting --gl               the same with OpenGL (QOpenGLWindow, 4x multisampling), not waiting for vsync
+    painting --gl-vsync         the same, synchronized with the display
+    painting --write <dir>      writes the pictures of the documentation to <dir>/painter/*.png
+    painting --bench [frames]   draws each scene at 800 by 600, in software into an image and with OpenGL into a
+                                multisampled framebuffer object, and prints the time per frame of each
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target painting
+    build/painting
+    \endcode
+
+    \section1 Classes used
+
+    QColor, QConicalGradient, QDir, QElapsedTimer, QGuiApplication, QImage, QLinearGradient, QOffscreenSurface,
+    QOpenGLContext, QOpenGLFramebufferObject, QOpenGLFramebufferObjectFormat, QOpenGLFunctions, QOpenGLPaintDevice,
+    QOpenGLWindow, QPaintEvent, QPainter, QPainterPath, QPen, QPointF, QRadialGradient, QRasterWindow, QRect,
+    QRectF, QSize, QSizeF, QString, QSurfaceFormat, QTimer, QWindow.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/gui/painting.cpp}{gui/painting.cpp}
+*/
 #include <QDir>
 #include <QElapsedTimer>
 #include <QGuiApplication>

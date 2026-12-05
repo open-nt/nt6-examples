@@ -1,7 +1,29 @@
 // MIT License - see LICENSE
-// Nt on Zephyr under QEMU: exercises the event loop, timers, JSON, a TCP and a TLS connection over the
-// loopback interface and a worker thread, prints PASS or FAIL, and serves a web page with the results from
-// port 8080, which QEMU can forward to the host (see doc/zephyr.h).
+/*!
+    \page zephyr-qemu.html
+    \title Zephyr: Self-Test under QEMU
+    \brief Nt on Zephyr under QEMU.
+
+    Nt on Zephyr under QEMU: exercises the event loop, timers, JSON, a TCP and a TLS connection over the loopback
+    interface and a worker thread, prints PASS or FAIL, and serves a web page with the results from port 8080, which
+    QEMU can forward to the host (see doc/zephyr.h).
+
+    \section1 Building and running
+
+    A Zephyr application, built with west against a checkout of Nt; see \l{Zephyr examples}:
+
+    \badcode
+    west build -b mimxrt1170_evk/mimxrt1176/cm7 zephyr/qemu -- -DNT_ROOT=$PWD/../Nt6
+    \endcode
+
+    \section1 Classes used
+
+    QAbstractSocket, QByteArray, QCoreApplication, QDebug, QHostAddress, QJsonDocument, QJsonObject, QList,
+    QMetaObject, QObject, QSsl, QSslCertificate, QSslConfiguration, QSslError, QSslKey, QSslServer, QSslSocket,
+    QString, QTcpServer, QTcpSocket, QThread, QTimer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/zephyr/qemu/src/main.cpp}{zephyr/qemu/src/main.cpp}
+*/
 #include <QtCore/QCoreApplication>
 #include <QtCore/QDebug>
 #include <QtCore/QJsonDocument>

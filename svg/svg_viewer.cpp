@@ -1,10 +1,33 @@
 // MIT License - see LICENSE
-//
-// Shows an SVG file in a window, or draws the picture below into an SVG file:
-//
-//   svg_viewer picture.svg          shows the file
-//   svg_viewer --write out.svg      paints with QPainter on a QSvgGenerator
-//   svg_viewer                      shows the picture that --write paints, from memory
+/*!
+    \page svg-viewer.html
+    \title SVG Viewer
+    \brief Shows an SVG file in a window, or draws the picture below into an SVG file.
+
+    Shows an SVG file in a window, or draws the picture below into an SVG file:
+
+    \badcode
+    svg_viewer picture.svg          shows the file
+    svg_viewer --write out.svg      paints with QPainter on a QSvgGenerator
+    svg_viewer                      shows the picture that --write paints, from memory
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target svg_viewer
+    build/svg_viewer
+    \endcode
+
+    \section1 Classes used
+
+    QApplication, QBuffer, QByteArray, QColor, QImage, QPaintDevice, QPainter, QPen, QRect, QSize, QString,
+    QSvgGenerator, QSvgRenderer, QSvgWidget.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/svg/svg_viewer.cpp}{svg/svg_viewer.cpp}
+*/
 #include <QtCore/qbuffer.h>
 #include <QtGui/qimage.h>
 #include <QtGui/qpainter.h>

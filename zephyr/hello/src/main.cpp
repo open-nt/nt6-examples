@@ -1,5 +1,25 @@
 // MIT License - see LICENSE
-// Nt on Zephyr: a timer and a TCP echo server on one event loop.
+/*!
+    \page zephyr-hello.html
+    \title Zephyr: Hello
+    \brief Nt on Zephyr.
+
+    Nt on Zephyr: a timer and a TCP echo server on one event loop.
+
+    \section1 Building and running
+
+    A Zephyr application, built with west against a checkout of Nt; see \l{Zephyr examples}:
+
+    \badcode
+    west build -b mimxrt1170_evk/mimxrt1176/cm7 zephyr/hello -- -DNT_ROOT=$PWD/../Nt6
+    \endcode
+
+    \section1 Classes used
+
+    QCoreApplication, QDebug, QHostAddress, QObject, QTcpServer, QTcpSocket, QTimer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/zephyr/hello/src/main.cpp}{zephyr/hello/src/main.cpp}
+*/
 #include <QtCore/QCoreApplication>
 #include <QtCore/QDebug>
 #include <QtCore/QTimer>

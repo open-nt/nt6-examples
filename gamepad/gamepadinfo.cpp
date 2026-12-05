@@ -1,12 +1,35 @@
 // MIT License - see LICENSE
-//
-// Lists the gamepads and prints what the first one does: buttons, sticks and triggers, and when it
-// is plugged in or out. Pressing A rumbles the pad, if it can.
-//
-//   gamepadinfo                              follow the first pad
-//   gamepadinfo --device 1                   follow pad 1
-//   gamepadinfo --mappings gamecontrollerdb.txt
-//   gamepadinfo --time 10                    quit after ten seconds
+/*!
+    \page gamepadinfo.html
+    \title Gamepad Info
+    \brief Lists the gamepads and prints what the first one does.
+
+    Lists the gamepads and prints what the first one does: buttons, sticks and triggers, and when it is plugged in
+    or out. Pressing A rumbles the pad, if it can.
+
+    \badcode
+    gamepadinfo                              follow the first pad
+    gamepadinfo --device 1                   follow pad 1
+    gamepadinfo --mappings gamecontrollerdb.txt
+    gamepadinfo --time 10                    quit after ten seconds
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target gamepadinfo
+    build/gamepadinfo
+    \endcode
+
+    \section1 Classes used
+
+    QCommandLineOption, QCommandLineParser, QCoreApplication, QGamepad, QGamepadManager, QList, QMetaEnum, QObject,
+    QTimer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/gamepad/gamepadinfo.cpp}{gamepad/gamepadinfo.cpp}
+*/
 
 #include <QtCore>
 #include <QtGamepad>
