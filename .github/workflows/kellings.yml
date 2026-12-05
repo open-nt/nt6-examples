@@ -33,7 +33,7 @@ jobs:
         run: |
           sudo snap install open-nt6
           sudo apt-get update
-          sudo apt-get install -y cmake g++ ninja-build libssl-dev libfreetype-dev libfontconfig-dev libxcb1-dev
+          sudo apt-get install -y cmake g++ ninja-build libssl-dev libfreetype-dev libfontconfig-dev libxcb1-dev libjpeg-dev libzstd-dev
       - name: Build
         run: |
           cmake -S kellings -B build-kellings -G Ninja
