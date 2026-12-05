@@ -1,7 +1,7 @@
 # MIT License - see LICENSE
 #
-# Kellings: test the game core, build the Nt desktop application against the open-nt6 snap, build the WebAssembly
-# version with Emscripten and, on main, publish it to GitHub Pages (Settings -> Pages -> Source: GitHub Actions).
+# Kellings: test the game core, build the Nt desktop application against the open-nt6 snap, and build the WebAssembly
+# version with Emscripten and play it in headless Chrome. pages.yml publishes it to GitHub Pages under /kellings/.
 name: Kellings
 
 on:
@@ -77,54 +77,3 @@ jobs:
         with:
           name: kellings-web-shot
           path: kellings-web.png
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-      - uses: actions/upload-artifact@v4
-        with:
-          name: kellings-site
-          path: site
-
-  deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [core, web]
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: true
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-
-  # Copies the web build to a DigitalOcean droplet (see kellings/deploy/setup-droplet.sh). Skipped until the repository
-  # has the variable DO_HOST (the droplet's address) and the secret DO_SSH_KEY (a key of its "deploy" user).
-  droplet:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DO_HOST != ''
-    needs: [core, web]
-    runs-on: ubuntu-latest
-    concurrency:
-      group: droplet
-      cancel-in-progress: true
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: kellings-site
-          path: site
-      - name: Copy to the droplet
-        env:
-          DO_HOST: ${{ vars.DO_HOST }}
-          DO_USER: ${{ vars.DO_USER || 'deploy' }}
-          DO_SSH_KEY: ${{ secrets.DO_SSH_KEY }}
-        run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "$DO_SSH_KEY" > ~/.ssh/id_deploy
-          chmod 600 ~/.ssh/id_deploy
-          ssh-keyscan -H "$DO_HOST" >> ~/.ssh/known_hosts
-          rsync -az --delete -e "ssh -i ~/.ssh/id_deploy" site/ "$DO_USER@$DO_HOST:/var/www/kellings/"
-          curl -fsS -o /dev/null "http://$DO_HOST/index.wasm" -w "index.wasm: %{http_code} %{content_type}\n"

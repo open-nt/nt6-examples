@@ -1,17 +1,54 @@
 // MIT License - see LICENSE
-//
-// Kellings with Nt, for the desktop and, through Nt's wasm platform, the browser: a QRasterWindow shows the game's
-// 320x230 screen scaled up, and a QTimer runs it at 12.5 ticks a second. The sound and the medals are the platform's
-// (platform.h): Nt FM and QSettings on the desktop, Web Audio and localStorage on the web.
-//
-//   kellings                         play
-//   kellings --level 4               start straight into level 4
-//   kellings --no-sound              play without sound
-//   kellings --shot out.png --level 1 --frames 400    run a level offscreen with its demo solution and save a frame
-//
-// Mouse: pick a skill on the toolbar, then click a Kelly; drag, push against the screen edge or click the mini-map
-// to scroll. Keys: 1-8 skills, arrows scroll, P pause, F fast, +/- pour rate, R restart, Esc back, M sound,
-// F11 or Alt+Enter full screen.
+/*!
+    \page kellings.html
+    \title Kellings
+    \brief A puzzle game after Lemmings, on the desktop and in the browser, with one Nt front end.
+
+    \l{https://open-nt.github.io/nt6-examples/kellings/}{Play Kellings in your browser.}
+
+    \image kellings.png Kellings, the title screen and a level
+
+    A mob of Kellys walks straight ahead until you hand out skills: Croc Grip, Brolly Glide, Bubbly Pop, Oi! Stop,
+    Crate Stacker, Bat Basher, Opal Miner and Fossicker. Twelve scrolling levels across the outback and Brisbane are
+    all pixel terrain, to be dug, bashed, mined and built on. Save enough Kellys to win a level.
+
+    \section1 How it is built
+
+    The game is a small C++ core with no Nt in it (\c{kellings/core/}): it draws everything into a 320x230 buffer
+    and takes pointer and key events. This file is the front end: a QRasterWindow shows that buffer scaled up and
+    passes on mouse and key events, and a QTimer runs the game at 12.5 ticks a second. The same front end runs on
+    the desktop and, through the \c{wasm} platform of Nt GUI, in the browser, where the canvas of the page is the
+    screen. Only the sound and the medals are per platform (\c{platform.h}): Nt FM and QSettings on the desktop,
+    Web Audio and \c{localStorage} on the web.
+
+    \section1 Building and running
+
+    On the desktop, against an installed Nt:
+
+    \badcode
+    cmake -S kellings -B build-kellings && cmake --build build-kellings
+    build-kellings/kellings                   play
+    build-kellings/kellings --level 4         start at level 4
+    build-kellings/kellings --no-sound
+    \endcode
+
+    For the browser, with Emscripten, against the source of Nt:
+
+    \badcode
+    emcmake cmake -S kellings -B build-web -DKELLINGS_NT_SOURCE=$PWD/../Nt6 && cmake --build build-web
+    python3 -m http.server -d build-web       then open http://localhost:8000/
+    \endcode
+
+    Pick a skill on the toolbar, then click a Kelly. Scroll with the arrow keys, by pushing against the screen edge,
+    by dragging or with the mini-map. Keys: 1-8 skills, P pause, F fast, +/- pour rate, R restart, Esc back, M
+    sound, F11 or Alt+Enter full screen (desktop).
+
+    \section1 Classes used
+
+    QCommandLineParser, QGuiApplication, QImage, QKeyEvent, QMouseEvent, QPainter, QRasterWindow, QSettings, QTimer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/kellings}{kellings/}
+*/
 #include "../core/game.h"
 #include "platform.h"
 

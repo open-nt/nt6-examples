@@ -1,10 +1,29 @@
 // MIT License - see LICENSE
-// Firmware updates with Nt Device on Zephyr. The board runs under a watchdog
-// that the event loop feeds. A new image runs on trial until it has reached the
-// update server, and confirms itself then; if it hangs or cannot reach the
-// network, the watchdog or a reset sends MCUboot back to the old image. It
-// downloads the image at kImageUrl into the second slot and reboots into it if
-// its version is newer than the running one.
+/*!
+    \page zephyr-update.html
+    \title Zephyr: Firmware Update
+    \brief Firmware updates with Nt Device on Zephyr.
+
+    Firmware updates with Nt Device on Zephyr. The board runs under a watchdog that the event loop feeds. A new
+    image runs on trial until it has reached the update server, and confirms itself then; if it hangs or cannot
+    reach the network, the watchdog or a reset sends MCUboot back to the old image. It downloads the image at
+    kImageUrl into the second slot and reboots into it if its version is newer than the running one.
+
+    \section1 Building and running
+
+    A Zephyr application, built with west against a checkout of Nt; see \l{Zephyr examples}:
+
+    \badcode
+    west build -b mimxrt1170_evk/mimxrt1176/cm7 zephyr/update -- -DNT_ROOT=$PWD/../Nt6
+    \endcode
+
+    \section1 Classes used
+
+    QCoreApplication, QDebug, QFirmwareUpdate, QIODevice, QNetworkAccessManager, QNetworkReply, QNetworkRequest,
+    QObject, QString, QTimer, QUrl, QVersionNumber, QWatchdog.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/zephyr/update/src/main.cpp}{zephyr/update/src/main.cpp}
+*/
 #include <QtCore/QCoreApplication>
 #include <QtCore/QDebug>
 #include <QtCore/QTimer>

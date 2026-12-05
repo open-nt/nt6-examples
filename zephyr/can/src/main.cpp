@@ -1,7 +1,28 @@
 // MIT License - see LICENSE
-// Nt SerialBus on Zephyr: the CAN controller that zephyr,canbus chooses (FlexCAN3 on the MIMXRT1170-EVKB) in
-// loopback mode, so that it needs neither a transceiver nor a bus. A frame goes out every second and comes back
-// through the controller; set LoopbackKey to false to send onto a real bus at 500 kbit/s.
+/*!
+    \page zephyr-can.html
+    \title Zephyr: CAN
+    \brief Nt SerialBus on Zephyr.
+
+    Nt SerialBus on Zephyr: the CAN controller that zephyr,canbus chooses (FlexCAN3 on the MIMXRT1170-EVKB) in
+    loopback mode, so that it needs neither a transceiver nor a bus. A frame goes out every second and comes back
+    through the controller; set LoopbackKey to false to send onto a real bus at 500 kbit/s.
+
+    \section1 Building and running
+
+    A Zephyr application, built with west against a checkout of Nt; see \l{Zephyr examples}:
+
+    \badcode
+    west build -b mimxrt1170_evk/mimxrt1176/cm7 zephyr/can -- -DNT_ROOT=$PWD/../Nt6
+    \endcode
+
+    \section1 Classes used
+
+    QByteArray, QCanBus, QCanBusDevice, QCanBusDeviceInfo, QCanBusFrame, QCoreApplication, QDebug, QObject, QString,
+    QTimer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/zephyr/can/src/main.cpp}{zephyr/can/src/main.cpp}
+*/
 #include <QtCore/QCoreApplication>
 #include <QtCore/QDebug>
 #include <QtCore/QTimer>

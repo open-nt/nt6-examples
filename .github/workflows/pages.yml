@@ -1,0 +1,118 @@
+# MIT License - see LICENSE
+#
+# The GitHub Pages site of the examples (Settings -> Pages -> Source: GitHub Actions): the documentation, made with
+# NDoc from the \page comments at the top of each example (docs/ndoc.conf), at the root, and the browser version of
+# Kellings, built with Emscripten on Nt's wasm platform, under /kellings/; with a droplet configured, Kellings goes
+# there too (job droplet). Pull requests build both and check the
+# documentation with --strict; pushes to main publish them.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: open-nt/Nt6
+          path: Nt6
+      - name: Build NDoc
+        # A single C++17 file with no dependencies.
+        run: g++ -std=c++17 -O2 -DNT_VERSION_STRING="\"$(cat Nt6/VERSION)\"" Nt6/tools/ndoc/main.cpp -o ndoc
+      - name: Generate the documentation
+        # Nt's reference first, so that class names link only to the pages it has (external_pages).
+        run: |
+          ./ndoc -o nt-reference Nt6/doc/ndoc.conf > /dev/null
+          ./ndoc --strict -o site --set "external_pages=$PWD/nt-reference" docs/ndoc.conf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs
+          path: site
+
+  kellings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: open-nt/Nt6
+          path: Nt6
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 4.0.10
+      - name: Build Kellings for the browser
+        run: |
+          emcmake cmake -S kellings -B build-web -DCMAKE_BUILD_TYPE=Release -DKELLINGS_NT_SOURCE=$PWD/Nt6
+          cmake --build build-web --target kellings_web
+          mkdir kellings-site
+          cp build-web/index.html build-web/index.js build-web/index.wasm kellings-site/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kellings-site
+          path: kellings-site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: [docs, kellings]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: docs
+          path: site
+      - uses: actions/download-artifact@v4
+        with:
+          name: kellings-site
+          path: site/kellings
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  # Copies Kellings to a DigitalOcean droplet as well (see kellings/deploy/setup-droplet.sh). Skipped until the
+  # repository has the variable DO_HOST (the droplet's address) and the secret DO_SSH_KEY (a key of its "deploy" user).
+  droplet:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DO_HOST != ''
+    needs: kellings
+    runs-on: ubuntu-latest
+    concurrency:
+      group: droplet
+      cancel-in-progress: true
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: kellings-site
+          path: site
+      - name: Copy to the droplet
+        env:
+          DO_HOST: ${{ vars.DO_HOST }}
+          DO_USER: ${{ vars.DO_USER || 'deploy' }}
+          DO_SSH_KEY: ${{ secrets.DO_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DO_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "$DO_HOST" >> ~/.ssh/known_hosts
+          rsync -az --delete -e "ssh -i ~/.ssh/id_deploy" site/ "$DO_USER@$DO_HOST:/var/www/kellings/"
+          curl -fsS -o /dev/null "http://$DO_HOST/index.wasm" -w "index.wasm: %{http_code} %{content_type}\n"

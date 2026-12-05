@@ -1,10 +1,35 @@
 // MIT License - see LICENSE
-//
-// Renders one picture of each kind of chart, for the reference documentation of Nt Charts:
-//
-//   render_charts <directory>      writes <directory>/charts/<name>.png
-//
-// The data is fixed, so the pictures only change when the drawing does.
+/*!
+    \page render-charts.html
+    \title Rendering the Chart Pictures
+    \brief Renders one picture of each kind of chart, for the reference documentation of Nt Charts.
+
+    Renders one picture of each kind of chart, for the reference documentation of Nt Charts:
+
+    \badcode
+    render_charts <directory>      writes <directory>/charts/<name>.png
+    \endcode
+
+    The data is fixed, so the pictures only change when the drawing does.
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target render_charts
+    build/render_charts
+    \endcode
+
+    \section1 Classes used
+
+    QAbstractBarSeries, QApplication, QAreaSeries, QBarCategoryAxis, QBarSeries, QBarSet, QChart, QDate, QDateTime,
+    QDateTimeAxis, QHorizontalBarSeries, QImage, QLineSeries, QLogValueAxis, QPainter, QPercentBarSeries,
+    QPieSeries, QPieSlice, QRectF, QScatterSeries, QSplineSeries, QStackedBarSeries, QString, QStringList, QTime,
+    QValueAxis.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/charts/render_charts.cpp}{charts/render_charts.cpp}
+*/
 #include <QApplication>
 #include <QAreaSeries>
 #include <QBarCategoryAxis>

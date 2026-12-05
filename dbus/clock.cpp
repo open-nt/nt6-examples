@@ -1,9 +1,32 @@
 // MIT License - see LICENSE
-//
-// A clock exported on the session bus, and a client for it.
-//
-//   clock server        exports /clock as org.example.Clock and waits
-//   clock client        calls the clock, reads a property and waits for one signal
+/*!
+    \page dbus-clock.html
+    \title D-Bus Clock
+    \brief A clock exported on the session bus, and a client for it.
+
+    A clock exported on the session bus, and a client for it.
+
+    \badcode
+    clock server        exports /clock as org.example.Clock and waits
+    clock client        calls the clock, reads a property and waits for one signal
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target dbus_clock
+    build/dbus_clock
+    \endcode
+
+    \section1 Classes used
+
+    QCoreApplication, QDBusAbstractAdaptor, QDBusAbstractInterface, QDBusConnection, QDBusInterface,
+    QDBusPendingReply, QDBusReply, QDateTime, QObject, QString, QStringList, QTimer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/dbus/clock.cpp}{dbus/clock.cpp}
+*/
 
 #include <QtCore>
 #include <QtDBus>

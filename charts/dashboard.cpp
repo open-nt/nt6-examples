@@ -1,10 +1,34 @@
 // MIT License - see LICENSE
-//
-// A dashboard of four charts: a live line chart, bars, a donut and a scatter plot. Clicking a bar or a slice
-// prints it; dragging over the line chart zooms, and a right click zooms out.
-//
-//   chart_dashboard                  shows the dashboard
-//   chart_dashboard --write out.png  draws the line chart to an image instead
+/*!
+    \page chart-dashboard.html
+    \title Chart Dashboard
+    \brief A dashboard of four charts.
+
+    A dashboard of four charts: a live line chart, bars, a donut and a scatter plot. Clicking a bar or a slice
+    prints it; dragging over the line chart zooms, and a right click zooms out.
+
+    \badcode
+    chart_dashboard                  shows the dashboard
+    chart_dashboard --write out.png  draws the line chart to an image instead
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target chart_dashboard
+    build/chart_dashboard
+    \endcode
+
+    \section1 Classes used
+
+    QApplication, QAreaSeries, QBarCategoryAxis, QBarSeries, QBarSet, QChart, QChartView, QGridLayout, QImage,
+    QLineSeries, QList, QObject, QPainter, QPieSeries, QPieSlice, QPointF, QScatterSeries, QSizeF, QTimer,
+    QValueAxis, QWidget.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/charts/dashboard.cpp}{charts/dashboard.cpp}
+*/
 #include <QApplication>
 #include <QAreaSeries>
 #include <QBarCategoryAxis>

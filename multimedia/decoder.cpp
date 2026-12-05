@@ -1,9 +1,31 @@
 // MIT License - see LICENSE
-//
-// Decodes a WAV file to mono 32-bit floating point at 16 kHz, as a speech recogniser wants it, and
-// prints its peak level.
-//
-//   decoder music.wav
+/*!
+    \page decoder.html
+    \title Audio Decoder
+    \brief Decodes a WAV file to mono 32-bit floating point at 16 kHz, as a speech recogniser wants it, and prints its peak level.
+
+    Decodes a WAV file to mono 32-bit floating point at 16 kHz, as a speech recogniser wants it, and prints its peak
+    level.
+
+    \badcode
+    decoder music.wav
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target decoder
+    build/decoder
+    \endcode
+
+    \section1 Classes used
+
+    QAudioBuffer, QAudioDecoder, QAudioFormat, QCoreApplication, QObject, QUrl.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/multimedia/decoder.cpp}{multimedia/decoder.cpp}
+*/
 
 #include <QtCore>
 #include <QtMultimedia>

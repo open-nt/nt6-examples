@@ -1,5 +1,25 @@
 // MIT License - see LICENSE
-// Nt Sensors on Zephyr: lists the sensors that the devicetree names and prints a reading of each every second.
+/*!
+    \page zephyr-sensors.html
+    \title Zephyr: Sensors
+    \brief Nt Sensors on Zephyr.
+
+    Nt Sensors on Zephyr: lists the sensors that the devicetree names and prints a reading of each every second.
+
+    \section1 Building and running
+
+    A Zephyr application, built with west against a checkout of Nt; see \l{Zephyr examples}:
+
+    \badcode
+    west build -b mimxrt1170_evk/mimxrt1176/cm7 zephyr/sensors -- -DNT_ROOT=$PWD/../Nt6
+    \endcode
+
+    \section1 Classes used
+
+    QByteArray, QCoreApplication, QDebug, QObject, QSensor, QSensorReading.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/zephyr/sensors/src/main.cpp}{zephyr/sensors/src/main.cpp}
+*/
 #include <QtCore/QCoreApplication>
 #include <QtCore/QDebug>
 #include <QtSensors/QSensor>

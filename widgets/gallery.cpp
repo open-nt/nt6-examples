@@ -1,11 +1,33 @@
 // MIT License - see LICENSE
-//
-// A tour of Nt Widgets: layouts, buttons, check boxes, labels, custom widgets that paint with the palette
-// and react to the mouse, wheel and keyboard, a dark theme, and enabling and disabling groups of widgets.
-// Run it with a display, or without one: `gallery -platform offscreen`.
-//
-// The logo is nt-logo.svg, which gallery.qrc compiles into the program as the resource :/nt-logo.svg. A QSvgWidget
-// from Nt SVG shows it.
+/*!
+    \page gallery.html
+    \title Widget Gallery
+    \brief A tour of Nt Widgets.
+
+    A tour of Nt Widgets: layouts, buttons, check boxes, labels, custom widgets that paint with the palette and
+    react to the mouse, wheel and keyboard, a dark theme, and enabling and disabling groups of widgets. Run it with
+    a display, or without one: \c{gallery -platform offscreen}.
+
+    The logo is nt-logo.svg, which gallery.qrc compiles into the program as the resource :/nt-logo.svg. A QSvgWidget
+    from Nt SVG shows it.
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target gallery
+    build/gallery
+    \endcode
+
+    \section1 Classes used
+
+    QApplication, QBrush, QCheckBox, QColor, QEnterEvent, QEvent, QFont, QFontMetrics, QHBoxLayout, QImage,
+    QKeyEvent, QLabel, QMouseEvent, QObject, QPaintEvent, QPainter, QPalette, QPen, QPoint, QPushButton, QRect,
+    QSize, QSizePolicy, QString, QStyleHints, QSvgWidget, QVBoxLayout, QWheelEvent, QWidget.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/widgets/gallery.cpp}{widgets/gallery.cpp}
+*/
 #include <QApplication>
 #include <QCheckBox>
 #include <QFontMetrics>

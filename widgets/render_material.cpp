@@ -1,14 +1,41 @@
 // MIT License - see LICENSE
-//
-// Renders the widgets of Nt Widgets in the Material 3 Expressive style (QMaterialStyle) to PNG files: the pictures of
-// the "Material 3 Expressive" page of the reference documentation. It needs no display, since it paints with
-// QWidget::render() on the offscreen platform.
-//
-//   render_material <directory>      writes <directory>/material3/<name>.png
-//
-// The icons are drawn here with QPainter, so that the pictures hold nothing of Google's icons (which are Apache 2.0,
-// in the NtMaterialSymbols package, while the documentation is MIT). The style tints an icon of one color as Material
-// does, so these plain black shapes come out in the colors of the scheme.
+/*!
+    \page render-material.html
+    \title Rendering Material 3 Expressive
+    \brief Renders the widgets of Nt Widgets in the Material 3 Expressive style (QMaterialStyle) to PNG files.
+
+    Renders the widgets of Nt Widgets in the Material 3 Expressive style (QMaterialStyle) to PNG files: the pictures
+    of the "Material 3 Expressive" page of the reference documentation. It needs no display, since it paints with
+    QWidget::render() on the offscreen platform.
+
+    \badcode
+    render_material <directory>      writes <directory>/material3/<name>.png
+    \endcode
+
+    The icons are drawn here with QPainter, so that the pictures hold nothing of Google's icons (which are Apache
+    2.0, in the NtMaterialSymbols package, while the documentation is MIT). The style tints an icon of one color as
+    Material does, so these plain black shapes come out in the colors of the scheme.
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target render_material
+    build/render_material
+    \endcode
+
+    \section1 Classes used
+
+    QAction, QApplication, QCalendarWidget, QChar, QCheckBox, QColor, QComboBox, QCoreApplication, QDate, QDateEdit,
+    QDialog, QDialogButtonBox, QEvent, QFont, QFrame, QGroupBox, QHBoxLayout, QIcon, QImage, QKeyEvent,
+    QKeySequence, QLabel, QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMaterialStyle, QMenu, QMessageBox,
+    QPainter, QPainterPath, QPen, QPixmap, QPlainTextEdit, QPoint, QPointF, QPolygonF, QProgressBar, QPushButton,
+    QRadioButton, QRect, QRectF, QScrollArea, QSize, QSlider, QSpinBox, QStatusBar, QString, QStyleHints, QTabBar,
+    QTabWidget, QTime, QTimeEdit, QToolBar, QToolButton, QToolTip, QVBoxLayout, QWidget.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/widgets/render_material.cpp}{widgets/render_material.cpp}
+*/
 #include <QApplication>
 #include <QCalendarWidget>
 #include <QCheckBox>

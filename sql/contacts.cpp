@@ -1,8 +1,28 @@
 // MIT License - see LICENSE
-//
-// A small address book in an SQLite database: `contacts add <name> <email>`, `contacts list [filter]` and
-// `contacts remove <name>`. The database file is contacts.db in the current directory, or the file named by
-// the CONTACTS_DB environment variable.
+/*!
+    \page contacts.html
+    \title Contacts
+    \brief A small address book in an SQLite database.
+
+    A small address book in an SQLite database: \c{contacts add <name> <email>}, \c{contacts list [filter]} and
+    \c{contacts remove <name>}. The database file is contacts.db in the current directory, or the file named by the
+    CONTACTS_DB environment variable.
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target contacts
+    build/contacts
+    \endcode
+
+    \section1 Classes used
+
+    QCoreApplication, QSqlDatabase, QSqlQuery, QSqlTableModel, QString, QStringList.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/sql/contacts.cpp}{sql/contacts.cpp}
+*/
 
 #include <QtCore>
 #include <QtSql>

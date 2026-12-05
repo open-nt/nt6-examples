@@ -1,7 +1,28 @@
 // MIT License - see LICENSE
-// Nt on Zephyr: a headset on the audio codec. The microphone is set up for the impedance in prj.conf (or
-// CONFIG_APP_MIC_IMPEDANCE), its level is printed every second with the plugging and the button of the headset, and
-// what it picks up is played back on the headphones, so that the bias and gain can be judged by ear.
+/*!
+    \page zephyr-headset.html
+    \title Zephyr: Headset
+    \brief Nt on Zephyr.
+
+    Nt on Zephyr: a headset on the audio codec. The microphone is set up for the impedance in prj.conf (or
+    CONFIG_APP_MIC_IMPEDANCE), its level is printed every second with the plugging and the button of the headset,
+    and what it picks up is played back on the headphones, so that the bias and gain can be judged by ear.
+
+    \section1 Building and running
+
+    A Zephyr application, built with west against a checkout of Nt; see \l{Zephyr examples}:
+
+    \badcode
+    west build -b mimxrt1170_evk/mimxrt1176/cm7 zephyr/headset -- -DNT_ROOT=$PWD/../Nt6
+    \endcode
+
+    \section1 Classes used
+
+    QAudioDevice, QAudioFormat, QAudioHeadset, QAudioSink, QAudioSource, QByteArray, QCoreApplication, QDebug,
+    QIODevice, QMediaDevices, QObject, QString, QTimer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/zephyr/headset/src/main.cpp}{zephyr/headset/src/main.cpp}
+*/
 #include <QtCore/QCoreApplication>
 #include <QtCore/QDebug>
 #include <QtCore/QTimer>

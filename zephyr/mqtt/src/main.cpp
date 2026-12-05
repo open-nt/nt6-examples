@@ -1,12 +1,34 @@
 // MIT License - see LICENSE
-// Nt Mqtt on Zephyr: the board gets an address with DHCP, connects to an MQTT
-// broker, announces itself on nt/<id>/status (retained, with "offline" as its
-// last will), publishes its uptime every five seconds on nt/<id>/uptime and
-// prints what arrives on nt/<id>/commands/#. Try it with Mosquitto on the host:
-//
-//   mosquitto -v -c <(printf 'listener 1883\nallow_anonymous true\n')
-//   mosquitto_sub -t 'nt/#' -v
-//   mosquitto_pub -t nt/evkb-1/commands/hello -m world
+/*!
+    \page zephyr-mqtt.html
+    \title Zephyr: MQTT
+    \brief Nt Mqtt on Zephyr.
+
+    Nt Mqtt on Zephyr: the board gets an address with DHCP, connects to an MQTT broker, announces itself on
+    nt/<id>/status (retained, with "offline" as its last will), publishes its uptime every five seconds on
+    nt/<id>/uptime and prints what arrives on nt/<id>/commands/#. Try it with Mosquitto on the host:
+
+    \badcode
+    mosquitto -v -c <(printf 'listener 1883\nallow_anonymous true\n')
+    mosquitto_sub -t 'nt/#' -v
+    mosquitto_pub -t nt/evkb-1/commands/hello -m world
+    \endcode
+
+    \section1 Building and running
+
+    A Zephyr application, built with west against a checkout of Nt; see \l{Zephyr examples}:
+
+    \badcode
+    west build -b mimxrt1170_evk/mimxrt1176/cm7 zephyr/mqtt -- -DNT_ROOT=$PWD/../Nt6
+    \endcode
+
+    \section1 Classes used
+
+    QByteArray, QCoreApplication, QDebug, QElapsedTimer, QMqttClient, QMqttMessage, QMqttSubscription,
+    QMqttTopicFilter, QMqttTopicName, QObject, QRandomGenerator, QString, QTimer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/zephyr/mqtt/src/main.cpp}{zephyr/mqtt/src/main.cpp}
+*/
 #include <QtCore/QCoreApplication>
 #include <QtCore/QDebug>
 #include <QtCore/QElapsedTimer>

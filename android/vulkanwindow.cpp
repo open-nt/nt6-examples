@@ -1,7 +1,23 @@
 // MIT License - see LICENSE
-//
-// A QVulkanWindow with no shaders: each frame clears to a colour that changes with time, and clears a rectangle that
-// slides across it. It prints the name of the Vulkan device. The same source runs on the desktop.
+/*!
+    \page android-vulkanwindow.html
+    \title Vulkan Window
+    \brief A QVulkanWindow with no shaders.
+
+    A QVulkanWindow with no shaders: each frame clears to a colour that changes with time, and clears a rectangle
+    that slides across it. It prints the name of the Vulkan device. The same source runs on the desktop.
+
+    \section1 Building and running
+
+    The target \c{qt_vulkanwindow} of \c{android/}, a Qt 6 project that builds for the desktop with Qt or Nt, and for Android with Nt into an APK; see \l{Android examples}.
+
+    \section1 Classes used
+
+    QElapsedTimer, QGuiApplication, QSize, QVulkanDeviceFunctions, QVulkanInstance, QVulkanWindow,
+    QVulkanWindowRenderer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/android/vulkanwindow.cpp}{android/vulkanwindow.cpp}
+*/
 #include <QElapsedTimer>
 #include <QGuiApplication>
 #include <QVulkanDeviceFunctions>

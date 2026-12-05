@@ -1,13 +1,36 @@
 // MIT License - see LICENSE
-//
-// A text chat on the local network, written with Nt Comms. One instance hosts a session, the others find it
-// with multicast discovery and join; every line you type goes to everybody in the session.
-//
-//   comms_chat --name alice --host Lobby
-//   comms_chat --name bob   --join Lobby
-//
-// It needs only Nt Core, Network and Comms, so it also runs on an Android device (adb shell), where it is built
-// with the NDK. Commands: /who lists the peers, /quit leaves.
+/*!
+    \page comms-chat.html
+    \title Comms Chat
+    \brief A text chat on the local network, written with Nt Comms.
+
+    A text chat on the local network, written with Nt Comms. One instance hosts a session, the others find it with
+    multicast discovery and join; every line you type goes to everybody in the session.
+
+    \badcode
+    comms_chat --name alice --host Lobby
+    comms_chat --name bob   --join Lobby
+    \endcode
+
+    It needs only Nt Core, Network and Comms, so it also runs on an Android device (adb shell), where it is built
+    with the NDK. Commands: /who lists the peers, /quit leaves.
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target comms_chat
+    build/comms_chat
+    \endcode
+
+    \section1 Classes used
+
+    QCborMap, QCommandLineOption, QCommandLineParser, QCoreApplication, QObject, QSocketDescriptor, QSocketNotifier,
+    QString, QTimer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/comms/chat.cpp}{comms/chat.cpp}
+*/
 #include <QtComms/qcommschat.h>
 #include <QtComms/qcommssession.h>
 #include <QtComms/qcommssessionbrowser.h>

@@ -1,27 +1,49 @@
 // MIT License - see LICENSE
-//
-// A menu on an SSD1322 OLED (256x64, 16 grays) on SPI, driven by four push buttons on GPIO lines
-// (Up, Down, Select, Back), with an HD44780 character LCD (16x2) on a PCF8574 I2C backpack as a
-// status line. The menu changes the OLED's brightness and inversion and the LCD's backlight, and
-// opens an animation, the panel's sixteen grays and an about page. An LED blinks as a heartbeat.
-//
-// The same source runs in two places:
-//
-//   On a Zephyr board, built with west. For the MIMXRT1170-EVKB the parts go on its Arduino header:
-//   OLED SPI on D10-D13, D/C on D8, RES on D9; LCD I2C on D14/D15; the buttons on A0-A3 to ground.
-//
-//     west build -b mimxrt1170_evk/mimxrt1176/cm7 zephyr/displays -- -DNT_ROOT=/path/to/Nt
-//     west flash -r linkserver
-//
-//   Natively on Linux, without hardware or QEMU, against the ntdisplayemu bench of Nt. The top-level
-//   CMakeLists.txt of this repository builds it as nt_displays:
-//
-//     ntdisplayemu --button gpiochip0:17=Up --button gpiochip0:18=Down --button gpiochip0:19=Select
-//                  --button gpiochip0:20=Back --led gpiochip0:5=Heartbeat &      (one line)
-//     NT_GPIO_EMULATOR=ntdisplayemu ./nt_displays
-//
-//   There the devices and lines are options (see --help); the defaults are those above. Without
-//   NT_GPIO_EMULATOR the same binary drives real displays on a Linux board.
+/*!
+    \page zephyr-displays.html
+    \title Zephyr: Displays
+    \brief A menu on an SSD1322 OLED (256x64, 16 grays) on SPI, driven by four push buttons on GPIO lines (Up, Down, Select, Back), with an HD44780 character LCD (16x2) on a PCF8574 I2C backpack as a status line.
+
+    A menu on an SSD1322 OLED (256x64, 16 grays) on SPI, driven by four push buttons on GPIO lines (Up, Down,
+    Select, Back), with an HD44780 character LCD (16x2) on a PCF8574 I2C backpack as a status line. The menu changes
+    the OLED's brightness and inversion and the LCD's backlight, and opens an animation, the panel's sixteen grays
+    and an about page. An LED blinks as a heartbeat.
+
+    The same source runs in two places:
+
+    \badcode
+    On a Zephyr board, built with west. For the MIMXRT1170-EVKB the parts go on its Arduino header:
+    OLED SPI on D10-D13, D/C on D8, RES on D9; LCD I2C on D14/D15; the buttons on A0-A3 to ground.
+
+      west build -b mimxrt1170_evk/mimxrt1176/cm7 zephyr/displays -- -DNT_ROOT=/path/to/Nt
+      west flash -r linkserver
+
+    Natively on Linux, without hardware or QEMU, against the ntdisplayemu bench of Nt. The top-level
+    CMakeLists.txt of this repository builds it as nt_displays:
+
+      ntdisplayemu --button gpiochip0:17=Up --button gpiochip0:18=Down --button gpiochip0:19=Select
+                   --button gpiochip0:20=Back --led gpiochip0:5=Heartbeat &      (one line)
+      NT_GPIO_EMULATOR=ntdisplayemu ./nt_displays
+
+    There the devices and lines are options (see --help); the defaults are those above. Without
+    NT_GPIO_EMULATOR the same binary drives real displays on a Linux board.
+    \endcode
+
+    \section1 Building and running
+
+    A Zephyr application, built with west against a checkout of Nt; see \l{Zephyr examples}:
+
+    \badcode
+    west build -b mimxrt1170_evk/mimxrt1176/cm7 zephyr/displays -- -DNT_ROOT=$PWD/../Nt6
+    \endcode
+
+    \section1 Classes used
+
+    QByteArray, QChar, QCharacterDisplay, QCommandLineOption, QCommandLineParser, QCoreApplication, QDebug,
+    QGpioLine, QObject, QPainter, QSsd1322Display, QString, QTimer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/zephyr/displays/src/main.cpp}{zephyr/displays/src/main.cpp}
+*/
 #include "font5x7.h"
 
 #include <QtCore/QCoreApplication>

@@ -1,12 +1,38 @@
 // MIT License - see LICENSE
-//
-// A WebSocket echo server and a client for it:
-//
-//   websocket_echo server [port]          answers each message with the same message
-//   websocket_echo client <url> <text>    sends <text> and prints the answer
-//
-// Try the server with a browser console:
-//   const ws = new WebSocket("ws://127.0.0.1:1234"); ws.onmessage = e => console.log(e.data); ws.send("hi")
+/*!
+    \page websocket-echo.html
+    \title WebSocket Echo
+    \brief A WebSocket echo server and a client for it.
+
+    A WebSocket echo server and a client for it:
+
+    \badcode
+    websocket_echo server [port]          answers each message with the same message
+    websocket_echo client <url> <text>    sends <text> and prints the answer
+    \endcode
+
+    Try the server with a browser console:
+
+    \badcode
+    const ws = new WebSocket("ws://127.0.0.1:1234"); ws.onmessage = e => console.log(e.data); ws.send("hi")
+    \endcode
+
+    \section1 Building and running
+
+    The examples are built together against an installed Nt (see \l{Building the examples}):
+
+    \badcode
+    cmake --build build --target websocket_echo
+    build/websocket_echo
+    \endcode
+
+    \section1 Classes used
+
+    QAbstractSocket, QByteArray, QCoreApplication, QHostAddress, QLatin1StringView, QObject, QString, QStringList,
+    QUrl, QWebSocket, QWebSocketCorsAuthenticator, QWebSocketHandshakeOptions, QWebSocketServer.
+
+    Source: \l{https://github.com/open-nt/nt6-examples/blob/main/websockets/echo.cpp}{websockets/echo.cpp}
+*/
 #include <QtCore>
 #include <QtWebSockets>
 
