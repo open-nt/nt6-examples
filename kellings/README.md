@@ -27,7 +27,7 @@ Medals are kept with `QSettings`. F11 or Alt+Enter toggles full screen.
 
 ### Browser (WebAssembly)
 
-The browser build is the same Nt front end, running on Nt's `wasm` platform (open-nt/Nt6 pull request 20 until it is merged). It is built with [Emscripten](https://emscripten.org) against the source of Nt:
+The browser build is the same Nt front end, running on Nt's `wasm` platform. It is built with [Emscripten](https://emscripten.org) against the source of Nt:
 
 ```sh
 emcmake cmake -S kellings -B build-web -DKELLINGS_NT_SOURCE=$PWD/../Nt6 && cmake --build build-web

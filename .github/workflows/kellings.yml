@@ -51,11 +51,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Nt's wasm platform: open-nt/Nt6 pull request 20 until it is merged.
+      # Nt, with its wasm platform, built from source for the web.
       - uses: actions/checkout@v4
         with:
           repository: open-nt/Nt6
-          ref: wasm
+          ref: main
           path: Nt6
       - uses: mymindstorm/setup-emsdk@v14
         with:
