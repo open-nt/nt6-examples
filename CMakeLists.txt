@@ -6,7 +6,7 @@
 #   cmake --build build
 #   ctest --test-dir build
 #
-# hello/, signals/ and widgets/ are also projects of their own: `cmake -S hello -B build-hello`.
+# hello/, signals/, widgets/, designer/ and linguist/ are also projects of their own: `cmake -S hello -B build-hello`.
 # qt/ builds the widget examples against Qt 6 instead and is not part of this project; zephyr/ holds Zephyr
 # applications built with west (see zephyr/hello/CMakeLists.txt). Programs that need a module the installed Nt
 # was built without (Vulkan, Multimedia, ...) are left out with a message.
@@ -41,6 +41,20 @@ add_test(NAME signals COMMAND signals)
 
 # A form, a tour of the widgets and a program that renders each widget to a picture.
 add_subdirectory(widgets)
+
+# A form drawn in ntdesigner, compiled in with ntuic and loaded at run time with QUiLoader.
+if(TARGET Nt6::UiTools AND COMMAND nt_enable_autouic)
+    add_subdirectory(designer)
+else()
+    message(STATUS "Nt UiTools or ntuic is not in the installed Nt: leaving out designer/")
+endif()
+
+# A notes window translated into German and French with Nt Linguist (ntlupdate, ntlrelease, ntlinguist).
+if(Nt6_LinguistTools_FOUND)
+    add_subdirectory(linguist)
+else()
+    message(STATUS "Nt Linguist is not in the installed Nt: leaving out linguist/")
+endif()
 
 # Same flow as a Qt project using CMAKE_AUTOMOC.
 add_executable(moc_example moc/main.cpp moc/shape.h)

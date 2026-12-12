@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/forms">
+        <file>contactdialog.ui</file>
+    </qresource>
+</RCC>

@@ -65,7 +65,7 @@ ctest --test-dir build
 The snap's location, `/snap/open-nt6/current/usr`, is searched by default. For an Nt that is installed
 elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 
-`hello/`, `signals/` and `widgets/` are also projects of their own, for example
+`hello/`, `signals/`, `widgets/`, `designer/` and `linguist/` are also projects of their own, for example
 `cmake -S hello -B build-hello && cmake --build build-hello`.
 
 ## Examples
@@ -78,6 +78,8 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 | `test/`       | `tst_counter`                                | A test written with Nt Test                                   |  |
 | `gui/`        | `hello_window`, `painting`, `painter_bench`  | A window painted with `QPainter`, the scenes of the painting guide, a benchmark | [Using Nt GUI](https://open-nt.github.io/Nt6/nt-gui.html) |
 | `widgets/`    | `hello_widgets`, `gallery`, `render_widgets`, `render_material` | A form, a tour of the widgets, and widgets rendered to PNG, also in the Material 3 style | [Using Nt Widgets](https://open-nt.github.io/Nt6/nt-widgets.html) |
+| `designer/`   | `designer_form`, `designer_loader`           | A dialog drawn in `ntdesigner`: compiled in with `ntuic`, and loaded at run time with `QUiLoader` | [Using Nt Designer](https://open-nt.github.io/Nt6/nt-designer.html) |
+| `linguist/`   | `notes`                                      | A window translated into German and French with `ntlupdate`, `ntlrelease` and `ntlinguist`, switching language as it runs | [Using Nt Linguist](https://open-nt.github.io/Nt6/nt-linguist.html) |
 | `svg/`        | `svg_viewer`                                 | Showing and converting an SVG file                            | [Using Nt SVG](https://open-nt.github.io/Nt6/nt-svg.html) |
 | `printsupport/` | `print_preview`                            | Printing, previewing and writing PDF with Nt Print Support    | [Using Nt Print Support](https://open-nt.github.io/Nt6/nt-printsupport.html) |
 | `opengl/`     | `glwindow`                                   | A window rendered with OpenGL and `QPainter`                  | [Using Nt OpenGL](https://open-nt.github.io/Nt6/nt-opengl.html) |
