@@ -104,22 +104,35 @@ endif()
 
 # A progressive path tracer on the Vulkan ray tracing pipeline, with NVIDIA shader execution reordering, ray tracing
 # position fetch and procedural spheres; see "Using Nt Vulkan" in the documentation. The SPIR-V shaders are checked in
-# (raytracing/shaders/compile.sh rebuilds them with glslc). Needs an Nt built with the Vulkan headers.
-nt_add_resources(pathtracer_resources raytracing/shaders/pathtracer.qrc)
-add_executable(pathtracer raytracing/pathtracer.cpp ${pathtracer_resources})
-target_link_libraries(pathtracer PRIVATE Nt6::Gui)
+# (raytracing/shaders/compile.sh rebuilds them with glslc). Needs an Nt built with the Vulkan headers, and headers
+# from Vulkan 1.3.250 or later for position fetch (Ubuntu 22.04's are older).
+include(CheckCXXSourceCompiles)
+check_cxx_source_compiles("
+#include <vulkan/vulkan.h>
+int main() {
+    VkPhysicalDeviceRayTracingPositionFetchFeaturesKHR f{};
+    VkPhysicalDeviceRayTracingInvocationReorderFeaturesNV r{};
+    return int(f.sType) + int(r.sType) + int(VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DATA_ACCESS_KHR);
+}" NT_EXAMPLES_VULKAN_RT_HEADERS)
+if(NT_EXAMPLES_VULKAN_RT_HEADERS)
+    nt_add_resources(pathtracer_resources raytracing/shaders/pathtracer.qrc)
+    add_executable(pathtracer raytracing/pathtracer.cpp ${pathtracer_resources})
+    target_link_libraries(pathtracer PRIVATE Nt6::Gui)
 
-# DLSS Ray Reconstruction is an opt-in build against NVIDIA's DLSS SDK, which is proprietary and not part of this
-# repository: clone https://github.com/NVIDIA/DLSS (its licence applies) and pass -DDLSS_SDK=<that checkout>. The path
-# tracer then offers --dlss and the N key on RTX GPUs; the feature library is loaded from the SDK's lib/Linux_x86_64/rel.
-set(DLSS_SDK "" CACHE PATH "A checkout of NVIDIA's DLSS SDK, to build the path tracer with DLSS Ray Reconstruction")
-if(DLSS_SDK AND EXISTS "${DLSS_SDK}/include/nvsdk_ngx_helpers_dlssd_vk.h" AND EXISTS "${DLSS_SDK}/lib/Linux_x86_64/libnvsdk_ngx.a")
-    target_compile_definitions(pathtracer PRIVATE HAVE_DLSS DLSS_SDK_LIB_DIR="${DLSS_SDK}/lib/Linux_x86_64/rel")
-    target_include_directories(pathtracer SYSTEM PRIVATE "${DLSS_SDK}/include")
-    target_link_libraries(pathtracer PRIVATE "${DLSS_SDK}/lib/Linux_x86_64/libnvsdk_ngx.a" ${CMAKE_DL_LIBS})
-    message(STATUS "pathtracer: DLSS Ray Reconstruction from ${DLSS_SDK}")
-elseif(DLSS_SDK)
-    message(WARNING "DLSS_SDK=${DLSS_SDK} lacks include/nvsdk_ngx_helpers_dlssd_vk.h or lib/Linux_x86_64/libnvsdk_ngx.a")
+    # DLSS Ray Reconstruction is an opt-in build against NVIDIA's DLSS SDK, which is proprietary and not part of this
+    # repository: clone https://github.com/NVIDIA/DLSS (its licence applies) and pass -DDLSS_SDK=<that checkout>. The path
+    # tracer then offers --dlss and the N key on RTX GPUs; the feature library is loaded from the SDK's lib/Linux_x86_64/rel.
+    set(DLSS_SDK "" CACHE PATH "A checkout of NVIDIA's DLSS SDK, to build the path tracer with DLSS Ray Reconstruction")
+    if(DLSS_SDK AND EXISTS "${DLSS_SDK}/include/nvsdk_ngx_helpers_dlssd_vk.h" AND EXISTS "${DLSS_SDK}/lib/Linux_x86_64/libnvsdk_ngx.a")
+        target_compile_definitions(pathtracer PRIVATE HAVE_DLSS DLSS_SDK_LIB_DIR="${DLSS_SDK}/lib/Linux_x86_64/rel")
+        target_include_directories(pathtracer SYSTEM PRIVATE "${DLSS_SDK}/include")
+        target_link_libraries(pathtracer PRIVATE "${DLSS_SDK}/lib/Linux_x86_64/libnvsdk_ngx.a" ${CMAKE_DL_LIBS})
+        message(STATUS "pathtracer: DLSS Ray Reconstruction from ${DLSS_SDK}")
+    elseif(DLSS_SDK)
+        message(WARNING "DLSS_SDK=${DLSS_SDK} lacks include/nvsdk_ngx_helpers_dlssd_vk.h or lib/Linux_x86_64/libnvsdk_ngx.a")
+    endif()
+else()
+    message(STATUS "The Vulkan headers lack ray tracing position fetch: leaving out pathtracer")
 endif()
 
 # Shows an SVG file in a window, or converts what it draws; see "Using Nt SVG" in the documentation.
