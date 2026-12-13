@@ -1,0 +1,47 @@
+# MIT License - see LICENSE
+#
+# Builds every example against the released Nt and runs their tests, on each system the CI image
+# ghcr.io/open-nt/nt6 is made for (Nt and the toolchain are already installed in it; see
+# packaging/container in github.com/open-nt/Nt6). Examples whose module that Nt lacks are left
+# out by CMakeLists.txt with a message.
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Ubuntu 22.04, image: '22.04' }
+          - { name: Ubuntu 24.04, image: '24.04' }
+          - { name: Ubuntu 26.04, image: '26.04' }
+          - { name: AlmaLinux 9, image: alma9 }
+          - { name: AlmaLinux 10, image: alma10 }
+          - { name: Arch Linux, image: arch }
+    container: ghcr.io/open-nt/nt6:${{ matrix.image }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -G Ninja
+      - name: Build
+        run: cmake --build build
+      - name: Test
+        run: ctest --test-dir build --output-on-failure

@@ -1,7 +1,7 @@
 # MIT License - see LICENSE
 #
-# Kellings: test the game core, build the Nt desktop application against the open-nt6 snap, and build the WebAssembly
-# version with Emscripten and play it in headless Chrome. pages.yml publishes it to GitHub Pages under /kellings/.
+# Kellings: test the game core, build the Nt desktop application in the Nt CI image ghcr.io/open-nt/nt6, and build the
+# WebAssembly version with Emscripten and play it in headless Chrome. pages.yml publishes it to GitHub Pages under /kellings/.
 name: Kellings
 
 on:
@@ -26,14 +26,13 @@ jobs:
           ctest --test-dir build-core --output-on-failure
 
   desktop:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
+    # Nt and the toolchain from the CI image (github.com/open-nt/Nt6, packaging/container).
+    container: ghcr.io/open-nt/nt6:24.04
+    env:
+      QT_QPA_PLATFORM: offscreen
     steps:
       - uses: actions/checkout@v4
-      - name: Install Nt
-        run: |
-          sudo snap install open-nt6
-          sudo apt-get update
-          sudo apt-get install -y cmake g++ ninja-build libssl-dev libfreetype-dev libfontconfig-dev libxcb1-dev libjpeg-dev libzstd-dev
       - name: Build
         run: |
           cmake -S kellings -B build-kellings -G Ninja
