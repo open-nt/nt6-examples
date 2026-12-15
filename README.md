@@ -98,6 +98,7 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 | `multimedia/` | `audiodevices`, `audioplayer`, `decoder`, `recorder`, `camera`, `viewfinder` | Audio devices and playback, decoding, recording, the camera |  |
 | `fm/`         | `fmplay`, `fmqml`                            | FM sound effects and chip music, from C++ and from QML        | [Using Nt FM](https://open-nt.github.io/Nt6/nt-fm.html) |
 | `zephyr/`     | `hello`, `qemu`                              | Nt Core and Nt Network on Zephyr, built with west (see below) | [Nt on Zephyr](https://open-nt.github.io/Nt6/nt-zephyr.html) |
+| `zephyr/tsn/` | `nt_zephyr_tsn`                              | Nt Tsn on Zephyr: PTP clock, cycle timer, launch-time UDP, driver offloads; prints PASS | [Using Nt Tsn](https://open-nt.github.io/Nt6/nt-tsn.html) |
 | `platformer/` | `mochimaru`, `sprite_sheet`                  | A platform game: Nt Gamepad, Nt FM sound, a MIDI soundtrack and an OpenGL window |  |
 | `kellings/`   | `kellings`, `kellings_solve`                 | A puzzle game after Lemmings, for the desktop with Nt and for the browser with WebAssembly | [Nt on the Web](https://open-nt.github.io/Nt6/nt-wasm.html) |
 | `raytracing/` | `pathtracer`                                 | A path tracer on the Vulkan ray tracing pipeline in a `QVulkanWindow`, with the RTX extensions | [Using Nt Vulkan](https://open-nt.github.io/Nt6/nt-vulkan.html) |
@@ -119,6 +120,8 @@ Nt as a module:
 west build -b mimxrt1170_evk/mimxrt1176/cm7 zephyr/hello -- -DNT_ROOT=/path/to/Nt
 west build -b mps2/an385 zephyr/qemu -t run -- -DNT_ROOT=/path/to/Nt
 west build -b mimxrt1170_evk/mimxrt1176/cm7 zephyr/qemu -- -DNT_ROOT=/path/to/Nt
+west build -b mps2/an385 zephyr/tsn -t run -- -DNT_ROOT=/path/to/Nt
+west build -b mimxrt1170_evk/mimxrt1176/cm7 zephyr/tsn -- -DNT_ROOT=/path/to/Nt
 ```
 
 On the RT1170 EVK, set the boot switch SW1 to `0001b` and flash with `west flash` (the NXP LinkServer runner), then
