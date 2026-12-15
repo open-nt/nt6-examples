@@ -192,5 +192,13 @@
     west build -b mps2/an385 zephyr/qemu -t run -- -DNT_ROOT=$PWD/../Nt6
     \endcode
 
+    \c{zephyr/tsn} checks Nt Tsn the same way: the clock of the network's time, a cycle timer, UDP with
+    priorities and launch times, and what the Ethernet driver offloads. On the MIMXRT1170-EVKB its board file
+    turns gPTP on, so the clock is the ENET controller's PTP clock:
+
+    \badcode
+    west build -b mps2/an385 zephyr/tsn -t run -- -DNT_ROOT=$PWD/../Nt6
+    \endcode
+
     See \l{https://open-nt.github.io/Nt6/nt-zephyr.html}{Nt on Zephyr} for what Nt offers on Zephyr.
 */
