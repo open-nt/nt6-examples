@@ -99,6 +99,8 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 | `fm/`         | `fmplay`, `fmqml`                            | FM sound effects and chip music, from C++ and from QML        | [Using Nt FM](https://open-nt.github.io/Nt6/nt-fm.html) |
 | `zephyr/`     | `hello`, `qemu`                              | Nt Core and Nt Network on Zephyr, built with west (see below) | [Nt on Zephyr](https://open-nt.github.io/Nt6/nt-zephyr.html) |
 | `zephyr/tsn/` | `nt_zephyr_tsn`                              | Nt Tsn on Zephyr: PTP clock, cycle timer, launch-time UDP, driver offloads; prints PASS | [Using Nt Tsn](https://open-nt.github.io/Nt6/nt-tsn.html) |
+| `zephyr/tsn-talker/` | `nt_zephyr_tsn_talker`                | Nt Tsn on a board: the PTP clock, gPTP, a 1 ms cycle timer and a datagram each cycle to a PC (`receiver.py`) | [Using Nt Tsn](https://open-nt.github.io/Nt6/nt-tsn.html) |
+| `zephyr/tsn-probe/` | `nt_zephyr_tsn_probe`                  | A TSN probe for Nt TSN Planner's Diagnostics tab: a `QTsnDiagnosticsServer` on UDP port 47480 | [Using Nt TSN Planner](https://open-nt.github.io/Nt6/nttsnplanner.html) |
 | `platformer/` | `mochimaru`, `sprite_sheet`                  | A platform game: Nt Gamepad, Nt FM sound, a MIDI soundtrack and an OpenGL window |  |
 | `kellings/`   | `kellings`, `kellings_solve`                 | A puzzle game after Lemmings, for the desktop with Nt and for the browser with WebAssembly | [Nt on the Web](https://open-nt.github.io/Nt6/nt-wasm.html) |
 | `raytracing/` | `pathtracer`                                 | A path tracer on the Vulkan ray tracing pipeline in a `QVulkanWindow`, with the RTX extensions | [Using Nt Vulkan](https://open-nt.github.io/Nt6/nt-vulkan.html) |
