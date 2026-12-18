@@ -161,6 +161,21 @@ target_link_libraries(websocket_echo PRIVATE Nt6::WebSockets)
 add_executable(hello_server httpserver/hello_server.cpp)
 target_link_libraries(hello_server PRIVATE Nt6::HttpServer)
 
+# A gRPC client of the Greeter service, generated from grpc/proto/helloworld.proto; see "Using Nt GRPC" in the
+# documentation.
+if(TARGET Nt6::Grpc AND COMMAND qt_add_grpc)
+    qt_add_protobuf(grpc_greeter_client
+        PROTO_FILES grpc/proto/helloworld.proto
+        PROTO_INCLUDES grpc/proto)
+    qt_add_grpc(grpc_greeter_client CLIENT
+        PROTO_FILES grpc/proto/helloworld.proto
+        PROTO_INCLUDES grpc/proto)
+    add_executable(grpc_greeter grpc/greeter.cpp)
+    target_link_libraries(grpc_greeter PRIVATE grpc_greeter_client)
+else()
+    message(STATUS "Nt GRPC is not in the installed Nt: leaving out grpc/")
+endif()
+
 # A clock on the session bus; see "Using Nt D-Bus" in the documentation.
 add_executable(dbus_clock dbus/clock.cpp)
 target_link_libraries(dbus_clock PRIVATE Nt6::DBus)

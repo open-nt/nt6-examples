@@ -1,0 +1,20 @@
+// MIT License - see LICENSE
+// The Greeter service, as the helloworld example of gRPC defines it, so that grpc_greeter talks to that server too.
+syntax = "proto3";
+
+package helloworld;
+
+message HelloRequest {
+    string name = 1;
+}
+
+message HelloReply {
+    string message = 1;
+}
+
+service Greeter {
+    // A greeting.
+    rpc SayHello(HelloRequest) returns (HelloReply) {}
+    // Several greetings.
+    rpc SayHelloStreamReply(HelloRequest) returns (stream HelloReply) {}
+}
