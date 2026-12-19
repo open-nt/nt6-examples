@@ -211,6 +211,14 @@ else()
     message(STATUS "No Nt6::Qml: js_scripting and hello_qml are left out")
 endif()
 
+# A vehicle speed gauge and compass rose in QML, drawn with Qt Quick Shapes and Canvas; see "Using Nt Quick".
+if(TARGET Nt6::Quick)
+    add_executable(gauge quick/gauge.cpp)
+    target_link_libraries(gauge PRIVATE Nt6::Quick)
+else()
+    message(STATUS "No Nt6::Quick: gauge is left out")
+endif()
+
 # An address book in an SQLite database; see "Using Nt SQL" in the documentation.
 if(TARGET Nt6::Sql)
     add_executable(contacts sql/contacts.cpp)
