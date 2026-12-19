@@ -196,6 +196,21 @@ else()
     message(STATUS "Nt SCXML is not in the installed Nt: leaving out statemachine/scxml_trafficlight.cpp")
 endif()
 
+# A thermostat shared with Nt Remote Objects: thermostat_server shares it, thermostat_client follows and sets it
+# through a replica generated from remoteobjects/thermostat.rep, and remoteobjects_selftest runs both in one program
+# and checks itself. See "Using Nt Remote Objects" in the documentation.
+if(TARGET Nt6::RemoteObjects AND COMMAND qt_add_repc_replicas)
+    add_executable(thermostat_server remoteobjects/server.cpp remoteobjects/thermostat.h)
+    qt_add_repc_sources(thermostat_server remoteobjects/thermostat.rep)
+    add_executable(thermostat_client remoteobjects/client.cpp)
+    qt_add_repc_replicas(thermostat_client remoteobjects/thermostat.rep)
+    add_executable(remoteobjects_selftest remoteobjects/selftest.cpp remoteobjects/thermostat.h)
+    qt_add_repc_merged(remoteobjects_selftest remoteobjects/thermostat.rep)
+    add_test(NAME remoteobjects_selftest COMMAND remoteobjects_selftest)
+else()
+    message(STATUS "Nt Remote Objects is not in the installed Nt: leaving out remoteobjects/")
+endif()
+
 # A clock on the session bus; see "Using Nt D-Bus" in the documentation.
 add_executable(dbus_clock dbus/clock.cpp)
 target_link_libraries(dbus_clock PRIVATE Nt6::DBus)
