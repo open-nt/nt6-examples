@@ -86,6 +86,7 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 | `vulkan/`     | `rtriangle`                                  | A triangle traced with the Vulkan ray tracing pipeline        | [Using Nt Vulkan](https://open-nt.github.io/Nt6/nt-vulkan.html) |
 | `charts/`     | `chart_dashboard`, `render_charts`           | A live dashboard of charts, and the pictures of the charts guide | [Using Nt Charts](https://open-nt.github.io/Nt6/nt-charts.html) |
 | `qml/`        | `hello_qml`, `js_scripting`                  | A QML document with a C++ type, and scripting with `QJSEngine` | [Using Nt Qml](https://open-nt.github.io/Nt6/nt-qml.html) |
+| `quick/`      | `alarm_list`                                 | A vehicle alarm list in QML: a `ListView` of a `ListModel` that C++ adds to | [Using Nt Quick](https://open-nt.github.io/Nt6/nt-quick.html) |
 | `sql/`        | `contacts`                                   | An address book in an SQLite database                         | [Using Nt SQL](https://open-nt.github.io/Nt6/nt-sql.html) |
 | `serialport/` | `serialterm`                                 | A serial terminal                                             |  |
 | `websockets/` | `websocket_echo`                             | A WebSocket echo server and client                            |  |
