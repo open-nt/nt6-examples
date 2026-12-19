@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MIT License - see LICENSE
+
+     The traffic light of trafficlight.cpp, written in SCXML: the timer is a delayed <send>, the lamps are reported
+     with <send type="qt:signal">, and the count of cycles lives in the ECMAScript data model. -->
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" name="TrafficLight" datamodel="ecmascript"
+       initial="running">
+    <datamodel>
+        <data id="cycles" expr="0"/>
+        <data id="period" expr="'30ms'"/>
+    </datamodel>
+    <state id="running" initial="red">
+        <state id="red">
+            <onentry>
+                <assign location="cycles" expr="cycles + 1"/>
+                <send event="lamps" type="qt:signal"><param name="shown" expr="'[R . .]'"/></send>
+                <send event="timer" delayexpr="period"/>
+            </onentry>
+            <transition event="timer" target="green"/>
+        </state>
+        <state id="green">
+            <onentry>
+                <send event="lamps" type="qt:signal"><param name="shown" expr="'[. . G]'"/></send>
+                <send event="timer" delayexpr="period"/>
+            </onentry>
+            <transition event="timer" target="yellow"/>
+        </state>
+        <state id="yellow">
+            <onentry>
+                <send event="lamps" type="qt:signal"><param name="shown" expr="'[. Y .]'"/></send>
+                <send event="timer" delayexpr="period"/>
+            </onentry>
+            <transition event="timer" target="red"/>
+        </state>
+        <transition cond="cycles &gt; 3" target="off"/>
+    </state>
+    <final id="off">
+        <onentry><log label="off" expr="'after ' + (cycles - 1) + ' cycles'"/></onentry>
+    </final>
+</scxml>

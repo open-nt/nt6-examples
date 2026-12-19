@@ -92,6 +92,7 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 | `websockets/` | `websocket_echo`                             | A WebSocket echo server and client                            |  |
 | `httpserver/` | `hello_server`                               | A small web service                                           |  |
 | `grpc/`       | `grpc_greeter`                               | A gRPC client generated from a `.proto` file, for the Greeter of gRPC's examples | [Using Nt GRPC](https://open-nt.github.io/Nt6/nt-grpc.html) |
+| `statemachine/` | `statemachine_trafficlight`, `scxml_trafficlight` | A traffic light run by a QStateMachine, and the same light in SCXML read by QScxmlStateMachine | [Using Nt State Machine and Nt SCXML](https://open-nt.github.io/Nt6/nt-statemachine.html) |
 | `dbus/`       | `dbus_clock`                                 | A clock on the D-Bus session bus                              |  |
 | `gpio/`       | `ptt`                                        | A push-to-talk switch on a GPIO line                          |  |
 | `zephyr/displays/` | `nt_displays`                          | A GPIO-button menu on an SSD1322 OLED, an HD44780 LCD; Zephyr or Linux (ntdisplayemu) | [Nt on Zephyr](https://open-nt.github.io/Nt6/nt-zephyr.html) |

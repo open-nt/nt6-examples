@@ -176,6 +176,26 @@ else()
     message(STATUS "Nt GRPC is not in the installed Nt: leaving out grpc/")
 endif()
 
+# A traffic light run by Nt State Machine, and the same light written in SCXML and read by Nt SCXML; both check
+# themselves. See "Using Nt State Machine and Nt SCXML" in the documentation.
+if(TARGET Nt6::StateMachine)
+    add_executable(statemachine_trafficlight statemachine/trafficlight.cpp)
+    target_link_libraries(statemachine_trafficlight PRIVATE Nt6::StateMachine)
+    nt_enable_automoc(statemachine_trafficlight)
+    add_test(NAME statemachine_trafficlight COMMAND statemachine_trafficlight)
+else()
+    message(STATUS "Nt State Machine is not in the installed Nt: leaving out statemachine/trafficlight.cpp")
+endif()
+if(TARGET Nt6::Scxml)
+    add_executable(scxml_trafficlight statemachine/scxml_trafficlight.cpp)
+    target_link_libraries(scxml_trafficlight PRIVATE Nt6::Scxml)
+    target_compile_definitions(scxml_trafficlight PRIVATE
+        TRAFFICLIGHT_SCXML="${CMAKE_CURRENT_SOURCE_DIR}/statemachine/trafficlight.scxml")
+    add_test(NAME scxml_trafficlight COMMAND scxml_trafficlight)
+else()
+    message(STATUS "Nt SCXML is not in the installed Nt: leaving out statemachine/scxml_trafficlight.cpp")
+endif()
+
 # A clock on the session bus; see "Using Nt D-Bus" in the documentation.
 add_executable(dbus_clock dbus/clock.cpp)
 target_link_libraries(dbus_clock PRIVATE Nt6::DBus)
