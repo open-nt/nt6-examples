@@ -1,0 +1,14 @@
+// The interface that the thermostat examples share with Nt Remote Objects: ntrepc generates ThermostatSimpleSource
+// for the server and ThermostatReplica for the clients from it.
+#include <QtCore/QString>
+
+class Thermostat
+{
+    ENUM Mode {Off, Heat, Cool}
+    PROP(double temperature = 20.0 READONLY)
+    PROP(double target = 21.0 READWRITE)
+    PROP(Mode mode = Off)
+    SLOT(void boost(int minutes))
+    SLOT(double average())
+    SIGNAL(alarm(const QString &message))
+};
