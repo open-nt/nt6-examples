@@ -211,12 +211,15 @@ else()
     message(STATUS "No Nt6::Qml: js_scripting and hello_qml are left out")
 endif()
 
-# A vehicle alarm list in QML: a ListView of a ListModel that C++ adds to; see "Using Nt Quick".
+# A vehicle alarm list in QML: a ListView of a ListModel that C++ adds to, and a crew panel made of Qt Quick
+# Controls (menus, a drawer, a swipe view, dials and sliders); see "Using Nt Quick".
 if(TARGET Nt6::Quick)
     add_executable(alarm_list quick/alarm_list.cpp)
     target_link_libraries(alarm_list PRIVATE Nt6::Quick)
+    add_executable(crew_panel quick/crew_panel.cpp)
+    target_link_libraries(crew_panel PRIVATE Nt6::Quick)
 else()
-    message(STATUS "No Nt6::Quick: alarm_list is left out")
+    message(STATUS "No Nt6::Quick: alarm_list and crew_panel are left out")
 endif()
 
 # An address book in an SQLite database; see "Using Nt SQL" in the documentation.
