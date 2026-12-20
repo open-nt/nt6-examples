@@ -87,6 +87,7 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 | `charts/`     | `chart_dashboard`, `render_charts`           | A live dashboard of charts, and the pictures of the charts guide | [Using Nt Charts](https://open-nt.github.io/Nt6/nt-charts.html) |
 | `qml/`        | `hello_qml`, `js_scripting`                  | A QML document with a C++ type, and scripting with `QJSEngine` | [Using Nt Qml](https://open-nt.github.io/Nt6/nt-qml.html) |
 | `quick/`      | `alarm_list`, `crew_panel`                   | A vehicle alarm list in QML: a `ListView` of a `ListModel` that C++ adds to; a crew panel of Qt Quick Controls with menus, a drawer and a swipe view | [Using Nt Quick](https://open-nt.github.io/Nt6/nt-quick.html) |
+| `quick3d/`    | `vehicle_view`                               | A 3D view of a vehicle in QML: built-in meshes, lights, a camera turned by dragging, and a tap that picks a part | [Using Nt Quick 3D](https://open-nt.github.io/Nt6/nt-quick3d.html) |
 | `sql/`        | `contacts`                                   | An address book in an SQLite database                         | [Using Nt SQL](https://open-nt.github.io/Nt6/nt-sql.html) |
 | `serialport/` | `serialterm`                                 | A serial terminal                                             |  |
 | `websockets/` | `websocket_echo`                             | A WebSocket echo server and client                            |  |
