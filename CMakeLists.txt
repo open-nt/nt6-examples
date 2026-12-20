@@ -211,6 +211,50 @@ else()
     message(STATUS "Nt Remote Objects is not in the installed Nt: leaving out remoteobjects/")
 endif()
 
+# Vehicle telemetry over DTLS (QDtls, QDtlsClientVerifier) and the state of the network (QNetworkInformation); Nt
+# releases after 6.3 have both. The self-test of the telemetry needs a certificate, which the openssl program makes.
+include(CheckCXXSourceCompiles)
+set(CMAKE_REQUIRED_LIBRARIES Nt6::Network)
+check_cxx_source_compiles("#include <QtNetwork>
+#ifdef QT_NO_DTLS
+#error no DTLS
+#endif
+int main() { QDtls dtls(QSslSocket::SslClientMode); return dtls.mtuHint(); }" NT_EXAMPLES_HAVE_DTLS)
+check_cxx_source_compiles("#include <QtNetwork>
+#ifdef QT_NO_NETWORKINFORMATION
+#error no QNetworkInformation
+#endif
+int main() { return QNetworkInformation::availableBackends().size(); }" NT_EXAMPLES_HAVE_NETWORKINFORMATION)
+unset(CMAKE_REQUIRED_LIBRARIES)
+if(NT_EXAMPLES_HAVE_DTLS)
+    add_executable(dtls_telemetry network/telemetry.cpp)
+    target_link_libraries(dtls_telemetry PRIVATE Nt6::Network)
+    find_program(OPENSSL_PROGRAM openssl)
+    if(OPENSSL_PROGRAM)
+        add_test(NAME dtls_telemetry_certificate
+            COMMAND "${OPENSSL_PROGRAM}" req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 2
+                -subj /CN=localhost -addext subjectAltName=DNS:localhost,IP:127.0.0.1
+                -keyout "${CMAKE_CURRENT_BINARY_DIR}/telemetry-base.key"
+                -out "${CMAKE_CURRENT_BINARY_DIR}/telemetry-base.pem")
+        set_tests_properties(dtls_telemetry_certificate PROPERTIES FIXTURES_SETUP telemetry_certificate)
+        add_test(NAME dtls_telemetry_selftest
+            COMMAND dtls_telemetry selftest --cert "${CMAKE_CURRENT_BINARY_DIR}/telemetry-base.pem"
+                --key "${CMAKE_CURRENT_BINARY_DIR}/telemetry-base.key")
+        set_tests_properties(dtls_telemetry_selftest PROPERTIES FIXTURES_REQUIRED telemetry_certificate)
+    else()
+        message(STATUS "No openssl program: dtls_telemetry is built, but its self-test is left out")
+    endif()
+else()
+    message(STATUS "The installed Nt has no QDtls: leaving out network/telemetry.cpp")
+endif()
+if(NT_EXAMPLES_HAVE_NETWORKINFORMATION)
+    add_executable(network_status network/networkstatus.cpp)
+    target_link_libraries(network_status PRIVATE Nt6::Network)
+    add_test(NAME network_status COMMAND network_status --once)
+else()
+    message(STATUS "The installed Nt has no QNetworkInformation: leaving out network/networkstatus.cpp")
+endif()
+
 # A clock on the session bus; see "Using Nt D-Bus" in the documentation.
 add_executable(dbus_clock dbus/clock.cpp)
 target_link_libraries(dbus_clock PRIVATE Nt6::DBus)

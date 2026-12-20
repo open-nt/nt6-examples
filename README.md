@@ -94,6 +94,7 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 | `grpc/`       | `grpc_greeter`                               | A gRPC client generated from a `.proto` file, for the Greeter of gRPC's examples | [Using Nt GRPC](https://open-nt.github.io/Nt6/nt-grpc.html) |
 | `remoteobjects/` | `thermostat_server`, `thermostat_client`, `remoteobjects_selftest` | A thermostat shared with Nt Remote Objects and followed through a replica generated from a `.rep` file | [Using Nt Remote Objects](https://open-nt.github.io/Nt6/nt-remoteobjects.html) |
 | `statemachine/` | `statemachine_trafficlight`, `scxml_trafficlight` | A traffic light run by a QStateMachine, and the same light in SCXML read by QScxmlStateMachine | [Using Nt State Machine and Nt SCXML](https://open-nt.github.io/Nt6/nt-statemachine.html) |
+| `network/`    | `dtls_telemetry`, `network_status`           | Vehicle readings sent to a base station over DTLS with `QDtls`, and whether the machine is online and through what, with `QNetworkInformation` (Nt after 6.3) |  |
 | `dbus/`       | `dbus_clock`                                 | A clock on the D-Bus session bus                              |  |
 | `gpio/`       | `ptt`                                        | A push-to-talk switch on a GPIO line                          |  |
 | `zephyr/displays/` | `nt_displays`                          | A GPIO-button menu on an SSD1322 OLED, an HD44780 LCD; Zephyr or Linux (ntdisplayemu) | [Nt on Zephyr](https://open-nt.github.io/Nt6/nt-zephyr.html) |
