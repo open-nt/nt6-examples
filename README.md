@@ -106,6 +106,7 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 | `zephyr/tsn/` | `nt_zephyr_tsn`                              | Nt Tsn on Zephyr: PTP clock, cycle timer, launch-time UDP, driver offloads; prints PASS | [Using Nt Tsn](https://open-nt.github.io/Nt6/nt-tsn.html) |
 | `zephyr/tsn-talker/` | `nt_zephyr_tsn_talker`                | Nt Tsn on a board: the PTP clock, gPTP, a 1 ms cycle timer and a datagram each cycle to a PC (`receiver.py`) | [Using Nt Tsn](https://open-nt.github.io/Nt6/nt-tsn.html) |
 | `zephyr/tsn-probe/` | `nt_zephyr_tsn_probe`                  | A TSN probe for Nt TSN Planner's Diagnostics tab: a `QTsnDiagnosticsServer` on UDP port 47480 | [Using Nt TSN Planner](https://open-nt.github.io/Nt6/nttsnplanner.html) |
+| `zephyr/weather/` | `nt_zephyr_weather`                      | One GUI on Linux and on a board's touch panel: QML on Nt Quick Ultralite, a live forecast with Nt Network, a location to search for | [Nt Quick Ultralite](https://open-nt.github.io/Nt6/nt-quick-ultralite.html) |
 | `platformer/` | `mochimaru`, `sprite_sheet`                  | A platform game: Nt Gamepad, Nt FM sound, a MIDI soundtrack and an OpenGL window |  |
 | `kellings/`   | `kellings`, `kellings_solve`                 | A puzzle game after Lemmings, for the desktop with Nt and for the browser with WebAssembly | [Nt on the Web](https://open-nt.github.io/Nt6/nt-wasm.html) |
 | `raytracing/` | `pathtracer`                                 | A path tracer on the Vulkan ray tracing pipeline in a `QVulkanWindow`, with the RTX extensions | [Using Nt Vulkan](https://open-nt.github.io/Nt6/nt-vulkan.html) |
@@ -149,6 +150,37 @@ never reads. One request after another works, and the same sample runs reliably 
 Under QEMU the page is at `http://127.0.0.1:8080/` when QEMU forwards the port (see the guide).
 
 The guide [Nt on Zephyr](https://open-nt.github.io/Nt6/nt-zephyr.html) has the details.
+
+## Weather: one GUI on Linux and Zephyr
+
+<p align="center">
+  <img src="zephyr/weather/screenshots/linux.png" alt="The weather station in a window on Linux: Brisbane, 23 degrees, partly cloudy, the next hours and the week" width="240">
+  <img src="zephyr/weather/screenshots/search.png" alt="Setting the location: the places found for Toowo, over an on-screen keyboard" width="240">
+  <img src="zephyr/weather/screenshots/night.png" alt="The forecast at night, in dark colors" width="240">
+</p>
+
+`zephyr/weather` shows how to write a GUI once with Nt and run it on a desktop and on a microcontroller. The QML, the
+network code and the saved settings are the same files on both; each system has only a short `main()` of its own:
+
+| | Linux | Zephyr, on the MIMXRT1170-EVKB |
+| --- | --- | --- |
+| Interface | Nt Quick Ultralite, shown in an Nt Widgets window | Nt Quick Ultralite, on the RK055HDMIPI4MA0 panel |
+| Input | The mouse | The touch screen |
+| Forecast | `QNetworkAccessManager` and `QJsonDocument` | The same |
+| Location | `QSettings`, in `~/.config` | `QSettings`, in flash (LittleFS) |
+| `main()` | `linux/main.cpp` | `src/main.cpp` |
+
+```sh
+# Linux
+cmake -S zephyr/weather/linux -B build-weather -DNT_ROOT=/path/to/Nt -DCMAKE_PREFIX_PATH=/path/to/installed/Nt
+cmake --build build-weather && build-weather/weather
+
+# Zephyr
+west build -b mimxrt1170_evk@B/mimxrt1176/cm7 --shield rk055hdmipi4ma0 zephyr/weather -- \
+    -DNT_ROOT=/path/to/Nt -DNT_QMLTOCPP=/path/to/Nt/build/ntqmltocpp
+```
+
+It starts in Brisbane; touch the name of the place to choose another. See [zephyr/weather](zephyr/weather/README.md).
 
 ## Kellings
 
