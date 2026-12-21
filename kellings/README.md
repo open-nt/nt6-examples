@@ -36,6 +36,16 @@ python3 -m http.server -d build-web      # then open http://localhost:8000/
 
 This makes `index.html`, `index.js` and `index.wasm`, which can be served from any static host. The canvas of `web/shell.html` is Nt's screen, and its buttons press the game's keys. Only the sound and the medals differ: on the web the sound plays through Web Audio and the medals are kept in `localStorage` (`web/platform.cpp`), where the desktop uses Nt FM and `QSettings` (`desktop/platform.cpp`). `.github/workflows/kellings.yml` builds and plays it on every push, and `.github/workflows/pages.yml` publishes it from `main` at <https://open-nt.github.io/nt6-examples/kellings/>.
 
+### On a DigitalOcean droplet
+
+`kellings/deploy/` serves the web build from your own droplet with nginx. Once, as root on an Ubuntu droplet:
+
+```sh
+ssh root@<droplet> 'sh -s' < kellings/deploy/setup-droplet.sh
+```
+
+Then make an SSH key for the droplet's `deploy` user, put its public half in `/home/deploy/.ssh/authorized_keys`, its private half in the repository secret `DO_SSH_KEY`, and the droplet's address in the repository variable `DO_HOST`. Every push to `main` then copies the game to `/var/www/kellings` (the `droplet` job of `pages.yml`). For HTTPS, point a domain at the droplet and run `certbot --nginx -d <domain>` there.
+
 ### Test
 
 ```sh
