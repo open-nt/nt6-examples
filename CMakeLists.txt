@@ -176,6 +176,85 @@ else()
     message(STATUS "Nt GRPC is not in the installed Nt: leaving out grpc/")
 endif()
 
+# A traffic light run by Nt State Machine, and the same light written in SCXML and read by Nt SCXML; both check
+# themselves. See "Using Nt State Machine and Nt SCXML" in the documentation.
+if(TARGET Nt6::StateMachine)
+    add_executable(statemachine_trafficlight statemachine/trafficlight.cpp)
+    target_link_libraries(statemachine_trafficlight PRIVATE Nt6::StateMachine)
+    nt_enable_automoc(statemachine_trafficlight)
+    add_test(NAME statemachine_trafficlight COMMAND statemachine_trafficlight)
+else()
+    message(STATUS "Nt State Machine is not in the installed Nt: leaving out statemachine/trafficlight.cpp")
+endif()
+if(TARGET Nt6::Scxml)
+    add_executable(scxml_trafficlight statemachine/scxml_trafficlight.cpp)
+    target_link_libraries(scxml_trafficlight PRIVATE Nt6::Scxml)
+    target_compile_definitions(scxml_trafficlight PRIVATE
+        TRAFFICLIGHT_SCXML="${CMAKE_CURRENT_SOURCE_DIR}/statemachine/trafficlight.scxml")
+    add_test(NAME scxml_trafficlight COMMAND scxml_trafficlight)
+else()
+    message(STATUS "Nt SCXML is not in the installed Nt: leaving out statemachine/scxml_trafficlight.cpp")
+endif()
+
+# A thermostat shared with Nt Remote Objects: thermostat_server shares it, thermostat_client follows and sets it
+# through a replica generated from remoteobjects/thermostat.rep, and remoteobjects_selftest runs both in one program
+# and checks itself. See "Using Nt Remote Objects" in the documentation.
+if(TARGET Nt6::RemoteObjects AND COMMAND qt_add_repc_replicas)
+    add_executable(thermostat_server remoteobjects/server.cpp remoteobjects/thermostat.h)
+    qt_add_repc_sources(thermostat_server remoteobjects/thermostat.rep)
+    add_executable(thermostat_client remoteobjects/client.cpp)
+    qt_add_repc_replicas(thermostat_client remoteobjects/thermostat.rep)
+    add_executable(remoteobjects_selftest remoteobjects/selftest.cpp remoteobjects/thermostat.h)
+    qt_add_repc_merged(remoteobjects_selftest remoteobjects/thermostat.rep)
+    add_test(NAME remoteobjects_selftest COMMAND remoteobjects_selftest)
+else()
+    message(STATUS "Nt Remote Objects is not in the installed Nt: leaving out remoteobjects/")
+endif()
+
+# Vehicle telemetry over DTLS (QDtls, QDtlsClientVerifier) and the state of the network (QNetworkInformation); Nt
+# releases after 6.3 have both. The self-test of the telemetry needs a certificate, which the openssl program makes.
+include(CheckCXXSourceCompiles)
+set(CMAKE_REQUIRED_LIBRARIES Nt6::Network)
+check_cxx_source_compiles("#include <QtNetwork>
+#ifdef QT_NO_DTLS
+#error no DTLS
+#endif
+int main() { QDtls dtls(QSslSocket::SslClientMode); return dtls.mtuHint(); }" NT_EXAMPLES_HAVE_DTLS)
+check_cxx_source_compiles("#include <QtNetwork>
+#ifdef QT_NO_NETWORKINFORMATION
+#error no QNetworkInformation
+#endif
+int main() { return QNetworkInformation::availableBackends().size(); }" NT_EXAMPLES_HAVE_NETWORKINFORMATION)
+unset(CMAKE_REQUIRED_LIBRARIES)
+if(NT_EXAMPLES_HAVE_DTLS)
+    add_executable(dtls_telemetry network/telemetry.cpp)
+    target_link_libraries(dtls_telemetry PRIVATE Nt6::Network)
+    find_program(OPENSSL_PROGRAM openssl)
+    if(OPENSSL_PROGRAM)
+        add_test(NAME dtls_telemetry_certificate
+            COMMAND "${OPENSSL_PROGRAM}" req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 2
+                -subj /CN=localhost -addext subjectAltName=DNS:localhost,IP:127.0.0.1
+                -keyout "${CMAKE_CURRENT_BINARY_DIR}/telemetry-base.key"
+                -out "${CMAKE_CURRENT_BINARY_DIR}/telemetry-base.pem")
+        set_tests_properties(dtls_telemetry_certificate PROPERTIES FIXTURES_SETUP telemetry_certificate)
+        add_test(NAME dtls_telemetry_selftest
+            COMMAND dtls_telemetry selftest --cert "${CMAKE_CURRENT_BINARY_DIR}/telemetry-base.pem"
+                --key "${CMAKE_CURRENT_BINARY_DIR}/telemetry-base.key")
+        set_tests_properties(dtls_telemetry_selftest PROPERTIES FIXTURES_REQUIRED telemetry_certificate)
+    else()
+        message(STATUS "No openssl program: dtls_telemetry is built, but its self-test is left out")
+    endif()
+else()
+    message(STATUS "The installed Nt has no QDtls: leaving out network/telemetry.cpp")
+endif()
+if(NT_EXAMPLES_HAVE_NETWORKINFORMATION)
+    add_executable(network_status network/networkstatus.cpp)
+    target_link_libraries(network_status PRIVATE Nt6::Network)
+    add_test(NAME network_status COMMAND network_status --once)
+else()
+    message(STATUS "The installed Nt has no QNetworkInformation: leaving out network/networkstatus.cpp")
+endif()
+
 # A clock on the session bus; see "Using Nt D-Bus" in the documentation.
 add_executable(dbus_clock dbus/clock.cpp)
 target_link_libraries(dbus_clock PRIVATE Nt6::DBus)
@@ -217,6 +296,25 @@ if(TARGET Nt6::Quick)
     target_link_libraries(gauge PRIVATE Nt6::Quick)
 else()
     message(STATUS "No Nt6::Quick: gauge is left out")
+endif()
+
+# A vehicle alarm list in QML: a ListView of a ListModel that C++ adds to, and a crew panel made of Qt Quick
+# Controls (menus, a drawer, a swipe view, dials and sliders); see "Using Nt Quick".
+if(TARGET Nt6::Quick)
+    add_executable(alarm_list quick/alarm_list.cpp)
+    target_link_libraries(alarm_list PRIVATE Nt6::Quick)
+    add_executable(crew_panel quick/crew_panel.cpp)
+    target_link_libraries(crew_panel PRIVATE Nt6::Quick)
+else()
+    message(STATUS "No Nt6::Quick: alarm_list and crew_panel are left out")
+endif()
+
+# Controls, live graphs, particles and effects in QML, and the program that renders the pictures of the "Using Nt Quick"
+# guide. The graphs came with Nt 6.4.
+if(TARGET Nt6::Quick AND TARGET Qt6::Graphs)
+    add_subdirectory(quick)
+else()
+    message(STATUS "The installed Nt has no Nt6::Quick with QtGraphs: leaving out the programs of quick/CMakeLists.txt")
 endif()
 
 # An address book in an SQLite database; see "Using Nt SQL" in the documentation.
