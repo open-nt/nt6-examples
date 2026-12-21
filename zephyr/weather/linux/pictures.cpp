@@ -48,6 +48,32 @@ static void tap(int x, int y) {
     Headless::advance(20);
 }
 
+// Drags the hours from one x to another in the given time, and waits until they rest.
+static void drag(int from, int to, int milliseconds, int hold = 0) {
+    const int steps = milliseconds / 10;
+    Headless::touch(from, 740, true);
+    for (int i = 1; i <= steps; ++i) {
+        Headless::advance(10);
+        Headless::touch(from + (to - from) * i / steps, 740, true);
+    }
+    for (int i = 0; i < hold; i += 10)
+        Headless::advance(10);
+    Headless::touch(to, 740, false);
+    for (int i = 0; i < 80; ++i)
+        Headless::advance(10);
+}
+
+// The pixels of the hours, moved to the left by shift.
+static std::string hours(int shift = 0) {
+    const int bytes = 2; // RGB16
+    std::string pixels;
+    for (int y = 608; y < 870; ++y)
+        pixels.append(reinterpret_cast<const char *>(Headless::frameBuffer()) + y * Headless::bytesPerLine() +
+                          shift * bytes,
+                      size_t(720 - 410) * bytes);
+    return pixels;
+}
+
 static void answerForecast(const char *name) {
     auto *answer = new Answer;
     answer->kind = Answer::Forecast;
@@ -188,6 +214,40 @@ int main(int argc, char **argv) {
     }
     tap(120, 60);
     picture("10-location-night");
+
+    // Two days of hours, which are dragged sideways.
+    tap(656, 60); // Closes the page of the location.
+    CHECK(!weather.choosing.value());
+    weather.start(defaultPlace());
+    answerForecast("brisbane-48h");
+    picture("11-hours-now");
+    const std::string start = hours();
+    const std::string ahead = hours(410);
+    CHECK(start != ahead);
+    drag(600, 185, 400, 300); // Held still at the end, so it does not glide: it rests on the fifth column.
+    CHECK(hours() == ahead);
+    picture("12-hours-later");
+    drag(100, 700, 400, 300); // Not before now.
+    CHECK(hours() == start);
+    drag(600, 400, 100); // A flick goes further than the finger did.
+    const std::string flicked = hours();
+    drag(100, 300, 400, 300);
+    CHECK(hours() != start && flicked != start);
+    for (int i = 0; i < 10; ++i)
+        drag(700, 20, 200);
+    picture("13-hours-end");
+    const std::string last = hours();
+    drag(700, 20, 200); // Not beyond the last hour.
+    CHECK(hours() == last);
+    // A new forecast of the same place leaves them where they are; another place starts from now.
+    weather.refresh();
+    answerForecast("brisbane-48h");
+    CHECK(hours() == last);
+    weather.ready.setValue(false);
+    Headless::advance(20);
+    answerForecast("brisbane-48h");
+    Headless::advance(20);
+    CHECK(hours() == start);
 
     // What is no forecast is refused.
     Report report;

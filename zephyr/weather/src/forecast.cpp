@@ -12,7 +12,7 @@
 
 namespace {
 
-constexpr int hoursShown = 8;
+constexpr int hoursShown = 48; // Eight fit on the screen; the others are scrolled to.
 constexpr int placesShown = 6;
 
 int rounded(const QJsonValue &v) { return int(std::lround(v.toDouble())); }
@@ -167,7 +167,12 @@ bool readForecast(const QByteArray &json, Report &r) {
     for (int i = 0; i < std::min(hoursShown, int(hourTimes.size())); ++i) {
         Hour h;
         h.now = i == 0;
-        h.label = h.now ? "Now" : hourTimes.at(i).toString().mid(11, 2).toStdString();
+        const QString hourTime = hourTimes.at(i).toString();
+        const QString hour = hourTime.mid(11, 2);
+        h.newDay = !h.now && hour == QLatin1String("00");
+        h.label = h.now      ? "Now"
+                  : h.newDay ? std::string(dayName(QDate::fromString(hourTime.left(10), Qt::ISODate))).substr(0, 3)
+                             : hour.toStdString();
         h.icon = iconName(condition(hourCodes.at(i).toInt()), hourDay.at(i).toInt() != 0);
         h.temperature = rounded(hourTemperatures.at(i));
         h.rain = rounded(hourRain.at(i));

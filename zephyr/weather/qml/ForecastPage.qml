@@ -126,46 +126,118 @@ Item {
         }
     }
 
-    // The next hours: each temperature stands on a column as high as it is warm.
+    // The next hours: each temperature stands on a column as high as it is warm. Drag them sideways to look ahead; a
+    // flick carries on, and they come to rest on a whole column. Part of the next column shows that there is more.
     HourModel { id: hourModel }
-    Row {
-        x: 32
+    Item {
+        id: hours
+        property real columnWidth: 82
+        property real offset: 0 // how far they are scrolled
+        property real rest: 0   // where they come to rest
+        property real end: Math.max(0, hourColumns.count * columnWidth + 64 - width)
+        property bool ready: Weather.ready
         y: 608
+        width: 720
+        height: 262
+        clip: true
         visible: Weather.ready
-        Repeater {
-            model: hourModel
-            Item {
-                width: 82
-                height: 262
-                Text {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    text: model.label
-                    color: model.now ? page.ink : page.muted
-                    font.pixelSize: 26
-                }
-                Image {
-                    x: 15
-                    y: 40
-                    source: model.icon + "-52.png"
-                }
-                Text {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    y: 150 - model.level * 46
-                    text: model.temperature + "°"
-                    color: page.ink
-                    font.pixelSize: 26
-                    font.bold: true
-                }
-                Rectangle {
-                    x: 21
-                    y: 190 - model.level * 46
-                    width: 40
-                    height: 72 + model.level * 46
-                    radius: 8
-                    color: model.temperature < 8 ? "#4f9be0" : model.temperature < 16 ? "#3fb5a3"
-                         : model.temperature < 24 ? "#e9b32f" : model.temperature < 31 ? "#ee8a35" : "#dd4f2c"
+        // Another place starts from now.
+        onReadyChanged: {
+            if (!ready) {
+                glide.stop()
+                offset = 0
+            }
+        }
+
+        function bounded(position: real) : real {
+            return Math.max(0, Math.min(end, position))
+        }
+
+        Row {
+            x: 32 - Math.min(hours.offset, hours.end)
+            Repeater {
+                id: hourColumns
+                model: hourModel
+                Item {
+                    width: hours.columnWidth
+                    height: 262
+                    // Where a day begins.
+                    Rectangle {
+                        width: 2
+                        height: 262
+                        color: page.track
+                        visible: model.newDay
+                    }
+                    Text {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        text: model.label
+                        color: model.now || model.newDay ? page.ink : page.muted
+                        font.pixelSize: 26
+                    }
+                    Image {
+                        x: 15
+                        y: 40
+                        source: model.icon + "-52.png"
+                    }
+                    Text {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        y: 150 - model.level * 46
+                        text: model.temperature + "°"
+                        color: page.ink
+                        font.pixelSize: 26
+                        font.bold: true
+                    }
+                    Rectangle {
+                        x: 21
+                        y: 190 - model.level * 46
+                        width: 40
+                        height: 72 + model.level * 46
+                        radius: 8
+                        color: model.temperature < 8 ? "#4f9be0" : model.temperature < 16 ? "#3fb5a3"
+                             : model.temperature < 24 ? "#e9b32f" : model.temperature < 31 ? "#ee8a35" : "#dd4f2c"
+                    }
                 }
             }
+        }
+
+        MouseArea {
+            id: drag
+            property real grabbed: 0 // the offset under the finger, from the left edge
+            property real sampled: 0
+            property real speed: 0   // pixels in each interval of the sampler
+            anchors.fill: parent
+            onPressed: {
+                glide.stop()
+                grabbed = hours.offset + mouse.x
+                sampled = mouse.x
+                speed = 0
+            }
+            onPositionChanged: hours.offset = hours.bounded(grabbed - mouse.x)
+            onReleased: settle()
+            onCanceled: settle()
+
+            function settle() {
+                hours.rest = hours.bounded(Math.round((hours.offset + speed * 10) / hours.columnWidth) * hours.columnWidth)
+                glide.start()
+            }
+        }
+        // Touches carry no time, so the speed of the finger is sampled.
+        Timer {
+            interval: 30
+            repeat: true
+            running: drag.pressed
+            onTriggered: {
+                drag.speed = (drag.speed + drag.sampled - drag.mouseX) / 2
+                drag.sampled = drag.mouseX
+            }
+        }
+        NumberAnimation {
+            id: glide
+            target: hours
+            property: "offset"
+            to: hours.rest
+            duration: 500
+            easing.type: Easing.OutCubic
         }
     }
 

@@ -16,6 +16,7 @@ struct Hour {
     int rain = 0;
     double level = 0; // 0 for the coldest hour shown, 1 for the warmest
     bool now = false;
+    bool newDay = false; // the first hour of a day, whose label is the day's name
 };
 
 struct Day {
@@ -64,7 +65,7 @@ struct Report {
 
 inline bool operator==(const Hour &a, const Hour &b) {
     return a.label == b.label && a.icon == b.icon && a.temperature == b.temperature && a.rain == b.rain &&
-           a.level == b.level && a.now == b.now;
+           a.level == b.level && a.now == b.now && a.newDay == b.newDay;
 }
 inline bool operator==(const Day &a, const Day &b) {
     return a.label == b.label && a.icon == b.icon && a.rain == b.rain && a.low == b.low && a.high == b.high &&
