@@ -290,6 +290,14 @@ else()
     message(STATUS "No Nt6::Qml: js_scripting and hello_qml are left out")
 endif()
 
+# A vehicle speed gauge and compass rose in QML, drawn with Qt Quick Shapes and Canvas; see "Using Nt Quick".
+if(TARGET Nt6::Quick)
+    add_executable(gauge quick/gauge.cpp)
+    target_link_libraries(gauge PRIVATE Nt6::Quick)
+else()
+    message(STATUS "No Nt6::Quick: gauge is left out")
+endif()
+
 # A vehicle alarm list in QML: a ListView of a ListModel that C++ adds to, and a crew panel made of Qt Quick
 # Controls (menus, a drawer, a swipe view, dials and sliders); see "Using Nt Quick".
 if(TARGET Nt6::Quick)
