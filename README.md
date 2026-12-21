@@ -86,7 +86,7 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 | `vulkan/`     | `rtriangle`                                  | A triangle traced with the Vulkan ray tracing pipeline        | [Using Nt Vulkan](https://open-nt.github.io/Nt6/nt-vulkan.html) |
 | `charts/`     | `chart_dashboard`, `render_charts`           | A live dashboard of charts, and the pictures of the charts guide | [Using Nt Charts](https://open-nt.github.io/Nt6/nt-charts.html) |
 | `qml/`        | `hello_qml`, `js_scripting`                  | A QML document with a C++ type, and scripting with `QJSEngine` | [Using Nt Qml](https://open-nt.github.io/Nt6/nt-qml.html) |
-| `quick/`      | `alarm_list`, `crew_panel`                   | A vehicle alarm list in QML: a `ListView` of a `ListModel` that C++ adds to; a crew panel of Qt Quick Controls with menus, a drawer and a swipe view | [Using Nt Quick](https://open-nt.github.io/Nt6/nt-quick.html) |
+| `quick/`      | `alarm_list`, `crew_panel`, `quick_gallery`, `quick_graphs`, `quick_effects`, `render_quick` | A vehicle alarm list in QML: a `ListView` of a `ListModel` that C++ adds to; a crew panel of Qt Quick Controls with menus, a drawer and a swipe view; and with Nt 6.4, a gallery of controls, live graphs, particles and effects, and the pictures of the Nt Quick guide | [Using Nt Quick](https://open-nt.github.io/Nt6/nt-quick.html) |
 | `quick3d/`    | `vehicle_view`                               | A 3D view of a vehicle in QML: built-in meshes, lights, a camera turned by dragging, and a tap that picks a part | [Using Nt Quick 3D](https://open-nt.github.io/Nt6/nt-quick3d.html) |
 | `sql/`        | `contacts`                                   | An address book in an SQLite database                         | [Using Nt SQL](https://open-nt.github.io/Nt6/nt-sql.html) |
 | `serialport/` | `serialterm`                                 | A serial terminal                                             |  |
@@ -95,6 +95,7 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 | `grpc/`       | `grpc_greeter`                               | A gRPC client generated from a `.proto` file, for the Greeter of gRPC's examples | [Using Nt GRPC](https://open-nt.github.io/Nt6/nt-grpc.html) |
 | `remoteobjects/` | `thermostat_server`, `thermostat_client`, `remoteobjects_selftest` | A thermostat shared with Nt Remote Objects and followed through a replica generated from a `.rep` file | [Using Nt Remote Objects](https://open-nt.github.io/Nt6/nt-remoteobjects.html) |
 | `statemachine/` | `statemachine_trafficlight`, `scxml_trafficlight` | A traffic light run by a QStateMachine, and the same light in SCXML read by QScxmlStateMachine | [Using Nt State Machine and Nt SCXML](https://open-nt.github.io/Nt6/nt-statemachine.html) |
+| `network/`    | `dtls_telemetry`, `network_status`           | Vehicle readings sent to a base station over DTLS with `QDtls`, and whether the machine is online and through what, with `QNetworkInformation` (Nt after 6.3) |  |
 | `dbus/`       | `dbus_clock`                                 | A clock on the D-Bus session bus                              |  |
 | `gpio/`       | `ptt`                                        | A push-to-talk switch on a GPIO line                          |  |
 | `zephyr/displays/` | `nt_displays`                          | A GPIO-button menu on an SSD1322 OLED, an HD44780 LCD; Zephyr or Linux (ntdisplayemu) | [Nt on Zephyr](https://open-nt.github.io/Nt6/nt-zephyr.html) |
@@ -106,6 +107,7 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 | `zephyr/tsn/` | `nt_zephyr_tsn`                              | Nt Tsn on Zephyr: PTP clock, cycle timer, launch-time UDP, driver offloads; prints PASS | [Using Nt Tsn](https://open-nt.github.io/Nt6/nt-tsn.html) |
 | `zephyr/tsn-talker/` | `nt_zephyr_tsn_talker`                | Nt Tsn on a board: the PTP clock, gPTP, a 1 ms cycle timer and a datagram each cycle to a PC (`receiver.py`) | [Using Nt Tsn](https://open-nt.github.io/Nt6/nt-tsn.html) |
 | `zephyr/tsn-probe/` | `nt_zephyr_tsn_probe`                  | A TSN probe for Nt TSN Planner's Diagnostics tab: a `QTsnDiagnosticsServer` on UDP port 47480 | [Using Nt TSN Planner](https://open-nt.github.io/Nt6/nttsnplanner.html) |
+| `zephyr/weather/` | `nt_zephyr_weather`                      | One GUI on Linux and on a board's touch panel: QML on Nt Quick Ultralite, a live forecast with Nt Network, a location to search for | [Nt Quick Ultralite](https://open-nt.github.io/Nt6/nt-quick-ultralite.html) |
 | `platformer/` | `mochimaru`, `sprite_sheet`                  | A platform game: Nt Gamepad, Nt FM sound, a MIDI soundtrack and an OpenGL window |  |
 | `kellings/`   | `kellings`, `kellings_solve`                 | A puzzle game after Lemmings, for the desktop with Nt and for the browser with WebAssembly | [Nt on the Web](https://open-nt.github.io/Nt6/nt-wasm.html) |
 | `raytracing/` | `pathtracer`                                 | A path tracer on the Vulkan ray tracing pipeline in a `QVulkanWindow`, with the RTX extensions | [Using Nt Vulkan](https://open-nt.github.io/Nt6/nt-vulkan.html) |
@@ -113,7 +115,7 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 Without a display, run the graphical examples with `-platform offscreen`.
 
 Programs that need a module the installed Nt was built without (Vulkan, Multimedia, ...) are left out with a message at
-configure time. `render_widgets`, `render_material`, `render_charts` and `painting --write` render the pictures of Nt's documentation:
+configure time. `render_widgets`, `render_material`, `render_charts`, `render_quick` and `painting --write` render the pictures of Nt's documentation:
 run them with the `doc/images` directory of a checkout of Nt as the argument.
 
 ## Zephyr
@@ -149,6 +151,42 @@ never reads. One request after another works, and the same sample runs reliably 
 Under QEMU the page is at `http://127.0.0.1:8080/` when QEMU forwards the port (see the guide).
 
 The guide [Nt on Zephyr](https://open-nt.github.io/Nt6/nt-zephyr.html) has the details.
+
+## Weather: one GUI on Linux and Zephyr
+
+<p align="center">
+  <img src="zephyr/weather/screenshots/linux.png" alt="The weather station in a window on Linux: Brisbane, 23 degrees, partly cloudy, the next hours and the week" width="240">
+  <img src="zephyr/weather/screenshots/search.png" alt="Setting the location: the places found for Toowo, over an on-screen keyboard" width="240">
+  <img src="zephyr/weather/screenshots/night.png" alt="The forecast at night, in dark colors" width="240">
+</p>
+
+`zephyr/weather` shows how to write a GUI once with Nt and run it on a desktop and on a microcontroller. The QML, the
+network code and the saved settings are the same files on both; each system has only a short `main()` of its own:
+
+| | Linux | Zephyr, on the MIMXRT1170-EVKB |
+| --- | --- | --- |
+| Interface | Nt Quick Ultralite, shown in an Nt Widgets window | Nt Quick Ultralite, on the RK055HDMIPI4MA0 panel |
+| Input | The mouse | The touch screen |
+| Forecast | `QNetworkAccessManager` and `QJsonDocument` | The same |
+| Location | `QSettings`, in `~/.config` | `QSettings`, in flash (LittleFS) |
+| `main()` | `linux/main.cpp` | `src/main.cpp` |
+
+```sh
+# Linux
+cmake -S zephyr/weather/linux -B build-weather -DNT_ROOT=/path/to/Nt -DCMAKE_PREFIX_PATH=/path/to/installed/Nt
+cmake --build build-weather && build-weather/weather
+
+# Zephyr
+west build -b mimxrt1170_evk@B/mimxrt1176/cm7 --shield rk055hdmipi4ma0 zephyr/weather -- \
+    -DNT_ROOT=/path/to/Nt -DNT_QMLTOCPP=/path/to/Nt/build/ntqmltocpp
+```
+
+On an embedded target, it looks like this: the NXP i.MX RT1170 developer kit (MIMXRT1170-EVKB) with its touch display,
+running the program on Zephyr.
+
+<p align="center"><img src="images/Zephyr_IMX_RT1170.jpeg" alt="The weather station on an NXP i.MX RT1170 developer kit: the board, with its Ethernet cable, and the touch display beside it showing the forecast for Brisbane" width="640"></p>
+
+It starts in Brisbane; touch the name of the place to choose another. See [zephyr/weather](zephyr/weather/README.md).
 
 ## Kellings
 
