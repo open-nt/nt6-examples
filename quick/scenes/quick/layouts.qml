@@ -14,7 +14,6 @@ Rectangle {
         spacing: 8
         RowLayout {
             spacing: 8
-            Layout.fillHeight: false
             Cell { name: "implicit" }
             Cell { name: "fillWidth"; Layout.fillWidth: true; color: "#157a6e" }
             Cell { name: "preferred 130"; Layout.preferredWidth: 130; color: "#c7702e" }

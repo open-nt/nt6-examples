@@ -35,7 +35,6 @@ Rectangle {
     ColumnLayout {
         anchors.fill: parent; anchors.margins: 12
         RowLayout {
-            Layout.fillHeight: false
             Text { text: "Load"; font.pixelSize: 20; font.bold: true; color: root.ink; Layout.fillWidth: true }
             Text { text: "Dark"; color: root.ink }
             Switch { id: dark }
@@ -48,7 +47,6 @@ Rectangle {
             LineSeries { id: line; width: 3 }
         }
         RowLayout {
-            Layout.fillHeight: false
             GraphsView {
                 Layout.fillWidth: true; Layout.preferredHeight: 200
                 theme: Theme {}

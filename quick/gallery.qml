@@ -19,14 +19,12 @@ Page {
 
         ColumnLayout {
             RowLayout {
-                Layout.fillHeight: false
                 spacing: 12
                 Button { text: "Button"; onClicked: status.text = "Clicked" }
                 Button { text: "Highlighted"; highlighted: true; onClicked: about.open() }
                 Button { text: "Disabled"; enabled: false }
             }
             RowLayout {
-                Layout.fillHeight: false
                 spacing: 12
                 CheckBox { text: "Check box"; checked: true }
                 RadioButton { text: "Metric"; checked: true }
@@ -39,7 +37,6 @@ Page {
 
         ColumnLayout {
             RowLayout {
-                Layout.fillHeight: false
                 spacing: 24
                 Dial { id: dial; value: 0.4 }
                 ColumnLayout {
@@ -49,7 +46,6 @@ Page {
                 }
             }
             RowLayout {
-                Layout.fillHeight: false
                 spacing: 12
                 SpinBox { value: 42 }
                 ComboBox { model: ["Low", "Medium", "High"]; currentIndex: 1 }
