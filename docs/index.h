@@ -36,6 +36,16 @@
     \row \li \l{Chart Dashboard} \li Four live charts with Nt Charts
     \endtable
 
+    \section1 Nt Quick
+
+    \table
+    \row \li \l{Alarm List} \li A ListView of a ListModel that C++ adds to
+    \row \li \l{Crew Panel} \li Menus, a drawer, a swipe view, dials and sliders
+    \row \li \l{Quick Gallery} \li The controls of Qt Quick Controls in one window
+    \row \li \l{Quick Graphs} \li Live graphs in QML with QtGraphs, light and dark
+    \row \li \l{Quick Effects} \li Particles, a timeline and image effects
+    \endtable
+
     \section1 Widgets
 
     \table

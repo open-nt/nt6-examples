@@ -86,7 +86,7 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 | `vulkan/`     | `rtriangle`                                  | A triangle traced with the Vulkan ray tracing pipeline        | [Using Nt Vulkan](https://open-nt.github.io/Nt6/nt-vulkan.html) |
 | `charts/`     | `chart_dashboard`, `render_charts`           | A live dashboard of charts, and the pictures of the charts guide | [Using Nt Charts](https://open-nt.github.io/Nt6/nt-charts.html) |
 | `qml/`        | `hello_qml`, `js_scripting`                  | A QML document with a C++ type, and scripting with `QJSEngine` | [Using Nt Qml](https://open-nt.github.io/Nt6/nt-qml.html) |
-| `quick/`      | `alarm_list`, `crew_panel`                   | A vehicle alarm list in QML: a `ListView` of a `ListModel` that C++ adds to; a crew panel of Qt Quick Controls with menus, a drawer and a swipe view | [Using Nt Quick](https://open-nt.github.io/Nt6/nt-quick.html) |
+| `quick/`      | `alarm_list`, `crew_panel`, `quick_gallery`, `quick_graphs`, `quick_effects`, `render_quick` | A vehicle alarm list in QML: a `ListView` of a `ListModel` that C++ adds to; a crew panel of Qt Quick Controls with menus, a drawer and a swipe view; and with Nt 6.4, a gallery of controls, live graphs, particles and effects, and the pictures of the Nt Quick guide | [Using Nt Quick](https://open-nt.github.io/Nt6/nt-quick.html) |
 | `sql/`        | `contacts`                                   | An address book in an SQLite database                         | [Using Nt SQL](https://open-nt.github.io/Nt6/nt-sql.html) |
 | `serialport/` | `serialterm`                                 | A serial terminal                                             |  |
 | `websockets/` | `websocket_echo`                             | A WebSocket echo server and client                            |  |
@@ -113,7 +113,7 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 Without a display, run the graphical examples with `-platform offscreen`.
 
 Programs that need a module the installed Nt was built without (Vulkan, Multimedia, ...) are left out with a message at
-configure time. `render_widgets`, `render_material`, `render_charts` and `painting --write` render the pictures of Nt's documentation:
+configure time. `render_widgets`, `render_material`, `render_charts`, `render_quick` and `painting --write` render the pictures of Nt's documentation:
 run them with the `doc/images` directory of a checkout of Nt as the argument.
 
 ## Zephyr

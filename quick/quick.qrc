@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>gallery.qml</file>
+        <file>graphs.qml</file>
+        <file>effects.qml</file>
+    </qresource>
+</RCC>

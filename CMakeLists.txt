@@ -301,6 +301,14 @@ else()
     message(STATUS "No Nt6::Quick: alarm_list and crew_panel are left out")
 endif()
 
+# Controls, live graphs, particles and effects in QML, and the program that renders the pictures of the "Using Nt Quick"
+# guide. The graphs came with Nt 6.4.
+if(TARGET Nt6::Quick AND TARGET Qt6::Graphs)
+    add_subdirectory(quick)
+else()
+    message(STATUS "The installed Nt has no Nt6::Quick with QtGraphs: leaving out the programs of quick/CMakeLists.txt")
+endif()
+
 # An address book in an SQLite database; see "Using Nt SQL" in the documentation.
 if(TARGET Nt6::Sql)
     add_executable(contacts sql/contacts.cpp)
