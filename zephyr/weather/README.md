@@ -15,6 +15,8 @@ touched. Without a network the last forecast stays, and the program tries again 
 
 ## On the board
 
+![The weather station on an NXP i.MX RT1170 developer kit: the board, with its Ethernet cable, and the touch display beside it showing the forecast for Brisbane](../../images/Zephyr_IMX_RT1170.jpeg)
+
 For the MIMXRT1170-EVKB (revision B) with the RK055HDMIPI4MA0 panel, and a network cable with DHCP in the 100 Mbit/s
 Ethernet port:
 

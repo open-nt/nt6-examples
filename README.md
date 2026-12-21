@@ -180,6 +180,11 @@ west build -b mimxrt1170_evk@B/mimxrt1176/cm7 --shield rk055hdmipi4ma0 zephyr/we
     -DNT_ROOT=/path/to/Nt -DNT_QMLTOCPP=/path/to/Nt/build/ntqmltocpp
 ```
 
+On an embedded target, it looks like this: the NXP i.MX RT1170 developer kit (MIMXRT1170-EVKB) with its touch display,
+running the program on Zephyr.
+
+<p align="center"><img src="images/Zephyr_IMX_RT1170.jpeg" alt="The weather station on an NXP i.MX RT1170 developer kit: the board, with its Ethernet cable, and the touch display beside it showing the forecast for Brisbane" width="640"></p>
+
 It starts in Brisbane; touch the name of the place to choose another. See [zephyr/weather](zephyr/weather/README.md).
 
 ## Kellings

@@ -210,5 +210,24 @@
     west build -b mps2/an385 zephyr/tsn -t run -- -DNT_ROOT=$PWD/../Nt6
     \endcode
 
+    \section1 Example hardware
+
+    \image Zephyr_IMX_RT1170.jpeg The weather station on an NXP i.MX RT1170 developer kit with a touch display
+
+    This is an embedded target: the NXP i.MX RT1170 developer kit (MIMXRT1170-EVKB) with the RK055HDMIPI4MA0 touch
+    display, running \c{zephyr/weather} on Zephyr. The program shows a live forecast, fetched over Ethernet with
+    Nt Network, in a QML interface on Nt Quick Ultralite:
+
+    \badcode
+    west build -b mimxrt1170_evk@B/mimxrt1176/cm7 --shield rk055hdmipi4ma0 zephyr/weather -- \
+        -DNT_ROOT=$PWD/../Nt6 -DNT_QMLTOCPP=$PWD/../Nt6/build/ntqmltocpp
+    west flash -r linkserver
+    \endcode
+
+    The same interface also runs in a window on Linux; see
+    \l{https://github.com/open-nt/nt6-examples/tree/main/zephyr/weather}{zephyr/weather}.
+
+    \section1 More about Zephyr
+
     See \l{https://open-nt.github.io/Nt6/nt-zephyr.html}{Nt on Zephyr} for what Nt offers on Zephyr.
 */
