@@ -34,6 +34,7 @@ struct Weather : Qul::Singleton<Weather> {
     Qul::Property<std::string> windFrom;
     Qul::Property<int> rain;
     Qul::Property<int> uv;
+    Qul::Property<int> firstHour; // the hour of the day of the first of the hours
 
     // The page that sets the location.
     Qul::Property<bool> choosing;

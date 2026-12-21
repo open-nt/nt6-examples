@@ -126,7 +126,7 @@ Item {
         }
     }
 
-    // The next hours: each temperature stands on a column as high as it is warm. Drag them sideways to look ahead; a
+    // The week's hours: each temperature stands on a column as high as it is warm. Drag them sideways to look ahead; a
     // flick carries on, and they come to rest on a whole column. Part of the next column shows that there is more.
     HourModel { id: hourModel }
     Item {
@@ -136,6 +136,9 @@ Item {
         property real rest: 0   // where they come to rest
         property real end: Math.max(0, hourColumns.count * columnWidth + 64 - width)
         property bool ready: Weather.ready
+        // How many days after today the hour in the middle of the screen is.
+        property int daysAhead: Math.floor((Weather.firstHour
+                                            + Math.floor((Math.min(offset, end) + width / 2 - 32) / columnWidth)) / 24)
         y: 608
         width: 720
         height: 262
@@ -197,6 +200,25 @@ Item {
                              : model.temperature < 24 ? "#e9b32f" : model.temperature < 31 ? "#ee8a35" : "#dd4f2c"
                     }
                 }
+            }
+        }
+
+        // Says so when the hours have been dragged past today.
+        Rectangle {
+            anchors.right: parent.right
+            anchors.rightMargin: 16
+            width: aheadText.width + 32
+            height: 36
+            radius: 18
+            color: page.ink
+            visible: hours.daysAhead > 0
+            Text {
+                id: aheadText
+                anchors.centerIn: parent
+                text: "+" + hours.daysAhead + (hours.daysAhead === 1 ? " day" : " days")
+                color: Weather.day ? "#eef3f8" : "#0d1626"
+                font.pixelSize: 22
+                font.bold: true
             }
         }
 

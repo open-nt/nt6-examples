@@ -12,7 +12,7 @@
 
 namespace {
 
-constexpr int hoursShown = 48; // Eight fit on the screen; the others are scrolled to.
+constexpr int hoursShown = 7 * 24; // The week. Eight fit on the screen; the others are dragged to.
 constexpr int placesShown = 6;
 
 int rounded(const QJsonValue &v) { return int(std::lround(v.toDouble())); }
@@ -164,6 +164,7 @@ bool readForecast(const QByteArray &json, Report &r) {
     const QJsonArray hourRain = hourly.value("precipitation_probability").toArray();
     const QJsonArray hourDay = hourly.value("is_day").toArray();
     r.hours.clear();
+    r.firstHour = hourTimes.at(0).toString().mid(11, 2).toInt();
     for (int i = 0; i < std::min(hoursShown, int(hourTimes.size())); ++i) {
         Hour h;
         h.now = i == 0;

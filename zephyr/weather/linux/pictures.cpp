@@ -249,6 +249,36 @@ int main(int argc, char **argv) {
     Headless::advance(20);
     CHECK(hours() == start);
 
+    // The week: every hour of it can be reached by dragging, and none beyond.
+    {
+        Report week;
+        CHECK(readForecast(data("brisbane-week"), week));
+        CHECK(week.hours.size() == 168);
+    }
+    answerForecast("brisbane-week");
+    CHECK(weather.firstHour.value() == 9);
+    picture("14-week-now");
+    const std::string weekStart = hours();
+    // From 09:00, the 16th column is midnight: the badge says +1 day once it passes the middle of the screen.
+    drag(600, 600 - 12 * 82, 400, 300);
+    picture("15-week-tomorrow");
+    drag(600, 600 - 24 * 82 / 2, 400, 300);
+    drag(600, 600 - 24 * 82 / 2, 400, 300);
+    picture("16-week-day-after");
+    for (int i = 0; i < 40; ++i)
+        drag(20, 700, 200);
+    CHECK(hours() == weekStart);
+    for (int i = 0; i < 40; ++i)
+        drag(700, 20, 200);
+    picture("17-week-end");
+    const std::string weekEnd = hours();
+    CHECK(weekEnd != weekStart && weekEnd != last);
+    drag(700, 20, 200);
+    CHECK(hours() == weekEnd);
+    for (int i = 0; i < 40; ++i)
+        drag(20, 700, 200);
+    CHECK(hours() == weekStart);
+
     // What is no forecast is refused.
     Report report;
     CHECK(!readForecast("{\"error\":true}", report));

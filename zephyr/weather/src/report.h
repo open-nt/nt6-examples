@@ -59,6 +59,7 @@ struct Report {
     std::string windFrom;
     int rain = 0;
     int uv = 0;
+    int firstHour = 0; // the hour of the day of the first of the hours, from 0 to 23
     std::vector<Hour> hours;
     std::vector<Day> days;
 };

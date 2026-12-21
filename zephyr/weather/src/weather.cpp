@@ -119,6 +119,7 @@ void Weather::show(const Report &r) {
     windFrom.setValue(r.windFrom);
     rain.setValue(r.rain);
     uv.setValue(r.uv);
+    firstHour.setValue(r.firstHour);
     if (state().hours)
         state().hours->modelReset();
     if (state().days)
