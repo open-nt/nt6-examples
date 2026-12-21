@@ -317,6 +317,15 @@ else()
     message(STATUS "The installed Nt has no Nt6::Quick with QtGraphs: leaving out the programs of quick/CMakeLists.txt")
 endif()
 
+# A 3D view of a vehicle with Nt Quick 3D: built-in meshes, lights, a camera turned by dragging, and picking; see
+# "Using Nt Quick 3D".
+if(TARGET Nt6::Quick3D)
+    add_executable(vehicle_view quick3d/vehicle_view.cpp)
+    target_link_libraries(vehicle_view PRIVATE Nt6::Quick3D)
+else()
+    message(STATUS "No Nt6::Quick3D: vehicle_view is left out")
+endif()
+
 # An address book in an SQLite database; see "Using Nt SQL" in the documentation.
 if(TARGET Nt6::Sql)
     add_executable(contacts sql/contacts.cpp)

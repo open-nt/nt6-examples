@@ -95,6 +95,7 @@
     \row \li \l{Hello QML} \li A QML document driving a C++ object
     \row \li \l{Gauge} \li A speed gauge and compass rose drawn with Qt Quick Shapes and Canvas
     \row \li \l{Scripting with QJSEngine} \li Scripts that use a QObject's properties, methods and signals
+    \row \li \l{Vehicle View} \li A 3D view of a vehicle with Nt Quick 3D: lights, a turning camera and picking
     \row \li \l{Contacts} \li An address book in SQLite with Nt SQL
     \row \li \l{WebSocket Echo} \li A WebSocket server and client
     \row \li \l{Hello Server} \li A small web service with Nt HTTP Server
