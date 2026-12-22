@@ -98,6 +98,7 @@
     \row \li \l{Vehicle View} \li A 3D view of a vehicle with Nt Quick 3D: lights, a turning camera and picking
     \row \li \l{Contacts} \li An address book in SQLite with Nt SQL
     \row \li \l{WebSocket Echo} \li A WebSocket server and client
+    \row \li \l{Web Client} \li Downloads with a disk cache, saved cookies and a proxy, uploads and DNS lookups
     \row \li \l{Hello Server} \li A small web service with Nt HTTP Server
     \row \li \l{Comms Chat} \li A chat on the local network with Nt Comms
     \row \li \l{D-Bus Clock} \li A service on the session bus and its client
