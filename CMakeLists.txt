@@ -255,6 +255,23 @@ else()
     message(STATUS "The installed Nt has no QNetworkInformation: leaving out network/networkstatus.cpp")
 endif()
 
+# A gateway from the CAN bus of a vehicle to Modbus TCP (QCanDbcFileParser, QCanFrameProcessor, QModbusTcpServer); Nt
+# releases after 6.4 have them. Its self-test runs a simulated vehicle on a virtual CAN bus inside the process.
+if(TARGET Nt6::SerialBus)
+    set(CMAKE_REQUIRED_LIBRARIES Nt6::SerialBus)
+    check_cxx_source_compiles("#include <QtSerialBus>
+int main() { QModbusTcpServer server; QCanFrameProcessor processor; return server.serverAddress(); }"
+        NT_EXAMPLES_HAVE_MODBUS)
+    unset(CMAKE_REQUIRED_LIBRARIES)
+endif()
+if(NT_EXAMPLES_HAVE_MODBUS)
+    add_executable(can_modbus_gateway serialbus/gateway.cpp)
+    target_link_libraries(can_modbus_gateway PRIVATE Nt6::SerialBus Nt6::Network)
+    add_test(NAME can_modbus_gateway COMMAND can_modbus_gateway --selftest)
+else()
+    message(STATUS "The installed Nt has no CAN frame processor or Modbus: leaving out serialbus/gateway.cpp")
+endif()
+
 # A clock on the session bus; see "Using Nt D-Bus" in the documentation.
 add_executable(dbus_clock dbus/clock.cpp)
 target_link_libraries(dbus_clock PRIVATE Nt6::DBus)
