@@ -226,8 +226,7 @@
     west flash -r linkserver
     \endcode
 
-    The same interface also runs in a window on Linux; see
-    \l{https://github.com/open-nt/nt6-examples/tree/main/zephyr/weather}{zephyr/weather}.
+    The same interface also runs in a window on Linux; see \l{Zephyr: Weather Station}.
 
     \section1 More about Zephyr
 
