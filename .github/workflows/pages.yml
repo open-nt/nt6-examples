@@ -4,7 +4,8 @@
 # NDoc from the \page comments at the top of each example (docs/ndoc.conf), at the root, and the browser version of
 # Kellings, built with Emscripten on Nt's wasm platform, under /kellings/; with a droplet configured, Kellings goes
 # there too (job droplet). Pull requests build both and check the
-# documentation with --strict; pushes to main publish them.
+# documentation with --strict; pushes to main publish them. The version in the page header is the newest release tag
+# (v*): after tagging a release, run this workflow on main (gh workflow run pages.yml --ref main) to show it.
 name: Pages
 
 on:
@@ -26,6 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the release tags, for the version
       - uses: actions/checkout@v4
         with:
           repository: open-nt/Nt6
@@ -37,7 +40,9 @@ jobs:
         # Nt's reference first, so that class names link only to the pages it has (external_pages).
         run: |
           ./ndoc -o nt-reference Nt6/doc/ndoc.conf > /dev/null
-          ./ndoc --strict -o site --set "external_pages=$PWD/nt-reference" docs/ndoc.conf
+          # The newest release (v6.4.1 -> 6.4.1), or dev before the first one.
+          ver=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2> /dev/null || echo dev)
+          ./ndoc --strict -o site --doc-version "${ver#v}" --set "external_pages=$PWD/nt-reference" docs/ndoc.conf
       - uses: actions/upload-artifact@v4
         with:
           name: docs
