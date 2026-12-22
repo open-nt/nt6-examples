@@ -225,6 +225,13 @@ check_cxx_source_compiles("#include <QtNetwork>
 #error no QNetworkInformation
 #endif
 int main() { return QNetworkInformation::availableBackends().size(); }" NT_EXAMPLES_HAVE_NETWORKINFORMATION)
+check_cxx_source_compiles("#include <QtNetwork>
+int main() {
+    QNetworkDiskCache cache;
+    QHttpMultiPart form;
+    QDnsLookup dns;
+    return int(QNetworkCookie::parseCookies(\"a=1\").size()) + int(dns.type());
+}" NT_EXAMPLES_HAVE_NETWORK_DEPTH)
 unset(CMAKE_REQUIRED_LIBRARIES)
 if(NT_EXAMPLES_HAVE_DTLS)
     add_executable(dtls_telemetry network/telemetry.cpp)
@@ -253,6 +260,14 @@ if(NT_EXAMPLES_HAVE_NETWORKINFORMATION)
     add_test(NAME network_status COMMAND network_status --once)
 else()
     message(STATUS "The installed Nt has no QNetworkInformation: leaving out network/networkstatus.cpp")
+endif()
+# A web client with a disk cache, saved cookies, proxies and multipart uploads, and a DNS tool (Nt after 6.4).
+if(NT_EXAMPLES_HAVE_NETWORK_DEPTH)
+    add_executable(web_client network/webclient.cpp)
+    target_link_libraries(web_client PRIVATE Nt6::Network)
+    add_test(NAME web_client_selftest COMMAND web_client selftest)
+else()
+    message(STATUS "The installed Nt has no QNetworkDiskCache, QHttpMultiPart or QDnsLookup: leaving out network/webclient.cpp")
 endif()
 
 # A gateway from the CAN bus of a vehicle to Modbus TCP (QCanDbcFileParser, QCanFrameProcessor, QModbusTcpServer); Nt
