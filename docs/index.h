@@ -44,6 +44,7 @@
     \row \li \l{Quick Gallery} \li The controls of Qt Quick Controls in one window
     \row \li \l{Quick Graphs} \li Live graphs in QML with QtGraphs, light and dark
     \row \li \l{Quick Effects} \li Particles, a timeline and image effects
+    \row \li \l{Vehicle Map} \li A recorded drive followed on a map, with PositionSource and MapView
     \endtable
 
     \section1 Widgets
@@ -108,6 +109,7 @@
 
     \table
     \row \li \l{Serial Terminal} \li A terminal on a serial port
+    \row \li \l{CAN to Modbus Gateway} \li Signals of a CAN bus, decoded with a DBC file, served over Modbus TCP
     \row \li \l{Push to Talk} \li A switch and an LED on GPIO lines
     \endtable
 
