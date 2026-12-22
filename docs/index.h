@@ -44,6 +44,7 @@
     \row \li \l{Quick Gallery} \li The controls of Qt Quick Controls in one window
     \row \li \l{Quick Graphs} \li Live graphs in QML with QtGraphs, light and dark
     \row \li \l{Quick Effects} \li Particles, a timeline and image effects
+    \row \li \l{Vehicle Map} \li A recorded drive followed on a map, with PositionSource and MapView
     \endtable
 
     \section1 Widgets

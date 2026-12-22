@@ -317,6 +317,14 @@ else()
     message(STATUS "The installed Nt has no Nt6::Quick with QtGraphs: leaving out the programs of quick/CMakeLists.txt")
 endif()
 
+# A vehicle followed on a map in QML, from a recorded GNSS drive: PositionSource, SatelliteSource, MapView and the map
+# items of Nt Positioning and Nt Location; see "Using Nt Location". It needs an Nt with their QML modules.
+if(TARGET Nt6::LocationQuick AND TARGET Nt6::PositioningQuick)
+    add_subdirectory(location)
+else()
+    message(STATUS "The installed Nt has no QtLocation QML module: leaving out location/")
+endif()
+
 # A 3D view of a vehicle with Nt Quick 3D: built-in meshes, lights, a camera turned by dragging, and picking; see
 # "Using Nt Quick 3D".
 if(TARGET Nt6::Quick3D)
