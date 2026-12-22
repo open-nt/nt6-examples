@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>vehicle_map.qml</file>
+        <file>drive.nmea</file>
+    </qresource>
+</RCC>
