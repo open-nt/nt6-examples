@@ -153,6 +153,15 @@ endif()
 add_executable(serialterm serialport/serialterm.cpp)
 target_link_libraries(serialterm PRIVATE Nt6::SerialPort)
 
+# Lists the Bluetooth devices nearby and reads the battery level of a Low Energy device; see "Using Nt Bluetooth" in
+# the documentation. Nt Bluetooth is built for Linux only, and the program needs BlueZ and an adapter to do anything.
+if(TARGET Nt6::Bluetooth)
+    add_executable(btscan bluetooth/btscan.cpp)
+    target_link_libraries(btscan PRIVATE Nt6::Bluetooth)
+else()
+    message(STATUS "Nt Bluetooth is not in the installed Nt: leaving out bluetooth/")
+endif()
+
 # An echo server and client; see "Using Nt WebSockets" in the documentation.
 add_executable(websocket_echo websockets/echo.cpp)
 target_link_libraries(websocket_echo PRIVATE Nt6::WebSockets)
