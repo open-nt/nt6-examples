@@ -92,6 +92,7 @@ elsewhere, pass `-DCMAKE_PREFIX_PATH=<prefix>`.
 | `sql/`        | `contacts`                                   | An address book in an SQLite database                         | [Using Nt SQL](https://open-nt.github.io/Nt6/nt-sql.html) |
 | `serialport/` | `serialterm`                                 | A serial terminal                                             |  |
 | `serialbus/`  | `can_modbus_gateway`                         | CAN signals from a DBC file served over Modbus TCP            | [Using Nt SerialBus](https://open-nt.github.io/Nt6/nt-serialbus.html) |
+| `bluetooth/`  | `btscan`                                     | The Bluetooth devices nearby, classic and Low Energy, the services of a classic device, and the battery level of a Low Energy device (Nt after 6.4, Linux with BlueZ) | [Using Nt Bluetooth](https://open-nt.github.io/Nt6/nt-bluetooth.html) |
 | `websockets/` | `websocket_echo`                             | A WebSocket echo server and client                            |  |
 | `httpserver/` | `hello_server`                               | A small web service                                           |  |
 | `grpc/`       | `grpc_greeter`                               | A gRPC client generated from a `.proto` file, for the Greeter of gRPC's examples | [Using Nt GRPC](https://open-nt.github.io/Nt6/nt-grpc.html) |
