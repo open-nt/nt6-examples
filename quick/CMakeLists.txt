@@ -8,6 +8,17 @@ foreach(_name gallery graphs effects)
     set_tests_properties(quick_${_name} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endforeach()
 
+# A camera viewfinder with the QtMultimedia QML module, which an Nt with Nt Multimedia Quick has; it comes with
+# Nt Multimedia and Nt Quick.
+if(TARGET Nt6::Multimedia AND TARGET Nt6::MultimediaQuick)
+    add_executable(quick_camera camera.cpp show.h ${quick_resources})
+    target_link_libraries(quick_camera PRIVATE Nt6::Multimedia Nt6::Quick)
+    add_test(NAME quick_camera COMMAND quick_camera --grab ${CMAKE_CURRENT_BINARY_DIR}/quick_camera.png)
+    set_tests_properties(quick_camera PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+else()
+    message(STATUS "The installed Nt has no Nt6::MultimediaQuick: quick_camera is left out")
+endif()
+
 # The pictures of the guide, one for each document in scenes/: render_quick <Nt>/doc/images.
 add_executable(render_quick render_quick.cpp)
 target_compile_definitions(render_quick PRIVATE SCENES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/scenes")
