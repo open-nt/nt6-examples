@@ -19,6 +19,26 @@ else()
     message(STATUS "The installed Nt has no Nt6::MultimediaQuick: quick_camera is left out")
 endif()
 
+# A mission log edited as rich text in a TextEdit and formatted from C++ with QTextCursor; TextEdit and
+# QQuickTextDocument came after Nt 6.4.
+get_target_property(_quick_includes Nt6::Quick INTERFACE_INCLUDE_DIRECTORIES)
+set(_has_textedit OFF)
+foreach(_dir ${_quick_includes})
+    string(REGEX REPLACE "^\\$<BUILD_INTERFACE:(.*)>$" "\\1" _dir "${_dir}")
+    if(EXISTS "${_dir}/qquicktextdocument.h" OR EXISTS "${_dir}/QtQuick/qquicktextdocument.h")
+        set(_has_textedit ON)
+    endif()
+endforeach()
+if(_has_textedit)
+    add_executable(quick_richtext richtext.cpp show.h ${quick_resources})
+    target_link_libraries(quick_richtext PRIVATE Nt6::Quick)
+    nt_enable_automoc(quick_richtext)
+    add_test(NAME quick_richtext COMMAND quick_richtext --grab ${CMAKE_CURRENT_BINARY_DIR}/quick_richtext.png)
+    set_tests_properties(quick_richtext PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+else()
+    message(STATUS "The installed Nt has no TextEdit: quick_richtext is left out")
+endif()
+
 # The pictures of the guide, one for each document in scenes/: render_quick <Nt>/doc/images.
 add_executable(render_quick render_quick.cpp)
 target_compile_definitions(render_quick PRIVATE SCENES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/scenes")
