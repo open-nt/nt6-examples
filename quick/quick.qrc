@@ -4,5 +4,6 @@
         <file>graphs.qml</file>
         <file>effects.qml</file>
         <file>camera.qml</file>
+        <file>richtext.qml</file>
     </qresource>
 </RCC>
